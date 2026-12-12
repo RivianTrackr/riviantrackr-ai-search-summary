@@ -5,6 +5,12 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2026-12-11
+
+### Added
+- **Search gaps report** (AI Search, Search gaps). Lists site searches from the last 28 days that Google sends little or no traffic for. Each site search made at least twice is compared with every Search Console query that contains it as a whole phrase, and shows site searches, the most results the site returned, Google impressions and clicks, and the impression-weighted average position. A row is a gap when Google showed the site for none of those queries, when the average position is past page one, or when Google sent no clicks. Probe and injection strings in the log are skipped.
+- Search Console is read server side as a service account with the read-only `webmasters.readonly` scope. Set `RIVIANTRACKR_GSC_KEY_FILE` in wp-config.php to the path of the JSON key (outside the web root). The property defaults to `sc-domain:` plus the site's domain and can be changed with `RIVIANTRACKR_GSC_SITE`. The key is never stored in the database and the short-lived Google token is not cached. The report is cached for a day in the `riviantrackr_search_gaps` transient, with a Refresh now button.
+
 ## [2.3.1] - 2026-11-17
 
 ### Changed
