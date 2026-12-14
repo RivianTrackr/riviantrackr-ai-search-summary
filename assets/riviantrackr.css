@@ -66,21 +66,6 @@ html[data-rt-theme="light"] {
   min-width: 0;
 }
 
-.riviantrackr-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 4px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--rtg-accent-text);
-}
-
-.riviantrackr-eyebrow-icon {
-  width: 12px;
-  height: 12px;
-}
-
 .riviantrackr-summary-header h2 {
   margin: 0;
   font-size: 1.1rem;
@@ -88,11 +73,6 @@ html[data-rt-theme="light"] {
   line-height: 1.3;
   letter-spacing: 0;
   overflow-wrap: anywhere;
-}
-
-.riviantrackr-summary-for {
-  font-weight: 500;
-  color: var(--rtg-text-muted);
 }
 
 /* Answer typography (the model's HTML is limited to p, br, strong, em,
@@ -158,17 +138,17 @@ html[data-rt-theme="light"] {
 }
 
 /* Status callouts for no-results, off-topic, throttled and error states */
+/* Same shape as the article "Update" box: soft tint, thin border all round. */
 .riviantrackr-callout {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 12px 14px;
-  border: 1px solid var(--rtg-border);
-  border-radius: var(--rtg-radius-callout);
-  background: var(--rtg-bg-deep);
-  font-size: 14px;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--rtg-accent) 40%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--rtg-accent) 7%, var(--rtg-bg-card));
+  font-size: 15px;
   line-height: 1.5;
-  animation: riviantrackr-slide-up 0.3s ease;
 }
 
 .riviantrackr-callout-icon {
@@ -181,38 +161,26 @@ html[data-rt-theme="light"] {
 .riviantrackr-callout-title {
   display: block;
   margin-bottom: 2px;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--rtg-accent-text);
 }
 
 .riviantrackr-callout-text {
   margin: 0;
 }
 
-.riviantrackr-callout--info {
-  background: color-mix(in srgb, var(--rtg-info) 10%, var(--rtg-bg-deep));
-  border-color: color-mix(in srgb, var(--rtg-info) 35%, transparent);
-}
-
-.riviantrackr-callout--info .riviantrackr-callout-icon {
-  color: var(--rtg-info);
-}
-
-.riviantrackr-callout--warning {
-  background: color-mix(in srgb, var(--rtg-accent) 10%, var(--rtg-bg-deep));
-  border-color: color-mix(in srgb, var(--rtg-accent) 35%, transparent);
-}
-
-.riviantrackr-callout--warning .riviantrackr-callout-icon {
+.riviantrackr-callout-icon {
   color: var(--rtg-accent-text);
 }
 
 .riviantrackr-callout--error {
-  background: color-mix(in srgb, var(--rtg-error) 10%, var(--rtg-bg-deep));
-  border-color: color-mix(in srgb, var(--rtg-error) 35%, transparent);
+  background: color-mix(in srgb, var(--rtg-error) 7%, var(--rtg-bg-card));
+  border-color: color-mix(in srgb, var(--rtg-error) 40%, transparent);
 }
 
-.riviantrackr-callout--error .riviantrackr-callout-icon {
+.riviantrackr-callout--error .riviantrackr-callout-icon,
+.riviantrackr-callout--error .riviantrackr-callout-title {
   color: var(--rtg-error);
 }
 
@@ -302,6 +270,11 @@ html[data-rt-theme="light"] {
   margin-bottom:0;
 }
 
+/* Keep the callout's icon beside its text. */
+.riviantrackr-search-summary-content.riviantrackr-loaded > .riviantrackr-callout {
+  display: flex;
+}
+
 .riviantrackr-ai-badge {
   display:inline-flex;
   align-items:center;
@@ -315,23 +288,6 @@ html[data-rt-theme="light"] {
   white-space:nowrap;
   opacity:0.95;
   font-family: var(--rtg-font-primary);
-}
-
-.riviantrackr-ai-mark {
-  width:10px;
-  height:10px;
-  border-radius: var(--rtg-radius-full);
-  border:1px solid var(--rtg-border);
-  position:relative;
-  flex-shrink:0;
-}
-
-.riviantrackr-ai-mark::after {
-  content:'';
-  position:absolute;
-  inset:2px;
-  border-radius: var(--rtg-radius-full);
-  background:linear-gradient(135deg, #fba919, #d2de24, #86c440, #5ec095, #34c5ec, #2b96d2, #3571b8, #534da0, #d11d55, #ef3d6c, #ed1a36, #ee383a);
 }
 
 .riviantrackr-ai-text {
@@ -639,8 +595,7 @@ a.riviantrackr-source-title:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .riviantrackr-spinner,
   .riviantrackr-skeleton-line,
-  .riviantrackr-answer,
-  .riviantrackr-callout {
+  .riviantrackr-answer {
     animation: none;
   }
   .riviantrackr-sources-chevron,
