@@ -6,14 +6,14 @@
   --rtg-bg-card: #16191e;
   --rtg-bg-deep: #121418;
   --rtg-text-primary: #ece9e4;
-  --rtg-text-muted: #9ca3af;
-  --rtg-text-on-accent: #0f172a;
+  --rtg-text-muted: #8f8c85;
+  --rtg-text-on-accent: #15130e;
   --rtg-border: #3a3e45;
   --rtg-info: #60a5fa;
   --rtg-error: #ef4444;
   --rtg-accent-text: var(--rtg-accent);
   --rtg-accent-text-hover: var(--rtg-accent-hover);
-  --rtg-radius-callout: 10px;
+  --rtg-radius-callout: 12px;
   --rtg-radius-xs: 4px;
   --rtg-radius-card: 12px;
   --rtg-radius-pill: 20px;
