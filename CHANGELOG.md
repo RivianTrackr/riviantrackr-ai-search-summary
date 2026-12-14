@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Callouts like the article Update box.** No-results, throttled and error notes use a soft gold box with a thin border on all sides, a 15px label and no slide-in animation. Errors use the same shape in red. The icon now sits beside the text instead of above it.
 - **Admin in the gold look.** Settings, analytics and the search gaps report use the tire guide admin palette (gold buttons with ink text, brass links) instead of Apple blue.
 - Removed unused CSS for the old rainbow AI mark.
+- Dark muted text uses the palette's `#8f8c85` instead of the old slate `#9ca3af`, text on gold is ink `#15130e`, and callouts have the site's 12px corners.
 
 ## [2.4.0] - 2026-12-11
 
