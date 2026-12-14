@@ -5,6 +5,14 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.1] - 2026-12-14
+
+### Changed
+- **Plain heading.** The summary card is titled "AI summary" in plain text. The gold eyebrow is gone, and so is the "Results for" line that repeated the search page title.
+- **Callouts like the article Update box.** No-results, throttled and error notes use a soft gold box with a thin border on all sides, a 15px label and no slide-in animation. Errors use the same shape in red. The icon now sits beside the text instead of above it.
+- **Admin in the gold look.** Settings, analytics and the search gaps report use the tire guide admin palette (gold buttons with ink text, brass links) instead of Apple blue.
+- Removed unused CSS for the old rainbow AI mark.
+
 ## [2.4.0] - 2026-12-11
 
 ### Added

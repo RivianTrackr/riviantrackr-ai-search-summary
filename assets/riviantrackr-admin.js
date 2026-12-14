@@ -39,7 +39,7 @@
         var COLOR_OK = '#10b981';
         var COLOR_ACCENT = '#fba919';
         var COLOR_ERR = '#ef4444';
-        var COLOR_MUTED = '#6e6e73';
+        var COLOR_MUTED = '#53565c';
 
         // --- Settings page: CSS modal / reset ---
         var modal = $('#riviantrackr-default-css-modal');

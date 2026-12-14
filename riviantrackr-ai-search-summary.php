@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Plugin Name: AI Search Summary
  * Description: Add AI-powered summaries to WordPress search results using Anthropic Claude. Non-blocking, with analytics, cache control, and collapsible sources.
- * Version: 2.4.0
+ * Version: 2.4.1
  * Author: RivianTrackr
  * Author URI: https://github.com/RivianTrackr/
  * License: GPL v2 or later
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Text Domain: riviantrackr-ai-search-summary
  */
 
-define( 'RIVIANTRACKR_VERSION', '2.4.0' );
+define( 'RIVIANTRACKR_VERSION', '2.4.1' );
 define( 'RIVIANTRACKR_ASSET_SUFFIX', defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min' );
 
 // Load the namespaced class autoloader.
@@ -1974,7 +1974,7 @@ class RivianTrackr_AI_Search_Summary {
                                        value="<?php echo esc_attr( isset( $options['max_sources_display'] ) ? $options['max_sources_display'] : 5 ); ?>"
                                        min="1"
                                        max="20" />
-                                <span style="margin-left: 8px; color: #86868b; font-size: 14px;">sources</span>
+                                <span style="margin-left: 8px; color: #686b71; font-size: 14px;">sources</span>
                             </div>
                         </div>
 
@@ -2041,7 +2041,7 @@ class RivianTrackr_AI_Search_Summary {
                                 <span id="riviantrackr-refresh-models-result" role="status" aria-live="polite" style="margin-left: 12px;"></span>
                             </div>
                             <?php if ( is_array( $cache ) && ! empty( $cache['updated_at'] ) ) : ?>
-                                <div style="margin-top: 8px; font-size: 13px; color: #86868b;">
+                                <div style="margin-top: 8px; font-size: 13px; color: #686b71;">
                                     Last updated: <?php echo esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), intval( $cache['updated_at'] ) ) ); ?>
                                 </div>
                             <?php endif; ?>
@@ -2097,7 +2097,7 @@ class RivianTrackr_AI_Search_Summary {
                                        min="100"
                                        max="2000"
                                        step="50" />
-                                <span style="margin-left: 8px; color: #86868b; font-size: 14px;">characters</span>
+                                <span style="margin-left: 8px; color: #686b71; font-size: 14px;">characters</span>
                             </div>
                         </div>
 
@@ -2121,7 +2121,7 @@ class RivianTrackr_AI_Search_Summary {
                                                value="<?php echo esc_attr( $pt->name ); ?>"
                                                <?php checked( in_array( $pt->name, $selected_types, true ) ); ?> />
                                         <?php echo esc_html( $pt->labels->singular_name ); ?>
-                                        <span style="color: #86868b; font-size: 13px;">(<?php echo esc_html( $pt->name ); ?>)</span>
+                                        <span style="color: #686b71; font-size: 13px;">(<?php echo esc_html( $pt->name ); ?>)</span>
                                     </label>
                                 <?php endforeach; ?>
                             </div>
@@ -2142,7 +2142,7 @@ class RivianTrackr_AI_Search_Summary {
                                        min="500"
                                        max="16000"
                                        step="100" />
-                                <span style="margin-left: 8px; color: #86868b; font-size: 14px;">tokens</span>
+                                <span style="margin-left: 8px; color: #686b71; font-size: 14px;">tokens</span>
                             </div>
                         </div>
                     </div>
@@ -2170,7 +2170,7 @@ class RivianTrackr_AI_Search_Summary {
                                        min="60"
                                        max="86400"
                                        step="60" />
-                                <span style="margin-left: 8px; color: #86868b; font-size: 14px;">seconds</span>
+                                <span style="margin-left: 8px; color: #686b71; font-size: 14px;">seconds</span>
                             </div>
                             <div class="riviantrackr-field-actions">
                                 <button type="button" id="riviantrackr-clear-cache-btn"
@@ -2196,7 +2196,7 @@ class RivianTrackr_AI_Search_Summary {
                                        value="<?php echo esc_attr( isset( $options['max_calls_per_minute'] ) ? $options['max_calls_per_minute'] : 30 ); ?>"
                                        min="0"
                                        step="1" />
-                                <span style="margin-left: 8px; color: #86868b; font-size: 14px;">calls/minute</span>
+                                <span style="margin-left: 8px; color: #686b71; font-size: 14px;">calls/minute</span>
                             </div>
                         </div>
 
@@ -2215,7 +2215,7 @@ class RivianTrackr_AI_Search_Summary {
                                        min="10"
                                        max="300"
                                        step="5" />
-                                <span style="margin-left: 8px; color: #86868b; font-size: 14px;">seconds</span>
+                                <span style="margin-left: 8px; color: #686b71; font-size: 14px;">seconds</span>
                             </div>
                         </div>
                     </div>
@@ -2417,7 +2417,7 @@ class RivianTrackr_AI_Search_Summary {
                                     Anonymize Existing Queries
                                 </button>
                                 <span id="riviantrackr-gdpr-purge-result" role="status" aria-live="polite" style="font-size: 13px; margin-left: 8px;"></span>
-                                <p style="font-size: 12px; color: #6e6e73; margin-top: 4px;">
+                                <p style="font-size: 12px; color: #53565c; margin-top: 4px;">
                                     Retroactively replace all stored query text with SHA-256 hashes. This cannot be undone.
                                 </p>
                             </div>
@@ -2585,7 +2585,7 @@ class RivianTrackr_AI_Search_Summary {
         // phpcs:enable WordPress.Security.NonceVerification.Recommended
         ?>
         <div class="riviantrackr-pagination" style="margin: 20px; padding-top: 16px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center;">
-            <div class="riviantrackr-pagination-info" style="font-size: 13px; color: #6e6e73;">
+            <div class="riviantrackr-pagination-info" style="font-size: 13px; color: #53565c;">
                 Page <?php echo esc_html( $current_page ); ?> of <?php echo esc_html( $total_pages ); ?>
             </div>
             <div class="riviantrackr-pagination-buttons" style="display: flex; gap: 8px;">
@@ -2602,7 +2602,7 @@ class RivianTrackr_AI_Search_Summary {
 
                 <?php if ( $current_page < $total_pages ) : ?>
                     <a href="<?php echo esc_url( add_query_arg( $param_name, $current_page + 1, $base_url ) ); ?>"
-                       style="display: inline-block; padding: 8px 16px; font-size: 13px; font-weight: 500; color: #fff; background: #0071e3; border: 1px solid #0071e3; border-radius: 6px; text-decoration: none; transition: all 0.15s ease;">
+                       style="display: inline-block; padding: 8px 16px; font-size: 13px; font-weight: 500; color: #15130e; background: #fba919; border: 1px solid #fba919; border-radius: 6px; text-decoration: none; transition: all 0.15s ease;">
                         Next &raquo;
                     </a>
                 <?php else : ?>
@@ -2929,7 +2929,7 @@ class RivianTrackr_AI_Search_Summary {
         </div>
 
         <!-- Badge Legend -->
-        <div style="margin-bottom: 16px; padding: 12px 16px; background: #f9fafb; border: 1px solid #ece9e4; border-radius: 8px; font-size: 12px; color: #6e6e73; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+        <div style="margin-bottom: 16px; padding: 12px 16px; background: #f9fafb; border: 1px solid #ece9e4; border-radius: 8px; font-size: 12px; color: #53565c; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
             <span style="font-weight: 600; color: #3a3e45;">Badge Thresholds:</span>
             <span><span class="riviantrackr-badge riviantrackr-badge-success" style="font-size: 11px; padding: 2px 6px;">AI Success</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_SUCCESS_HIGH ); ?>%</span>
             <span><span class="riviantrackr-badge riviantrackr-badge-warning" style="font-size: 11px; padding: 2px 6px;">AI Success</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_SUCCESS_MED ); ?>%</span>
@@ -3344,7 +3344,7 @@ class RivianTrackr_AI_Search_Summary {
                             <button type="submit" class="riviantrackr-button riviantrackr-button-secondary">Save</button>
                         </div>
                         <?php if ( $auto_purge && $next_scheduled ) : ?>
-                            <p style="margin-top: 8px; font-size: 12px; color: #6e6e73;">
+                            <p style="margin-top: 8px; font-size: 12px; color: #53565c;">
                                 Next scheduled purge: <?php echo esc_html( date_i18n( 'M j, Y g:i a', $next_scheduled ) ); ?>
                             </p>
                         <?php endif; ?>
@@ -3425,14 +3425,14 @@ class RivianTrackr_AI_Search_Summary {
             ?>
             <div style="padding: 20px; text-align: center;">
                 <div style="font-size: 48px; opacity: 0.3; margin-bottom: 12px;">📊</div>
-                <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #1d1d1f;">
+                <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #1a1c20;">
                     No Analytics Data Yet
                 </p>
-                <p style="margin: 0 0 16px 0; font-size: 13px; color: #6e6e73;">
+                <p style="margin: 0 0 16px 0; font-size: 13px; color: #53565c;">
                     Once visitors use search, stats will appear here.
                 </p>
                 <a href="<?php echo esc_url( admin_url( 'admin.php?page=riviantrackr-settings' ) ); ?>"
-                   style="display: inline-block; padding: 6px 14px; background: #0071e3; color: #fff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 500;">
+                   style="display: inline-block; padding: 6px 14px; background: #fba919; color: #15130e; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 500;">
                     Configure Plugin
                 </a>
             </div>
@@ -3785,12 +3785,7 @@ class RivianTrackr_AI_Search_Summary {
             <div class="riviantrackr-summary-inner">
                 <div class="riviantrackr-summary-header">
                     <div class="riviantrackr-summary-heading">
-                        <span class="riviantrackr-eyebrow">
-                            AI summary
-                        </span>
-                        <h2>
-                            <span class="riviantrackr-summary-for">Results for</span> "<?php echo esc_html( $search_query ); ?>"
-                        </h2>
+                        <h2>AI summary</h2>
                     </div>
                     <?php if ( $show_badge ) : ?>
                     <span class="riviantrackr-ai-badge" aria-label="Powered by Claude">
