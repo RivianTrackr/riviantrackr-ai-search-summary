@@ -1,19 +1,19 @@
 /* ── RivianTrackr Design System (Light Theme — Admin) ── */
 :root {
-    --rtg-action-primary: #0071e3;
-    --rtg-action-hover: #0077ed;
-    --rtg-text-primary: #1d1d1f;
-    --rtg-text-secondary: #6e6e73;
-    --rtg-text-muted: #86868b;
+    --rtg-action-primary: #fba919;
+    --rtg-action-hover: #ffbe4a;
+    --rtg-text-primary: #1a1c20;
+    --rtg-text-secondary: #53565c;
+    --rtg-text-muted: #686b71;
     --rtg-success: #34c759;
     --rtg-success-light: #d1f4e0;
     --rtg-error: #ff3b30;
     --rtg-error-light: #ffe5e5;
     --rtg-warning-bg: #fff3cd;
     --rtg-info-bg: #dbeafe;
-    --rtg-border: #d2d2d7;
-    --rtg-bg-light: #f5f5f7;
-    --rtg-bg-hover: #e8e8ed;
+    --rtg-border: #e3e0d9;
+    --rtg-bg-light: #f6f5f2;
+    --rtg-bg-hover: #eeece7;
     --rtg-white: #ffffff;
     --rtg-radius-card: 12px;
     --rtg-radius-input: 8px;
@@ -24,7 +24,7 @@
     --rtg-row-hover: #fafafa;
     --rtg-info-text: #1e40af;
     --rtg-font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-    --rtg-font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+    --rtg-font-mono: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
     --rtg-shadow-modal: 0 25px 60px rgba(0,0,0,0.5);
 }
 
@@ -156,7 +156,7 @@
 }
 
 .riviantrackr-field-description a {
-    color: var(--rtg-action-primary);
+    color: #8a5800;
     text-decoration: none;
 }
 
@@ -182,7 +182,7 @@
 .riviantrackr-field-input select:focus {
     outline: none;
     border-color: var(--rtg-action-primary);
-    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.1);
+    box-shadow: 0 0 0 3px rgba(251, 169, 25, 0.1);
 }
 
 .riviantrackr-field-actions {
@@ -207,11 +207,12 @@
 
 .riviantrackr-button-primary {
     background: var(--rtg-action-primary);
-    color: var(--rtg-white);
+    color: #15130e;
 }
 
 .riviantrackr-button-primary:hover {
     background: var(--rtg-action-hover);
+	color: #15130e;
 }
 
 .riviantrackr-button-secondary {
@@ -384,7 +385,7 @@
 .riviantrackr-query-cell {
     font-family: var(--rtg-font-mono);
     font-size: 13px;
-    color: var(--rtg-action-primary);
+    color: #8a5800;
     max-width: 300px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -573,7 +574,7 @@
 
 .riviantrackr-widget-count {
     font-weight: 600;
-    color: var(--rtg-action-primary);
+    color: #8a5800;
 }
 
 .riviantrackr-widget-badge {
@@ -610,7 +611,7 @@
     display: inline-block;
     padding: 6px 14px;
     background: var(--rtg-action-primary);
-    color: var(--rtg-white);
+    color: #15130e;
     text-decoration: none;
     border-radius: var(--rtg-radius-badge);
     font-size: 12px;
@@ -620,7 +621,7 @@
 
 .riviantrackr-widget-link:hover {
     background: var(--rtg-action-hover);
-    color: var(--rtg-white);
+    color: #15130e;
 }
 
 .riviantrackr-widget-empty {
@@ -653,7 +654,7 @@
 .riviantrackr-css-editor:focus {
     outline: none;
     border-color: var(--rtg-action-primary);
-    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.1);
+    box-shadow: 0 0 0 3px rgba(251, 169, 25, 0.1);
     background: var(--rtg-white);
 }
 
@@ -684,11 +685,12 @@
 
 .riviantrackr-field .riviantrackr-button-primary {
     background: var(--rtg-action-primary);
-    color: var(--rtg-white);
+    color: #15130e;
 }
 
 .riviantrackr-field .riviantrackr-button-primary:hover {
     background: var(--rtg-action-hover);
+	color: #15130e;
 }
 
 .riviantrackr-field .riviantrackr-button-secondary {

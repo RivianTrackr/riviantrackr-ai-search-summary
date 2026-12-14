@@ -4,7 +4,7 @@ Tags: search, ai, anthropic, claude, summary
 Requires at least: 6.9
 Tested up to: 7.0
 Requires PHP: 8.4
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,6 +162,9 @@ The plugin is designed with privacy in mind:
 6. WordPress dashboard widget with quick stats
 
 == Changelog ==
+
+= 2.4.1 =
+* Plainer summary heading, Update-box style notes, and the gold admin look.
 
 = 2.2.0 =
 * Changed: Summary card header now shows a gold "AI summary" eyebrow label above "Results for" and the query, so the query stands out from the label.
