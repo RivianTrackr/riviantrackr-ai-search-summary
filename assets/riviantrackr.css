@@ -1,18 +1,18 @@
 /* ── RivianTrackr Design System (Dark Theme) ── */
-/* Only the tokens this stylesheet actually uses. Values follow CLAUDE.md. */
+/* Only the tokens this stylesheet uses, read from the site with dark fallbacks. */
 :root {
   --rtg-accent: #fba919;
   --rtg-accent-hover: #ffbe4a;
-  --rtg-bg-card: #16191e;
-  --rtg-bg-deep: #121418;
-  --rtg-text-primary: #ece9e4;
-  --rtg-text-muted: #8f8c85;
-  --rtg-text-on-accent: #15130e;
-  --rtg-border: #3a3e45;
-  --rtg-info: #60a5fa;
-  --rtg-error: #ef4444;
-  --rtg-accent-text: var(--rtg-accent);
-  --rtg-accent-text-hover: var(--rtg-accent-hover);
+  --rtg-bg-card: var(--rtc-card, #16191e);
+  --rtg-bg-deep: var(--rtc-deep, #121418);
+  --rtg-text-primary: var(--rtc-text, #ece9e4);
+  --rtg-text-muted: var(--rtc-muted, #8f8c85);
+  --rtg-text-on-accent: var(--rtc-on-gold, #15130e);
+  --rtg-border: var(--rtc-line, #3a3e45);
+  --rtg-info: var(--rtc-info, #60a5fa);
+  --rtg-error: var(--rtc-error, #ef4444);
+  --rtg-accent-text: var(--rtc-accent-text, #fba919);
+  --rtg-accent-text-hover: var(--rtc-accent-text-hover, #ffbe4a);
   --rtg-radius-callout: 12px;
   --rtg-radius-xs: 4px;
   --rtg-radius-card: 12px;
@@ -21,18 +21,13 @@
   --rtg-font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 }
 
-/* Site light mode: RivianTrackr's color modes set data-rt-theme="light" on <html>.
-   Gold stays the fill for buttons, and brass carries it wherever it is text. */
+/* Site light mode. Colors come from the site's --rtc-* tokens (set for light
+   and dark before paint) with the dark value as fallback. This block only
+   holds light values the site may not have yet. */
 html[data-rt-theme="light"] {
-  --rtg-bg-card: #ffffff;
-  --rtg-bg-deep: #eeece7;
-  --rtg-text-primary: #1a1c20;
-  --rtg-text-muted: #686b71;
-  --rtg-border: #e3e0d9;
-  --rtg-info: #1e5fb8;
-  --rtg-error: #c4281c;
-  --rtg-accent-text: #8a5800;
-  --rtg-accent-text-hover: #6f4700;
+  --rtg-bg-deep: var(--rtc-raised, #eeece7);
+  --rtg-info: var(--rtc-info, #1e5fb8);
+  --rtg-error: var(--rtc-error, #c4281c);
 }
 
 /* Summary card layout (formerly inline styles on the widget markup; kept in
@@ -333,7 +328,7 @@ html[data-rt-theme="light"] {
   border: 1px solid color-mix(in srgb, var(--rtg-accent) 35%, transparent);
   background: color-mix(in srgb, var(--rtg-accent) 12%, var(--rtg-bg-deep));
   color: var(--rtg-accent-text);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -375,7 +370,7 @@ html[data-rt-theme="light"] {
   justify-content: center;
   background: var(--rtg-border);
   color: var(--rtg-text-primary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
