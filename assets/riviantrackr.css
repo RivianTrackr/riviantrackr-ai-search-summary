@@ -57,9 +57,9 @@ html[data-rt-theme="light"] {
 
 .riviantrackr-summary-header {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
 }
 
 .riviantrackr-summary-heading {
@@ -275,23 +275,11 @@ html[data-rt-theme="light"] {
   display: flex;
 }
 
+/* "Powered by Claude": plain muted text beside the heading, not a pill. */
 .riviantrackr-ai-badge {
-  display:inline-flex;
-  align-items:center;
-  gap:0.35rem;
-  padding:0.15rem 0.55rem;
-  border-radius: var(--rtg-radius-full);
-  border:1px solid var(--rtg-border);
-  background: var(--rtg-bg-deep);
-  color: var(--rtg-text-primary);
-  font-size:12px;
-  white-space:nowrap;
-  opacity:0.95;
-  font-family: var(--rtg-font-primary);
-}
-
-.riviantrackr-ai-text {
-  opacity:0.9;
+  font-size: 13px;
+  color: var(--rtg-text-muted);
+  white-space: nowrap;
 }
 
 .riviantrackr-sources {
@@ -436,11 +424,6 @@ a.riviantrackr-source-title:focus-visible {
     padding: 1rem 1rem;
   }
 
-  .riviantrackr-summary-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
   .riviantrackr-summary-header h2 {
     font-size: 1.05rem;
   }
@@ -452,17 +435,8 @@ a.riviantrackr-source-title:focus-visible {
 }
 
 @media (max-width: 640px) {
-  .riviantrackr-summary-header {
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
   .riviantrackr-summary-header h2 {
     font-size:1rem;
-  }
-
-  .riviantrackr-ai-badge {
-    margin-top:0.15rem;
   }
 
   .riviantrackr-search-summary-content {

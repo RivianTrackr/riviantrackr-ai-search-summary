@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Plugin Name: AI Search Summary
  * Description: Add AI-powered summaries to WordPress search results using Anthropic Claude. Non-blocking, with analytics, cache control, and collapsible sources.
- * Version: 2.5.0
+ * Version: 2.5.1
  * Author: RivianTrackr
  * Author URI: https://github.com/RivianTrackr/
  * License: GPL v2 or later
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Text Domain: riviantrackr-ai-search-summary
  */
 
-define( 'RIVIANTRACKR_VERSION', '2.5.0' );
+define( 'RIVIANTRACKR_VERSION', '2.5.1' );
 define( 'RIVIANTRACKR_ASSET_SUFFIX', defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min' );
 
 // Load the namespaced class autoloader.
@@ -878,7 +878,7 @@ class RivianTrackr_AI_Search_Summary {
 
         $border_rgba = "rgba({$border_rgb['r']},{$border_rgb['g']},{$border_rgb['b']},0.4)";
 
-        // Target the summary container and content (badge keeps its default dark style).
+        // Target the summary container and content.
         // The design tokens are re-declared on the card so every component inside
         // (feedback buttons, sources toggle, focus rings) follows the configured colors.
         $css = "
@@ -894,10 +894,6 @@ class RivianTrackr_AI_Search_Summary {
 .riviantrackr-summary-inner .riviantrackr-summary-header h2,
 .riviantrackr-summary-inner .riviantrackr-disclaimer {
     color: {$text};
-}
-.riviantrackr-ai-badge,
-.riviantrackr-ai-badge .riviantrackr-ai-text {
-    color: #ece9e4;
 }
 .riviantrackr-search-summary-content {
     color: {$text};
@@ -3780,7 +3776,7 @@ class RivianTrackr_AI_Search_Summary {
                         <h2>AI summary</h2>
                     </div>
                     <?php if ( $show_badge ) : ?>
-                    <span class="riviantrackr-ai-badge" aria-label="Powered by Claude">
+                    <span class="riviantrackr-ai-badge">
                         <span class="riviantrackr-ai-text">Powered by Claude</span>
                     </span>
                     <?php endif; ?>
