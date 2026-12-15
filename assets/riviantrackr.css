@@ -9,6 +9,7 @@
   --rtg-text-muted: var(--rtc-muted, #8f8c85);
   --rtg-text-on-accent: var(--rtc-on-gold, #15130e);
   --rtg-border: var(--rtc-line, #3a3e45);
+  --rtg-focus: var(--rtc-focus, #fba919);
   --rtg-info: var(--rtc-info, #60a5fa);
   --rtg-error: var(--rtc-error, #ef4444);
   --rtg-accent-text: var(--rtc-accent-text, #fba919);
@@ -26,6 +27,7 @@
    holds light values the site may not have yet. */
 html[data-rt-theme="light"] {
   --rtg-bg-deep: var(--rtc-raised, #eeece7);
+  --rtg-focus: var(--rtc-focus, #8a5800);
   --rtg-info: var(--rtc-info, #1e5fb8);
   --rtg-error: var(--rtc-error, #c4281c);
 }
@@ -306,7 +308,7 @@ html[data-rt-theme="light"] {
 }
 
 .riviantrackr-sources-toggle:focus-visible {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
   border-radius: var(--rtg-radius-xs);
 }
@@ -393,7 +395,7 @@ a.riviantrackr-source-title:hover {
 }
 
 a.riviantrackr-source-title:focus-visible {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
   border-radius: var(--rtg-radius-xs);
 }
@@ -535,7 +537,7 @@ a.riviantrackr-source-title:focus-visible {
 }
 
 .riviantrackr-feedback-btn:focus-visible {
-  outline: 2px solid var(--rtg-accent);
+  outline: 2px solid var(--rtg-focus);
   outline-offset: 2px;
 }
 
