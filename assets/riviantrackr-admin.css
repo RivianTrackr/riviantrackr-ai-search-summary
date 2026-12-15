@@ -328,8 +328,6 @@
     color: var(--rtg-text-muted);
     margin-bottom: 8px;
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
 .riviantrackr-stat-value {
@@ -512,10 +510,8 @@
 
 .riviantrackr-widget-stat-label {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--rtg-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     font-weight: 500;
 }
 
@@ -528,8 +524,6 @@
     font-size: 13px;
     font-weight: 600;
     color: var(--rtg-text-primary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
 .riviantrackr-widget-table {

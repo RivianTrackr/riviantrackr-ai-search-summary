@@ -5,6 +5,15 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.2] - 2026-12-15
+
+### Changed
+- **Clearer focus.** Focus rings on the sources toggle, source links and feedback buttons use the site's `--rtc-focus`: brass in light, gold in dark.
+- **Colors from the site.** The summary card reads the site's `--rtc-*` tokens with the dark value as fallback, so a palette change on riviantrackr.com reaches it without a release. The plugin's color settings still override.
+- **No text under 12px.** The sources count and source numbers were 11px.
+- **Admin in sentence case.** Dashboard stat labels and widget labels drop the tracked caps, and the widget stat labels are 12px. Table headers keep their caps.
+- `CLAUDE.md` points to the RivianTrackr design system instead of carrying its own copy.
+
 ## [2.5.1] - 2026-12-15
 
 ### Changed
