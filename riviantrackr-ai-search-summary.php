@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Plugin Name: AI Search Summary
  * Description: Add AI-powered summaries to WordPress search results using Anthropic Claude. Non-blocking, with analytics, cache control, and collapsible sources.
- * Version: 2.4.1
+ * Version: 2.5.0
  * Author: RivianTrackr
  * Author URI: https://github.com/RivianTrackr/
  * License: GPL v2 or later
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Text Domain: riviantrackr-ai-search-summary
  */
 
-define( 'RIVIANTRACKR_VERSION', '2.4.1' );
+define( 'RIVIANTRACKR_VERSION', '2.5.0' );
 define( 'RIVIANTRACKR_ASSET_SUFFIX', defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min' );
 
 // Load the namespaced class autoloader.
@@ -32,7 +32,7 @@ use RivianTrackr\AISearchSummary\SearchGaps;
 define( 'RIVIANTRACKR_MODELS_CACHE_TTL', 7 * DAY_IN_SECONDS );
 define( 'RIVIANTRACKR_MIN_CACHE_TTL', 60 );
 define( 'RIVIANTRACKR_MAX_CACHE_TTL', 86400 );
-define( 'RIVIANTRACKR_DEFAULT_CACHE_TTL', 3600 );
+define( 'RIVIANTRACKR_DEFAULT_CACHE_TTL', 86400 );
 define( 'RIVIANTRACKR_CONTENT_LENGTH', 400 );
 define( 'RIVIANTRACKR_EXCERPT_LENGTH', 200 );
 define( 'RIVIANTRACKR_MAX_SOURCES_DISPLAY', 5 );
@@ -128,6 +128,7 @@ class RivianTrackr_AI_Search_Summary {
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
         add_action( 'admin_print_styles-index.php', array( $this, 'enqueue_dashboard_widget_css' ) );
         add_action( 'widgets_init', array( $this, 'register_trending_widget' ) );
+        add_action( 'transition_post_status', array( $this, 'clear_cache_on_publish' ), 10, 3 );
         add_shortcode( 'riviantrackr_trending', array( $this, 'render_trending_shortcode' ) );
 
         add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'add_plugin_settings_link' ) );
@@ -1007,8 +1008,8 @@ class RivianTrackr_AI_Search_Summary {
         $parent_slug = 'riviantrackr-settings';
 
         add_menu_page(
-            'AI Search',
-            'AI Search',
+            'AI search',
+            'AI search',
             $capability,
             $parent_slug,
             array( $this, 'render_settings_page' ),
@@ -1018,7 +1019,7 @@ class RivianTrackr_AI_Search_Summary {
 
         add_submenu_page(
             $parent_slug,
-            'AI Search Settings',
+            'AI search settings',
             'Settings',
             $capability,
             $parent_slug,
@@ -1027,7 +1028,7 @@ class RivianTrackr_AI_Search_Summary {
 
         add_submenu_page(
             $parent_slug,
-            'AI Search Analytics',
+            'AI search analytics',
             'Analytics',
             $capability,
             'riviantrackr-analytics',
@@ -1036,7 +1037,7 @@ class RivianTrackr_AI_Search_Summary {
 
         add_submenu_page(
             $parent_slug,
-            'AI Search Gaps',
+            'AI search gaps',
             'Search gaps',
             $capability,
             'riviantrackr-search-gaps',
@@ -1758,7 +1759,7 @@ class RivianTrackr_AI_Search_Summary {
         <div class="riviantrackr-settings-wrap">
             <!-- Header -->
             <div class="riviantrackr-header">
-                <h1>RivianTrackr AI Search Summary Settings</h1>
+                <h1>AI search settings</h1>
                 <p>Configure AI-powered search summaries for your site using <?php echo esc_html( $provider_label ); ?>.</p>
             </div>
 
@@ -1768,7 +1769,7 @@ class RivianTrackr_AI_Search_Summary {
                     <?php echo $setup_complete ? '✓' : '○'; ?>
                 </div>
                 <div class="riviantrackr-status-content">
-                    <h3><?php echo $setup_complete ? 'RivianTrackr AI Search Summary Active' : 'Setup Required'; ?></h3>
+                    <h3><?php echo $setup_complete ? 'AI search is on' : 'Setup needed'; ?></h3>
                     <p>
                         <?php
                         if ( $setup_complete ) {
@@ -1794,14 +1795,14 @@ class RivianTrackr_AI_Search_Summary {
                 <!-- Section 1: Getting Started (Most Important) -->
                 <div class="riviantrackr-section">
                     <div class="riviantrackr-section-header">
-                        <h2>Getting Started</h2>
+                        <h2>Getting started</h2>
                         <p>Essential settings to enable AI search</p>
                     </div>
                     <div class="riviantrackr-section-content">
                         <!-- Enable Toggle -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>RivianTrackr AI Search Summary</label>
+                                <label>AI search summaries</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Enable or disable AI-powered search summaries site-wide
@@ -1823,27 +1824,20 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Anthropic API Key -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label for="riviantrackr-anthropic-api-key">Anthropic API Key</label>
+                                <label for="riviantrackr-anthropic-api-key">Anthropic API key</label>
                                 <?php
                                 $anthropic_valid = isset( $options['anthropic_api_key_valid'] ) ? $options['anthropic_api_key_valid'] : null;
                                 if ( $this->is_anthropic_key_from_constant() || ( ! empty( $options['anthropic_api_key'] ) && $anthropic_valid === true ) ) : ?>
-                                    <span style="color: #10b981; font-size: 13px; font-weight: 500; margin-left: 8px;">&#10003; Valid</span>
+                                    <span style="color: #157f3c; font-size: 13px; font-weight: 500; margin-left: 8px;">Valid</span>
                                 <?php elseif ( ! empty( $options['anthropic_api_key'] ) && $anthropic_valid === false ) : ?>
-                                    <span style="color: #ef4444; font-size: 13px; font-weight: 500; margin-left: 8px;">&#10007; Invalid</span>
+                                    <span style="color: #c4281c; font-size: 13px; font-weight: 500; margin-left: 8px;">Invalid</span>
                                 <?php endif; ?>
                             </div>
                             <?php if ( $this->is_anthropic_key_from_constant() ) : ?>
-                                <div class="riviantrackr-field-description" style="background: #d1fae5; border: 1px solid #10b981; padding: 12px; border-radius: 6px; margin-bottom: 12px;">
-                                    <strong style="color: #065f46;">&#x1F512; Secure Mode:</strong>
-                                    API key is defined via <code>RIVIANTRACKR_ANTHROPIC_API_KEY</code> constant in wp-config.php.
-                                    <br><span style="color: #047857;">This is more secure than storing in the database.</span>
+                                <div class="riviantrackr-field-description">
+                                    Set by the <code>RIVIANTRACKR_ANTHROPIC_API_KEY</code> constant in wp-config.php, so it isn't stored in the database.
                                 </div>
                                 <div class="riviantrackr-field-input">
-                                    <input type="password"
-                                           id="riviantrackr-anthropic-api-key"
-                                           value="<?php echo esc_attr( str_repeat( '•', 20 ) ); ?>"
-                                           disabled
-                                           style="background: #f3f4f6; cursor: not-allowed;" />
                                     <input type="hidden"
                                            name="<?php echo esc_attr( $this->option_name ); ?>[anthropic_api_key]"
                                            value="" />
@@ -1851,7 +1845,7 @@ class RivianTrackr_AI_Search_Summary {
                             <?php else : ?>
                                 <div class="riviantrackr-field-description">
                                     Get your API key from <a href="https://console.anthropic.com/settings/keys" target="_blank">Anthropic Console</a>.
-                                    <br><em style="color: #6b7280; font-size: 12px;">Tip: For better security, define <code>RIVIANTRACKR_ANTHROPIC_API_KEY</code> in wp-config.php instead.</em>
+                                    <br><em style="color: #6b7280; font-size: 12px;">Tip: for better security, define <code>RIVIANTRACKR_ANTHROPIC_API_KEY</code> in wp-config.php instead.</em>
                                 </div>
                                 <div class="riviantrackr-field-input">
                                     <input type="password"
@@ -1867,7 +1861,7 @@ class RivianTrackr_AI_Search_Summary {
                                         id="riviantrackr-test-anthropic-key-btn"
                                         class="riviantrackr-button riviantrackr-button-secondary"
                                         data-provider="anthropic">
-                                    Test Connection
+                                    Test connection
                                 </button>
                             </div>
                             <div id="riviantrackr-test-anthropic-result" role="status" aria-live="polite" style="margin-top: 12px;"></div>
@@ -1878,14 +1872,14 @@ class RivianTrackr_AI_Search_Summary {
                 <!-- Section: Site Configuration -->
                 <div class="riviantrackr-section">
                     <div class="riviantrackr-section-header">
-                        <h2>Site Configuration</h2>
+                        <h2>Site configuration</h2>
                         <p>Configure how your site is described to the AI</p>
                     </div>
                     <div class="riviantrackr-section-content">
                         <!-- Site Name -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label for="riviantrackr-site-name">Site Name</label>
+                                <label for="riviantrackr-site-name">Site name</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 The name of your site (used in AI responses and loading text)
@@ -1902,7 +1896,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Site Description -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label for="riviantrackr-site-description">Site Description</label>
+                                <label for="riviantrackr-site-description">Site description</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Describe your site's focus/niche (e.g., "a technology news site" or "a cooking and recipe blog"). This helps the AI understand context.
@@ -1919,7 +1913,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Show AI Provider Badge -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Show AI Provider Badge</label>
+                                <label>Show AI provider badge</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Display a "Powered by Claude" attribution badge on search summaries (text only; Anthropic's trademark guidelines do not permit third-party use of its logos)
@@ -1941,7 +1935,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Show Sources -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Show Sources</label>
+                                <label>Show sources</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Display a collapsible list of source articles used to generate the summary
@@ -1963,7 +1957,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Max Sources Display -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Max Sources Displayed</label>
+                                <label>Max sources displayed</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Maximum number of source articles shown beneath the AI summary (1 &ndash; 20)
@@ -1981,7 +1975,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Show Feedback -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Show Feedback Prompt</label>
+                                <label>Show feedback prompt</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Display "Was this helpful?" voting buttons after summaries
@@ -2005,14 +1999,14 @@ class RivianTrackr_AI_Search_Summary {
                 <!-- Section 2: AI Configuration -->
                 <div class="riviantrackr-section">
                     <div class="riviantrackr-section-header">
-                        <h2>AI Configuration</h2>
+                        <h2>AI configuration</h2>
                         <p>Customize how AI generates search summaries</p>
                     </div>
                     <div class="riviantrackr-section-content">
                         <!-- Model Selection -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>AI Model</label>
+                                <label>AI model</label>
                             </div>
                             <div class="riviantrackr-field-input">
                                 <?php
@@ -2036,7 +2030,7 @@ class RivianTrackr_AI_Search_Summary {
                                 <button type="button" id="riviantrackr-refresh-models-btn"
                                         class="riviantrackr-button riviantrackr-button-secondary"
                                         data-nonce="<?php echo esc_attr( wp_create_nonce( 'riviantrackr_refresh_models' ) ); ?>">
-                                    Refresh Models
+                                    Refresh models
                                 </button>
                                 <span id="riviantrackr-refresh-models-result" role="status" aria-live="polite" style="margin-left: 12px;"></span>
                             </div>
@@ -2050,7 +2044,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Reasoning Effort -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label for="riviantrackr-effort">Reasoning Effort</label>
+                                <label for="riviantrackr-effort">Reasoning effort</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 How much thinking the model spends on each summary. Claude Sonnet 5 and Opus 5 think by default, and those thinking tokens count against Max Response Tokens. <strong>Low</strong> is the right setting for search summaries: faster, cheaper, and far less likely to be truncated. Applies to Claude Opus 4.5+ and Sonnet 4.6+; Haiku ignores it.
@@ -2068,7 +2062,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Max Posts -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Context Size</label>
+                                <label>Context size</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Number of posts to send as context (more posts = better answers, higher cost)
@@ -2085,7 +2079,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Content Length -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Content Length Per Post</label>
+                                <label>Content length per post</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Characters of post content sent to the AI per article (100 &ndash; 2,000). Higher values give the AI more context but increase token usage and cost.
@@ -2104,7 +2098,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Post Types -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Post Types</label>
+                                <label>Post types</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Choose which post types to include in AI search results. If none are selected, all public post types are included.
@@ -2130,7 +2124,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Max Tokens -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Max Response Tokens</label>
+                                <label>Max response tokens</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Maximum tokens in the AI response (500 &ndash; 16,000). Lower values = shorter answers and lower cost. On models that think by default (Sonnet 5, Opus 5) this budget also covers thinking tokens, so keep Reasoning Effort on Low or raise this value.
@@ -2158,10 +2152,10 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Cache TTL -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Cache Duration</label>
+                                <label>Cache duration</label>
                             </div>
                             <div class="riviantrackr-field-description">
-                                How long to cache AI summaries (60 seconds to 24 hours)
+                                How long to keep an AI summary, from 60 seconds to 24 hours. Publishing a new post clears the cache.
                             </div>
                             <div class="riviantrackr-field-input">
                                 <input type="number"
@@ -2176,7 +2170,7 @@ class RivianTrackr_AI_Search_Summary {
                                 <button type="button" id="riviantrackr-clear-cache-btn"
                                         class="riviantrackr-button riviantrackr-button-secondary"
                                         data-nonce="<?php echo esc_attr( wp_create_nonce( 'riviantrackr_clear_cache' ) ); ?>">
-                                    Clear Cache Now
+                                    Clear cache now
                                 </button>
                                 <span id="riviantrackr-clear-cache-result" role="status" aria-live="polite" style="margin-left: 12px;"></span>
                             </div>
@@ -2185,7 +2179,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Rate Limit -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Rate Limit</label>
+                                <label>Rate limit</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Maximum AI calls per minute across the entire site (0 = unlimited)
@@ -2203,7 +2197,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Request Timeout -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Request Timeout</label>
+                                <label>Request timeout</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 How long to wait for AI response before timing out (10-300 seconds). Larger Claude models (Opus) may need 120-300 seconds.
@@ -2230,7 +2224,7 @@ class RivianTrackr_AI_Search_Summary {
                     <div class="riviantrackr-section-content">
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label for="riviantrackr-color-background">Background Color</label>
+                                <label for="riviantrackr-color-background">Background color</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Hex color code (e.g. #16191e)
@@ -2245,7 +2239,7 @@ class RivianTrackr_AI_Search_Summary {
                         </div>
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label for="riviantrackr-color-text">Text Color</label>
+                                <label for="riviantrackr-color-text">Text color</label>
                             </div>
                             <div class="riviantrackr-field-input">
                                 <input type="text"
@@ -2257,7 +2251,7 @@ class RivianTrackr_AI_Search_Summary {
                         </div>
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label for="riviantrackr-color-accent">Accent Color</label>
+                                <label for="riviantrackr-color-accent">Accent color</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Used for links and highlights
@@ -2272,7 +2266,7 @@ class RivianTrackr_AI_Search_Summary {
                         </div>
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label for="riviantrackr-color-border">Border Color</label>
+                                <label for="riviantrackr-color-border">Border color</label>
                             </div>
                             <div class="riviantrackr-field-input">
                                 <input type="text"
@@ -2305,7 +2299,7 @@ class RivianTrackr_AI_Search_Summary {
                     <div class="riviantrackr-section-content">
                         <div id="riviantrackr-advanced-toggle-wrap" style="padding: 20px 24px;">
                             <button type="button" id="riviantrackr-advanced-toggle" class="riviantrackr-button riviantrackr-button-secondary" style="font-size: 13px; padding: 8px 16px;" aria-expanded="false" aria-controls="riviantrackr-advanced-settings">
-                                Show Advanced Settings
+                                Show advanced settings
                             </button>
                         </div>
                         <div id="riviantrackr-advanced-settings" style="display: none;">
@@ -2315,7 +2309,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Spam Blocklist -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label for="riviantrackr-spam-blocklist">Spam Blocklist</label>
+                                <label for="riviantrackr-spam-blocklist">Spam blocklist</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Block search queries containing these terms. One term per line (case-insensitive). Built-in spam detection already blocks URLs, emails, phone numbers, and common spam keywords automatically.
@@ -2333,7 +2327,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Relevance Keywords (Off-Topic Filter) -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label for="riviantrackr-relevance-keywords">Relevance Keywords</label>
+                                <label for="riviantrackr-relevance-keywords">Relevance keywords</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Only allow search queries that mention at least one of these keywords. This prevents completely unrelated queries (e.g. "costco credit card", "msi monitor") from cluttering your analytics and wasting resources. One keyword per line or comma-separated. Case-insensitive. Leave empty to allow all queries.
@@ -2351,7 +2345,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Require JS Challenge Token -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Require JavaScript Challenge</label>
+                                <label>Require JavaScript challenge</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 When enabled, the AI summary endpoint requires a JavaScript-generated challenge token. This blocks bots that do not execute JavaScript. Disable only if you have custom integrations that call the API directly.
@@ -2373,7 +2367,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Preserve Data on Uninstall -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Preserve Data on Uninstall</label>
+                                <label>Preserve data on uninstall</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 Keep all plugin data (settings, analytics logs, and feedback) when the plugin is deleted. Enable this if you plan to reinstall the plugin later and want to retain your existing data.
@@ -2395,7 +2389,7 @@ class RivianTrackr_AI_Search_Summary {
                         <!-- Privacy: Anonymize Search Queries -->
                         <div class="riviantrackr-field">
                             <div class="riviantrackr-field-label">
-                                <label>Anonymize Search Queries</label>
+                                <label>Anonymize search queries</label>
                             </div>
                             <div class="riviantrackr-field-description">
                                 When enabled, new search queries are stored as SHA-256 hashes instead of plain text. Aggregate analytics (totals, success rates) are preserved, but individual query text is not recoverable. Recommended for GDPR/privacy compliance.
@@ -2414,7 +2408,7 @@ class RivianTrackr_AI_Search_Summary {
                             </div>
                             <div style="margin-top: 12px;">
                                 <button type="button" id="riviantrackr-gdpr-purge-btn" class="riviantrackr-button riviantrackr-button-secondary" style="font-size: 13px; padding: 6px 12px;">
-                                    Anonymize Existing Queries
+                                    Anonymize existing queries
                                 </button>
                                 <span id="riviantrackr-gdpr-purge-result" role="status" aria-live="polite" style="font-size: 13px; margin-left: 8px;"></span>
                                 <p style="font-size: 12px; color: #53565c; margin-top: 4px;">
@@ -2427,7 +2421,7 @@ class RivianTrackr_AI_Search_Summary {
                 </div>
 
                 <div class="riviantrackr-footer-actions">
-                    <?php submit_button( 'Save Settings', 'primary riviantrackr-button riviantrackr-button-primary', 'submit', false ); ?>
+                    <?php submit_button( 'Save settings', 'primary riviantrackr-button riviantrackr-button-primary', 'submit', false ); ?>
                 </div>
             </form>
         </div>
@@ -2510,14 +2504,13 @@ class RivianTrackr_AI_Search_Summary {
             <?php if ( ! $this->logs_table_is_available() ) : ?>
                 <!-- No Data State -->
                 <div class="riviantrackr-empty-state">
-                    <div class="riviantrackr-empty-icon">📊</div>
-                    <h3>No Analytics Data Yet</h3>
+                    <h3>No analytics data yet</h3>
                     <p>After visitors use search, analytics data will appear here.</p>
                     <form method="post" style="display: inline;">
                         <?php wp_nonce_field( 'riviantrackr_build_logs' ); ?>
                         <button type="submit" name="riviantrackr_build_logs" value="1"
                                 class="riviantrackr-button riviantrackr-button-primary">
-                            Create Analytics Table
+                            Create analytics table
                         </button>
                     </form>
                 </div>
@@ -2850,8 +2843,8 @@ class RivianTrackr_AI_Search_Summary {
             ?>
             <?php if ( $hide_zero ) : ?>
                 <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=riviantrackr-analytics&hide_zero=0' ), 'riviantrackr_hide_zero' ) ); ?>"
-                   style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 13px; font-weight: 500; color: #1e40af; background: #dbeafe; border: 1px solid #93c5fd; border-radius: 6px; text-decoration: none; cursor: pointer;">
-                    &#10003; Hiding <?php echo number_format( $no_results_count ); ?> zero-result entries &mdash; click to show all
+                   style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 13px; font-weight: 500; color: #1a1c20; background: #fff; border: 1px solid #cdc9c1; border-radius: 8px; text-decoration: none; cursor: pointer;">
+                    Hiding <?php echo number_format( $no_results_count ); ?> searches with no results. Show all
                 </a>
             <?php else : ?>
                 <a href="<?php echo esc_url( $filter_url ); ?>"
@@ -2867,39 +2860,39 @@ class RivianTrackr_AI_Search_Summary {
         <!-- Overview Stats Grid -->
         <div class="riviantrackr-stats-grid">
             <div class="riviantrackr-stat-card">
-                <div class="riviantrackr-stat-label">Total Searches</div>
+                <div class="riviantrackr-stat-label">Total searches</div>
                 <div class="riviantrackr-stat-value"><?php echo number_format( $total_searches ); ?></div>
             </div>
             <div class="riviantrackr-stat-card">
-                <div class="riviantrackr-stat-label">Success Rate</div>
+                <div class="riviantrackr-stat-label">Success rate</div>
                 <div class="riviantrackr-stat-value"><?php echo esc_html( $success_rate ); ?>%</div>
             </div>
             <div class="riviantrackr-stat-card">
-                <div class="riviantrackr-stat-label">Cache Hit Rate</div>
+                <div class="riviantrackr-stat-label">Cache hit rate</div>
                 <div class="riviantrackr-stat-value"><?php echo esc_html( $cache_hit_rate ); ?>%</div>
             </div>
             <div class="riviantrackr-stat-card">
-                <div class="riviantrackr-stat-label">Cache Hits</div>
+                <div class="riviantrackr-stat-label">Cache hits</div>
                 <div class="riviantrackr-stat-value"><?php echo number_format( $cache_hits ); ?></div>
             </div>
             <div class="riviantrackr-stat-card">
-                <div class="riviantrackr-stat-label">Cache Misses</div>
+                <div class="riviantrackr-stat-label">Cache misses</div>
                 <div class="riviantrackr-stat-value"><?php echo number_format( $cache_misses ); ?></div>
             </div>
             <div class="riviantrackr-stat-card">
-                <div class="riviantrackr-stat-label">Last 24 Hours</div>
+                <div class="riviantrackr-stat-label">Last 24 hours</div>
                 <div class="riviantrackr-stat-value"><?php echo number_format( $last_24 ); ?></div>
             </div>
             <div class="riviantrackr-stat-card">
-                <div class="riviantrackr-stat-label">Total Errors</div>
+                <div class="riviantrackr-stat-label">Total errors</div>
                 <div class="riviantrackr-stat-value"><?php echo number_format( $error_count ); ?></div>
             </div>
             <div class="riviantrackr-stat-card">
-                <div class="riviantrackr-stat-label">No Results</div>
+                <div class="riviantrackr-stat-label">No results</div>
                 <div class="riviantrackr-stat-value"><?php echo number_format( $no_results_count ); ?></div>
             </div>
             <div class="riviantrackr-stat-card">
-                <div class="riviantrackr-stat-label">Avg Response Time</div>
+                <div class="riviantrackr-stat-label">Avg response time</div>
                 <div class="riviantrackr-stat-value"><?php
                     if ( $avg_response_time !== null ) {
                         if ( $avg_response_time >= 1000 ) {
@@ -2913,7 +2906,7 @@ class RivianTrackr_AI_Search_Summary {
                 ?></div>
             </div>
             <div class="riviantrackr-stat-card">
-                <div class="riviantrackr-stat-label">Helpful Rate</div>
+                <div class="riviantrackr-stat-label">Helpful rate</div>
                 <div class="riviantrackr-stat-value"><?php
                     if ( $feedback_stats['total_votes'] > 0 ) {
                         echo esc_html( $feedback_stats['helpful_rate'] . '%' );
@@ -2923,16 +2916,16 @@ class RivianTrackr_AI_Search_Summary {
                 ?></div>
             </div>
             <div class="riviantrackr-stat-card">
-                <div class="riviantrackr-stat-label">Total Votes</div>
+                <div class="riviantrackr-stat-label">Total votes</div>
                 <div class="riviantrackr-stat-value"><?php echo number_format( $feedback_stats['total_votes'] ); ?></div>
             </div>
         </div>
 
         <!-- Badge Legend -->
         <div style="margin-bottom: 16px; padding: 12px 16px; background: #f9fafb; border: 1px solid #ece9e4; border-radius: 8px; font-size: 12px; color: #53565c; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
-            <span style="font-weight: 600; color: #3a3e45;">Badge Thresholds:</span>
-            <span><span class="riviantrackr-badge riviantrackr-badge-success" style="font-size: 11px; padding: 2px 6px;">AI Success</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_SUCCESS_HIGH ); ?>%</span>
-            <span><span class="riviantrackr-badge riviantrackr-badge-warning" style="font-size: 11px; padding: 2px 6px;">AI Success</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_SUCCESS_MED ); ?>%</span>
+            <span style="font-weight: 600; color: #3a3e45;">Badge thresholds:</span>
+            <span><span class="riviantrackr-badge riviantrackr-badge-success" style="font-size: 11px; padding: 2px 6px;">AI success</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_SUCCESS_HIGH ); ?>%</span>
+            <span><span class="riviantrackr-badge riviantrackr-badge-warning" style="font-size: 11px; padding: 2px 6px;">AI success</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_SUCCESS_MED ); ?>%</span>
             <span><span class="riviantrackr-badge riviantrackr-badge-success" style="font-size: 11px; padding: 2px 6px;">Cache</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_CACHE_HIGH ); ?>%</span>
             <span><span class="riviantrackr-badge riviantrackr-badge-warning" style="font-size: 11px; padding: 2px 6px;">Cache</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_CACHE_MED ); ?>%</span>
             <span><span class="riviantrackr-badge riviantrackr-badge-success" style="font-size: 11px; padding: 2px 6px;">Helpful</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_HELPFUL_HIGH ); ?>%</span>
@@ -2943,7 +2936,7 @@ class RivianTrackr_AI_Search_Summary {
         <!-- Daily Stats Section -->
         <div class="riviantrackr-section">
             <div class="riviantrackr-section-header">
-                <h2>Last 14 Days</h2>
+                <h2>Last 14 days</h2>
                 <p>Daily search volume and success rates</p>
             </div>
             <div class="riviantrackr-section-content">
@@ -2953,9 +2946,9 @@ class RivianTrackr_AI_Search_Summary {
                             <thead>
                                 <tr>
                                     <th>Date</th>
-                                    <th>Total Searches</th>
-                                    <th>Success Rate</th>
-                                    <th>Cache Hit Rate</th>
+                                    <th>Total searches</th>
+                                    <th>Success rate</th>
+                                    <th>Cache hit rate</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -3000,7 +2993,7 @@ class RivianTrackr_AI_Search_Summary {
         <!-- Top Queries Section -->
         <div class="riviantrackr-section">
             <div class="riviantrackr-section-header">
-                <h2>Top Search Queries</h2>
+                <h2>Top search queries</h2>
                 <p>
                     <?php
                     if ( $total_unique_queries > 0 ) {
@@ -3026,7 +3019,7 @@ class RivianTrackr_AI_Search_Summary {
                                 <tr>
                                     <th>Query</th>
                                     <th>Searches</th>
-                                    <th>AI Success</th>
+                                    <th>AI success</th>
                                     <th>Helpful</th>
                                 </tr>
                             </thead>
@@ -3080,7 +3073,7 @@ class RivianTrackr_AI_Search_Summary {
         <?php if ( ! empty( $top_errors ) || $errors_page > 1 ) : ?>
             <div class="riviantrackr-section">
                 <div class="riviantrackr-section-header">
-                    <h2>Top AI Errors</h2>
+                    <h2>Top AI errors</h2>
                     <p>
                         <?php
                         if ( $total_unique_errors > 0 ) {
@@ -3104,7 +3097,7 @@ class RivianTrackr_AI_Search_Summary {
                             <table class="riviantrackr-table">
                                 <thead>
                                     <tr>
-                                        <th>Error Message</th>
+                                        <th>Error message</th>
                                         <th>Occurrences</th>
                                     </tr>
                                 </thead>
@@ -3141,7 +3134,7 @@ class RivianTrackr_AI_Search_Summary {
         <!-- Recent Events Section -->
         <div class="riviantrackr-section">
             <div class="riviantrackr-section-header">
-                <h2>Recent RivianTrackr AI Search Summary Events</h2>
+                <h2>Recent searches</h2>
                 <p>
                     <?php
                     $start_num = $events_offset + 1;
@@ -3164,7 +3157,7 @@ class RivianTrackr_AI_Search_Summary {
                     <div style="margin: 16px 20px 8px; display: flex; align-items: center; gap: 12px;">
                         <button type="button" id="riviantrackr-bulk-delete-btn"
                                 class="riviantrackr-button riviantrackr-button-secondary" style="font-size: 13px; padding: 6px 12px; display: none;">
-                            Delete Selected
+                            Delete selected
                         </button>
                         <span id="riviantrackr-bulk-delete-result" role="status" aria-live="polite" style="font-size: 13px;"></span>
                     </div>
@@ -3254,14 +3247,14 @@ class RivianTrackr_AI_Search_Summary {
         <!-- Data Management Section -->
         <div class="riviantrackr-section">
             <div class="riviantrackr-section-header">
-                <h2>Data Management</h2>
+                <h2>Data management</h2>
                 <p>Manage analytics log data</p>
             </div>
             <div class="riviantrackr-section-content">
                 <!-- Spam Cleanup -->
                 <div class="riviantrackr-field">
                     <div class="riviantrackr-field-label">
-                        <label>Spam Cleanup</label>
+                        <label>Spam cleanup</label>
                     </div>
                     <div class="riviantrackr-field-description">
                         Scan log entries for spam patterns (URLs, emails, phone numbers, known spam keywords, your blocklist) and off-topic queries (based on your Relevance Keywords) and remove them.
@@ -3278,7 +3271,7 @@ class RivianTrackr_AI_Search_Summary {
 
                 <div class="riviantrackr-field" style="margin-top: 24px;">
                     <div class="riviantrackr-field-label">
-                        <label>Purge Old Logs</label>
+                        <label>Purge old logs</label>
                     </div>
                     <div class="riviantrackr-field-description">
                         Delete log entries older than the specified number of days to free up database space.
@@ -3292,13 +3285,13 @@ class RivianTrackr_AI_Search_Summary {
                         <button type="submit" name="riviantrackr_purge_logs" value="1"
                                 class="riviantrackr-button riviantrackr-button-secondary"
                                 onclick="return confirm('Are you sure you want to delete old log entries? This action cannot be undone.');">
-                            Purge Old Logs
+                            Purge old logs
                         </button>
                     </form>
                 </div>
                 <div class="riviantrackr-field" style="margin-top: 24px;">
                     <div class="riviantrackr-field-label">
-                        <label>Automatic Purging</label>
+                        <label>Automatic purging</label>
                     </div>
                     <div class="riviantrackr-field-description">
                         Automatically delete old logs on a daily schedule to keep your database clean.
@@ -3352,7 +3345,7 @@ class RivianTrackr_AI_Search_Summary {
                 </div>
                 <div class="riviantrackr-field" style="margin-top: 24px;">
                     <div class="riviantrackr-field-label">
-                        <label>Export Data</label>
+                        <label>Export data</label>
                     </div>
                     <div class="riviantrackr-field-description">
                         Download analytics data as CSV for external analysis. Choose date range and data type.
@@ -3372,9 +3365,9 @@ class RivianTrackr_AI_Search_Summary {
                             <label style="display: flex; align-items: center; gap: 6px;">
                                 <span>Data:</span>
                                 <select name="export_type">
-                                    <option value="logs">Search Logs</option>
-                                    <option value="feedback">User Feedback</option>
-                                    <option value="daily">Daily Summary</option>
+                                    <option value="logs">Search logs</option>
+                                    <option value="feedback">User feedback</option>
+                                    <option value="daily">Daily summary</option>
                                 </select>
                             </label>
                             <button type="submit" class="riviantrackr-button riviantrackr-button-secondary">
@@ -3415,7 +3408,7 @@ class RivianTrackr_AI_Search_Summary {
 
         wp_add_dashboard_widget(
             'riviantrackr_dashboard_widget',
-            'RivianTrackr AI Search Summary',
+            'AI search',
             array( $this, 'render_dashboard_widget' )
         );
     }
@@ -3424,7 +3417,6 @@ class RivianTrackr_AI_Search_Summary {
         if ( ! $this->logs_table_is_available() ) {
             ?>
             <div style="padding: 20px; text-align: center;">
-                <div style="font-size: 48px; opacity: 0.3; margin-bottom: 12px;">📊</div>
                 <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #1a1c20;">
                     No Analytics Data Yet
                 </p>
@@ -3433,7 +3425,7 @@ class RivianTrackr_AI_Search_Summary {
                 </p>
                 <a href="<?php echo esc_url( admin_url( 'admin.php?page=riviantrackr-settings' ) ); ?>"
                    style="display: inline-block; padding: 6px 14px; background: #fba919; color: #15130e; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 500;">
-                    Configure Plugin
+                    Configure plugin
                 </a>
             </div>
             <?php
@@ -3509,15 +3501,15 @@ class RivianTrackr_AI_Search_Summary {
             <div class="riviantrackr-widget-stats-grid">
                 <div class="riviantrackr-widget-stat">
                     <span class="riviantrackr-widget-stat-value"><?php echo number_format( $total_searches ); ?></span>
-                    <span class="riviantrackr-widget-stat-label">Total Searches</span>
+                    <span class="riviantrackr-widget-stat-label">Total searches</span>
                 </div>
                 <div class="riviantrackr-widget-stat">
                     <span class="riviantrackr-widget-stat-value"><?php echo esc_html( $success_rate ); ?>%</span>
-                    <span class="riviantrackr-widget-stat-label">Success Rate</span>
+                    <span class="riviantrackr-widget-stat-label">Success rate</span>
                 </div>
                 <div class="riviantrackr-widget-stat">
                     <span class="riviantrackr-widget-stat-value"><?php echo number_format( $last_24 ); ?></span>
-                    <span class="riviantrackr-widget-stat-label">Last 24 Hours</span>
+                    <span class="riviantrackr-widget-stat-label">Last 24 hours</span>
                 </div>
                 <div class="riviantrackr-widget-stat">
                     <span class="riviantrackr-widget-stat-value"><?php
@@ -3531,12 +3523,12 @@ class RivianTrackr_AI_Search_Summary {
                             echo '&mdash;';
                         }
                     ?></span>
-                    <span class="riviantrackr-widget-stat-label">Avg Response</span>
+                    <span class="riviantrackr-widget-stat-label">Avg response</span>
                 </div>
             </div>
 
             <div class="riviantrackr-widget-section">
-                <h4 class="riviantrackr-widget-section-title">Top Search Queries</h4>
+                <h4 class="riviantrackr-widget-section-title">Top search queries</h4>
                 
                 <?php if ( ! empty( $top_queries ) ) : ?>
                     <table class="riviantrackr-widget-table">
@@ -3594,7 +3586,7 @@ class RivianTrackr_AI_Search_Summary {
             <div class="riviantrackr-widget-footer">
                 <a href="<?php echo esc_url( admin_url( 'admin.php?page=riviantrackr-analytics' ) ); ?>"
                    class="riviantrackr-widget-link">
-                    View Full Analytics →
+                    View full analytics
                 </a>
             </div>
         </div>
@@ -4515,6 +4507,31 @@ class RivianTrackr_AI_Search_Summary {
      * @param string $search_query Raw search query.
      * @return string Cache key.
      */
+    /**
+     * Start a fresh cache namespace when a searchable post is first published,
+     * so a long cache duration never hides a new article from summaries.
+     *
+     * @param string   $new_status New post status.
+     * @param string   $old_status Previous post status.
+     * @param \WP_Post $post       Post object.
+     */
+    public function clear_cache_on_publish( $new_status, $old_status, $post ): void {
+        if ( 'publish' !== $new_status || 'publish' === $old_status || ! $post instanceof \WP_Post ) {
+            return;
+        }
+        if ( wp_is_post_revision( $post ) || wp_is_post_autosave( $post ) ) {
+            return;
+        }
+        $options = $this->get_options();
+        $types   = ! empty( $options['post_types'] ) && is_array( $options['post_types'] )
+            ? $options['post_types']
+            : get_post_types( array( 'exclude_from_search' => false ) );
+        if ( ! in_array( $post->post_type, (array) $types, true ) ) {
+            return;
+        }
+        $this->cache_manager->bump_namespace();
+    }
+
     private function build_summary_cache_key( string $search_query ): string {
         $options        = $this->get_options();
         $content_length = isset( $options['content_length'] ) ? (int) $options['content_length'] : RIVIANTRACKR_CONTENT_LENGTH;
