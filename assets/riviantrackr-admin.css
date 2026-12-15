@@ -966,3 +966,24 @@
     }
 }
 
+
+/* WordPress core button styles outrank the plugin's own; keep Save gold and rounded. */
+.wp-core-ui .riviantrackr-button.button-primary {
+    background: var(--rtg-action-primary);
+    border: none;
+    border-radius: var(--rtg-radius-input);
+    color: #15130e;
+    min-height: 40px;
+    padding: 8px 18px;
+    box-shadow: none;
+    text-shadow: none;
+}
+.wp-core-ui .riviantrackr-button.button-primary:hover,
+.wp-core-ui .riviantrackr-button.button-primary:focus {
+    background: var(--rtg-action-hover);
+    color: #15130e;
+}
+.wp-core-ui .riviantrackr-button.button-primary:focus-visible {
+    outline: 2px solid #8a5800;
+    outline-offset: 2px;
+}

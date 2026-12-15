@@ -112,10 +112,10 @@
             var isHidden = $settings.is(':hidden');
             if (isHidden) {
                 $settings.slideDown(slideMs);
-                $btn.text('Hide Advanced Settings').attr('aria-expanded', 'true');
+                $btn.text('Hide advanced settings').attr('aria-expanded', 'true');
             } else {
                 $settings.slideUp(slideMs);
-                $btn.text('Show Advanced Settings').attr('aria-expanded', 'false');
+                $btn.text('Show advanced settings').attr('aria-expanded', 'false');
             }
         });
 
@@ -144,7 +144,7 @@
                     nonce: adminData.testKeyNonce || ''
                 },
                 success: function(response) {
-                    btn.prop('disabled', false).text('Test Connection');
+                    btn.prop('disabled', false).text('Test connection');
 
                     if (isSuccess(response)) {
                         resultDiv.empty().append(resultBox('success', '✓', responseMessage(response, 'API key is valid.')));
@@ -153,7 +153,7 @@
                     }
                 },
                 error: function() {
-                    btn.prop('disabled', false).text('Test Connection');
+                    btn.prop('disabled', false).text('Test connection');
                     resultDiv.empty().append(resultBox('error', '', 'Request failed. Please try again.'));
                 }
             });
@@ -177,7 +177,7 @@
                     nonce: nonce
                 },
                 success: function(response) {
-                    btn.prop('disabled', false).text('Refresh Models');
+                    btn.prop('disabled', false).text('Refresh models');
                     if (isSuccess(response)) {
                         resultSpan.empty().append(statusSpan(COLOR_ACCENT, '✓', responseMessage(response, 'Model list refreshed.')));
                         setTimeout(function() { location.reload(); }, 1000);
@@ -186,7 +186,7 @@
                     }
                 },
                 error: function() {
-                    btn.prop('disabled', false).text('Refresh Models');
+                    btn.prop('disabled', false).text('Refresh models');
                     resultSpan.empty().append(statusSpan(COLOR_ERR, '✗', 'Request failed. Please try again.'));
                 }
             });
@@ -210,7 +210,7 @@
                     nonce: adminData.gdprPurgeNonce || ''
                 },
                 success: function(response) {
-                    btn.prop('disabled', false).text('Anonymize Existing Queries');
+                    btn.prop('disabled', false).text('Anonymize existing queries');
                     if (isSuccess(response)) {
                         resultSpan.empty().append(statusSpan(COLOR_OK, '', responseMessage(response, 'Done.')));
                     } else {
@@ -218,7 +218,7 @@
                     }
                 },
                 error: function() {
-                    btn.prop('disabled', false).text('Anonymize Existing Queries');
+                    btn.prop('disabled', false).text('Anonymize existing queries');
                     resultSpan.empty().append(statusSpan(COLOR_ERR, '', 'Request failed. Please try again.'));
                 }
             });
@@ -242,7 +242,7 @@
                     nonce: nonce
                 },
                 success: function(response) {
-                    btn.prop('disabled', false).text('Clear Cache Now');
+                    btn.prop('disabled', false).text('Clear cache now');
                     if (isSuccess(response)) {
                         resultSpan.empty().append(statusSpan(COLOR_ACCENT, '✓', responseMessage(response, 'Cache cleared.')));
                     } else {
@@ -250,7 +250,7 @@
                     }
                 },
                 error: function() {
-                    btn.prop('disabled', false).text('Clear Cache Now');
+                    btn.prop('disabled', false).text('Clear cache now');
                     resultSpan.empty().append(statusSpan(COLOR_ERR, '✗', 'Request failed. Please try again.'));
                 }
             });
@@ -278,7 +278,7 @@
                     nonce: nonce
                 },
                 success: function(response) {
-                    btn.prop('disabled', false).text('Scan & Remove Spam');
+                    btn.prop('disabled', false).text('Scan & remove spam');
                     if (isSuccess(response)) {
                         var deleted = (response.data && response.data.deleted) || 0;
                         resultSpan.empty().append(statusSpan(deleted > 0 ? COLOR_OK : COLOR_MUTED, '', responseMessage(response, 'Scan complete.')));
@@ -290,7 +290,7 @@
                     }
                 },
                 error: function() {
-                    btn.prop('disabled', false).text('Scan & Remove Spam');
+                    btn.prop('disabled', false).text('Scan & remove spam');
                     resultSpan.empty().append(statusSpan(COLOR_ERR, '', 'Request failed. Please try again.'));
                 }
             });

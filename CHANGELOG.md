@@ -5,6 +5,15 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.0] - 2026-12-14
+
+### Changed
+- **Summaries stay cached longer.** New installs cache an answer for 24 hours instead of one hour, and publishing a post the summaries search (any searchable type, or the ones picked in settings) starts a fresh cache, so a new article is never hidden behind an old answer.
+- **Admin copy in sentence case.** Settings, analytics, the dashboard widget and the admin menu use sentence-case labels and buttons ("Save settings", "Cache hit rate", "AI search").
+- **Gold Save button.** WordPress's own button styles had turned Save blue and square. It now matches the other buttons.
+- **API key from wp-config.php.** The green "Secure Mode" box with a lock emoji and the empty grey key field are gone. A one-line note says the key comes from the constant.
+- The "Hiding zero-result entries" filter on analytics is a neutral button instead of a blue chip, and the chart emoji on empty states is gone.
+
 ## [2.4.1] - 2026-12-14
 
 ### Changed
