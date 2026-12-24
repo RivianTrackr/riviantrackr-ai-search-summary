@@ -58,6 +58,8 @@ class PointToPointBox {
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 		add_action( 'admin_menu', array( $this, 'add_admin_page' ), 20 );
 		( new PointToPointRollout() )->register();
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_article_box' ) );
+		add_filter( 'the_content', array( $this, 'add_article_box' ), 20 );
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'riviantrackr p2p-questions', array( $this, 'cli_questions' ) );
 		}
@@ -229,6 +231,59 @@ class PointToPointBox {
 	/* ---------------------------------------------------------
 	 *  Shortcodes
 	 * --------------------------------------------------------- */
+
+	/* ---------------------------------------------------------
+	 *  Box in Point to Point articles
+	 * --------------------------------------------------------- */
+
+	/**
+	 * Whether the current single post is a Point to Point article.
+	 */
+	private function is_p2p_article(): bool {
+		if ( ! is_singular( 'post' ) || is_feed() ) {
+			return false;
+		}
+		$id = (int) get_queried_object_id();
+		foreach ( $this->knowledge->articles() as $a ) {
+			if ( (int) $a['id'] === $id ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public function enqueue_article_box(): void {
+		if ( $this->is_p2p_article() ) {
+			$base = plugin_dir_url( dirname( __DIR__ ) . '/riviantrackr-ai-search-summary.php' );
+			wp_enqueue_style( 'riviantrackr-p2p', $base . 'assets/riviantrackr-p2p' . RIVIANTRACKR_ASSET_SUFFIX . '.css', array(), RIVIANTRACKR_VERSION );
+		}
+	}
+
+	/**
+	 * Put a short "ask about Point to Point" box after the first paragraph.
+	 */
+	public function add_article_box( $content ) {
+		if ( ! in_the_loop() || ! is_main_query() || ! $this->is_p2p_article() ) {
+			return $content;
+		}
+		$at = strpos( (string) $content, '</p>' );
+		if ( false === $at ) {
+			return $content;
+		}
+		$at += 4;
+		return substr( $content, 0, $at ) . self::article_box_html( (string) apply_filters( 'riviantrackr_p2p_hub_url', home_url( '/point-to-point/' ) ) ) . substr( $content, $at );
+	}
+
+	public static function article_box_html( string $hub ): string {
+		return '<aside class="rtp2p-promo" aria-labelledby="rtp2p-promo-l">'
+			. '<p class="rtp2p-promo-l" id="rtp2p-promo-l">Ask anything about Point to Point</p>'
+			. '<p class="rtp2p-promo-t">Get an answer from my drives and articles, with a link to the exact moment in the video.</p>'
+			. '<form class="rtp2p-form" action="' . esc_url( $hub ) . '" method="get">'
+			. '<div class="rtp2p-field"><label class="rtp2p-sr" for="rtp2p-promo-q">Your question</label>'
+			. '<input id="rtp2p-promo-q" name="ask" type="text" required minlength="3" maxlength="' . (int) self::MAX_LENGTH . '" autocomplete="off" enterkeyhint="search" placeholder="Does it stop for school buses?"></div>'
+			. '<button class="rtp2p-btn" type="submit">Ask</button>'
+			. '</form></aside>';
+	}
 
 	private function enqueue(): void {
 		if ( $this->assets_added ) {

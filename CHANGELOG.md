@@ -5,6 +5,11 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.0] - 2026-12-24
+
+### Added
+- Point to Point articles (the ones the question box answers from) get a short "Ask anything about Point to Point" box after the first paragraph. It sends the question to the hub page (`riviantrackr_p2p_hub_url` filter, default `/point-to-point/`), which asks it straight away from `?ask=`.
+
 ## [2.8.0] - 2026-12-24
 
 ### Added

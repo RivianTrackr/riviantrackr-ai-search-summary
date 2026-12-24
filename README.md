@@ -177,6 +177,10 @@ The Point to Point invite count from Roamer's public tracker (https://evroamer.c
 [riviantrackr_p2p_stat name="invited" fallback="384"] invited
 ```
 
+### Box in Point to Point articles
+
+Every post with "Point to Point" in the title gets a small callout after its first paragraph with a question field. It sends the visitor to the hub page with `?ask=<question>`, and the box there asks it on load. Change the hub with the `riviantrackr_p2p_hub_url` filter.
+
 ### `wp riviantrackr p2p-questions`
 
 Prints the Point to Point questions no video or article answers yet (verdict `not_covered`), one per line, oldest first. Off-topic questions (`off_topic`) are left out. `--since=YYYY-MM-DD` keeps only questions first asked on or after that date.

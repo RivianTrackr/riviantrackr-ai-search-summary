@@ -137,3 +137,9 @@ if ( ! function_exists( 'delete_transient' ) ) {
 // Load the autoloader.
 require_once dirname( __DIR__ ) . '/includes/class-autoloader.php';
 RivianTrackr\AISearchSummary\Autoloader::register( dirname( __DIR__ ) . '/includes' );
+
+if ( ! function_exists( 'esc_url' ) ) {
+	function esc_url( $url ) {
+		return htmlspecialchars( (string) $url, ENT_QUOTES, 'UTF-8' );
+	}
+}
