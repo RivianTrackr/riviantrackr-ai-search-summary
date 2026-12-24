@@ -177,6 +177,10 @@ The Point to Point invite count from Roamer's public tracker (https://evroamer.c
 [riviantrackr_p2p_stat name="invited" fallback="384"] invited
 ```
 
+### `wp riviantrackr p2p-questions`
+
+Prints the Point to Point questions no video or article answers yet (verdict `not_covered`), one per line, oldest first. Off-topic questions (`off_topic`) are left out. `--since=YYYY-MM-DD` keeps only questions first asked on or after that date.
+
 ## Hooks & Filters
 
 The plugin integrates with WordPress through standard hooks:

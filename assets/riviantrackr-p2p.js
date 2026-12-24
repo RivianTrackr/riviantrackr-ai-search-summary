@@ -43,6 +43,11 @@
 
 	function render(q, d) {
 		var head = '<p class="rtp2p-q">' + esc(q) + '</p>';
+		if (d && d.verdict === 'off_topic') {
+			out.innerHTML = '<div class="rtp2p-none">' + head.replace('class="rtp2p-q"', 'class="rtp2p-q" style="margin-bottom:6px"') +
+				'<h3>That\'s not a Point to Point question</h3><p>This box only answers questions about Rivian Point to Point, from my drives and articles.</p></div>';
+			return;
+		}
 		if (!d || d.verdict === 'not_covered') {
 			out.innerHTML = '<div class="rtp2p-none">' + head.replace('class="rtp2p-q"', 'class="rtp2p-q" style="margin-bottom:6px"') +
 				'<h3>I haven\'t covered that yet</h3><p>Nothing in my videos, articles or Rivian\'s guide answers it, so it\'s on my list for a future drive.</p></div>';

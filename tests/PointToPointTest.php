@@ -154,4 +154,31 @@ class PointToPointTest extends TestCase {
 			}
 		}
 	}
+
+	public function test_off_topic_is_kept_with_no_answer(): void {
+		$out = PointToPoint::normalize_answer(
+			array( 'verdict' => 'off_topic', 'answer' => '', 'sources' => array() ),
+			$this->videos(),
+			$this->articles()
+		);
+		$this->assertSame( 'off_topic', $out['verdict'] );
+		$this->assertSame( '', $out['answer'] );
+		$this->assertSame( array(), $out['sources'] );
+		$this->assertContains( 'off_topic', ( new ApiHandler() )->get_p2p_response_schema()['properties']['verdict']['enum'] );
+	}
+
+	public function test_not_covered_list_skips_off_topic_and_old(): void {
+		update_option(
+			PointToPointBox::QUESTIONS_OPTION,
+			array(
+				'a' => array( 'q' => 'Railroad crossings?', 'verdict' => 'not_covered', 'first' => 200 ),
+				'b' => array( 'q' => 'Can it drift?', 'verdict' => 'off_topic', 'first' => 300 ),
+				'c' => array( 'q' => 'Wide turns?', 'verdict' => 'not_covered', 'first' => 100 ),
+				'd' => array( 'q' => 'Roundabouts?', 'verdict' => 'yes', 'first' => 400 ),
+			)
+		);
+		$this->assertSame( array( 'Wide turns?', 'Railroad crossings?' ), PointToPointBox::not_covered() );
+		$this->assertSame( array( 'Railroad crossings?' ), PointToPointBox::not_covered( 150 ) );
+		delete_option( PointToPointBox::QUESTIONS_OPTION );
+	}
 }
