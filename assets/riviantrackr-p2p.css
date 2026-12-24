@@ -115,6 +115,10 @@
 .rtp2p-promo .rtp2p-form { margin: 0; }
 .rtp2p-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (max-width: 600px) {
+	/* One swipeable row of example questions instead of a tall stack. */
+	.rtp2p-ex { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+	.rtp2p-ex::-webkit-scrollbar { display: none; }
+	.rtp2p-ex button { flex: none; white-space: nowrap; scroll-snap-align: start; }
 	.rtp2p-promo { padding: 16px; }
 	.rtp2p-promo .rtp2p-form { flex-direction: column; align-items: stretch; }
 }
