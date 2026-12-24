@@ -58,6 +58,9 @@ class PointToPointBox {
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 		add_action( 'admin_menu', array( $this, 'add_admin_page' ), 20 );
 		( new PointToPointRollout() )->register();
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			\WP_CLI::add_command( 'riviantrackr p2p-questions', array( $this, 'cli_questions' ) );
+		}
 	}
 
 	/* ---------------------------------------------------------
@@ -374,6 +377,40 @@ class PointToPointBox {
 	 *  Admin
 	 * --------------------------------------------------------- */
 
+	/**
+	 * Print the not covered questions, one per line.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--since=<date>]
+	 * : Only questions first asked on or after this date (YYYY-MM-DD, site time zone).
+	 *
+	 * @param array $args  Positional args.
+	 * @param array $assoc Named args.
+	 */
+	public function cli_questions( array $args, array $assoc ): void {
+		$since = isset( $assoc['since'] ) ? strtotime( $assoc['since'] . ' 00:00:00 ' . wp_timezone_string() ) : 0;
+		foreach ( self::not_covered( (int) $since ) as $q ) {
+			\WP_CLI::line( $q );
+		}
+	}
+
+	/**
+	 * Not covered questions first asked at or after a time, oldest first.
+	 *
+	 * @param int $since Unix time.
+	 * @return string[]
+	 */
+	public static function not_covered( int $since = 0 ): array {
+		$list = get_option( self::QUESTIONS_OPTION, array() );
+		$rows = array_filter(
+			is_array( $list ) ? $list : array(),
+			static fn( $r ) => 'not_covered' === ( $r['verdict'] ?? '' ) && (int) ( $r['first'] ?? 0 ) >= $since
+		);
+		uasort( $rows, static fn( $a, $b ) => (int) $a['first'] <=> (int) $b['first'] );
+		return array_values( array_map( static fn( $r ) => (string) $r['q'], $rows ) );
+	}
+
 	public function add_admin_page(): void {
 		add_submenu_page(
 			'riviantrackr-settings',
@@ -393,8 +430,11 @@ class PointToPointBox {
 			delete_option( self::QUESTIONS_OPTION );
 		}
 
-		$list = get_option( self::QUESTIONS_OPTION, array() );
-		$list = is_array( $list ) ? array_values( $list ) : array();
+		$list      = get_option( self::QUESTIONS_OPTION, array() );
+		$list      = is_array( $list ) ? array_values( $list ) : array();
+		$all       = count( $list );
+		$list      = array_values( array_filter( $list, static fn( $r ) => 'off_topic' !== ( $r['verdict'] ?? '' ) ) );
+		$off_topic = $all - count( $list );
 		usort(
 			$list,
 			static function ( $a, $b ) {
@@ -411,7 +451,7 @@ class PointToPointBox {
 			'sometimes'   => 'Sometimes',
 			'no'          => 'No',
 			'rivian_no'   => 'Rivian says no',
-			'info'        => 'Answered',
+			'info'        => 'Explained',
 			'not_covered' => 'Not covered',
 		);
 		$videos  = $this->knowledge->videos();
@@ -421,7 +461,7 @@ class PointToPointBox {
 		<div class="riviantrackr-settings-wrap">
 			<div class="riviantrackr-header">
 				<h1>Point to Point questions</h1>
-				<p>What visitors ask the question box on the Point to Point page. Not covered ones come first: those are questions none of your videos or articles answer yet.</p>
+				<p>What visitors ask the question box on the Point to Point page. Not covered ones come first: those are questions none of your videos or articles answer yet. Explained means the answer isn't a yes or no, like how it works or what it costs.<?php echo $off_topic ? ' ' . esc_html( number_format( $off_topic ) . ( 1 === $off_topic ? ' off-topic question is' : ' off-topic questions are' ) . ' left out.' ) : ''; ?></p>
 			</div>
 			<div class="riviantrackr-section">
 				<div class="riviantrackr-section-header">

@@ -5,6 +5,15 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.8.0] - 2026-12-24
+
+### Added
+- The Point to Point box has an `off_topic` verdict for jokes, comments and questions that aren't about Point to Point. The page says it only answers Point to Point questions, and the questions screen leaves these out.
+- `wp riviantrackr p2p-questions [--since=YYYY-MM-DD]` prints the not covered questions, one per line, oldest first.
+
+### Changed
+- On the Point to Point questions screen, "Answered" is now "Explained": answers that aren't a yes or no, like how it works or what it costs.
+
 ## [2.7.1] - 2026-12-24
 
 ### Fixed

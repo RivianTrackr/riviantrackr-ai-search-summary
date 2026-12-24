@@ -19,7 +19,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 class PointToPoint {
 
 	/** Verdicts the model may give. */
-	public const VERDICTS = array( 'yes', 'sometimes', 'no', 'rivian_no', 'info', 'not_covered' );
+	public const VERDICTS = array( 'yes', 'sometimes', 'no', 'rivian_no', 'info', 'not_covered', 'off_topic' );
+
+	/** Verdicts that carry no answer. */
+	public const EMPTY_VERDICTS = array( 'not_covered', 'off_topic' );
 
 	/** Longest article text sent to the model, in characters. */
 	private const ARTICLE_MAX_CHARS = 12000;
@@ -225,7 +228,8 @@ class PointToPoint {
 		if ( ! in_array( $verdict, self::VERDICTS, true ) ) {
 			return null;
 		}
-		if ( '' === $answer && 'not_covered' !== $verdict ) {
+		$empty = in_array( $verdict, self::EMPTY_VERDICTS, true );
+		if ( '' === $answer && ! $empty ) {
 			return null;
 		}
 
@@ -288,8 +292,9 @@ class PointToPoint {
 		}
 
 		// An answer with nothing to back it is not shown.
-		if ( empty( $sources ) && 'not_covered' !== $verdict ) {
+		if ( empty( $sources ) && ! $empty ) {
 			$verdict = 'not_covered';
+			$empty   = true;
 		}
 
 		$versions = array_keys( $software );
@@ -297,9 +302,9 @@ class PointToPoint {
 
 		return array(
 			'verdict'  => $verdict,
-			'answer'   => 'not_covered' === $verdict ? '' : $answer,
-			'sources'  => 'not_covered' === $verdict ? array() : $sources,
-			'software' => 'not_covered' === $verdict ? '' : (string) end( $versions ),
+			'answer'   => $empty ? '' : $answer,
+			'sources'  => $empty ? array() : $sources,
+			'software' => $empty ? '' : (string) end( $versions ),
 		);
 	}
 
