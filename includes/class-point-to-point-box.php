@@ -57,6 +57,7 @@ class PointToPointBox {
 		add_shortcode( 'riviantrackr_p2p_news', array( $this, 'render_news' ) );
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 		add_action( 'admin_menu', array( $this, 'add_admin_page' ), 20 );
+		( new PointToPointRollout() )->register();
 	}
 
 	/* ---------------------------------------------------------
@@ -300,15 +301,26 @@ class PointToPointBox {
 
 		$items = array();
 		foreach ( $this->knowledge->articles() as $a ) {
-			$items[] = array( $a['date'], $a['title'], $a['url'], 'Article' );
+			$items[] = array(
+				'date'  => $a['date'],
+				'title' => $a['title'],
+				'url'   => $a['url'],
+				'id'    => (int) $a['id'],
+			);
 		}
 		foreach ( $this->knowledge->videos() as $v ) {
-			$items[] = array( $v['date'], $v['title'], 'https://www.youtube.com/watch?v=' . rawurlencode( $v['id'] ), $v['kind'] );
+			$items[] = array(
+				'date'  => $v['date'],
+				'title' => $v['title'],
+				'url'   => 'https://www.youtube.com/watch?v=' . rawurlencode( $v['id'] ),
+				'video' => $v['id'],
+				'kind'  => $v['kind'],
+			);
 		}
 		usort(
 			$items,
 			static function ( $a, $b ) {
-				return strcmp( $b[0], $a[0] );
+				return strcmp( $b['date'], $a['date'] );
 			}
 		);
 		$items = array_slice( $items, 0, $count );
@@ -319,10 +331,37 @@ class PointToPointBox {
 		ob_start();
 		?>
 		<ol class="rtp2p-news">
-			<?php foreach ( $items as $it ) : ?>
+			<?php
+			foreach ( $items as $it ) :
+				if ( isset( $it['video'] ) ) {
+					$label   = $it['kind'];
+					$excerpt = '';
+					$image   = '<img src="' . esc_url( 'https://i.ytimg.com/vi/' . rawurlencode( $it['video'] ) . '/hqdefault.jpg' ) . '" alt="" loading="lazy" decoding="async" width="480" height="360">';
+				} else {
+					$cats    = get_the_category( $it['id'] );
+					$label   = $cats ? html_entity_decode( $cats[0]->name, ENT_QUOTES, 'UTF-8' ) : 'Article';
+					$excerpt = wp_trim_words( get_the_excerpt( $it['id'] ), 26, '…' );
+					$image   = get_the_post_thumbnail(
+						$it['id'],
+						'medium_large',
+						array(
+							'alt'     => '',
+							'loading' => 'lazy',
+						)
+					);
+				}
+				?>
 				<li>
-					<a href="<?php echo esc_url( $it[2] ); ?>"><?php echo esc_html( $it[1] ); ?></a>
-					<p><?php echo esc_html( $it[3] ); ?> · <span class="rtp2p-date"><?php echo esc_html( PointToPoint::short_date( $it[0] ) ); ?></span></p>
+					<?php if ( $image ) : ?>
+						<a class="rtp2p-news-img" href="<?php echo esc_url( $it['url'] ); ?>" tabindex="-1" aria-hidden="true"><?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<?php endif; ?>
+					<div class="rtp2p-news-body">
+						<h3><a href="<?php echo esc_url( $it['url'] ); ?>"><?php echo esc_html( $it['title'] ); ?></a></h3>
+						<?php if ( $excerpt ) : ?>
+							<p class="rtp2p-news-ex"><?php echo esc_html( $excerpt ); ?></p>
+						<?php endif; ?>
+						<p class="rtp2p-news-meta"><span><?php echo esc_html( $label ); ?></span><time datetime="<?php echo esc_attr( $it['date'] ); ?>"><?php echo esc_html( wp_date( 'F j, Y', (int) strtotime( $it['date'] . ' 12:00:00' ) ) ); ?></time></p>
+					</div>
 				</li>
 			<?php endforeach; ?>
 		</ol>
@@ -387,6 +426,8 @@ class PointToPointBox {
 				<div class="riviantrackr-section-header">
 					<h2><?php echo esc_html( number_format( count( $list ) ) ); ?> questions, <?php echo esc_html( number_format( $missing ) ); ?> not covered</h2>
 					<p>Answering from <?php echo esc_html( number_format( count( $videos ) ) ); ?> videos (<?php echo esc_html( number_format( $notes ) ); ?> notes) and <?php echo esc_html( number_format( count( $this->knowledge->articles() ) ) ); ?> articles with Point to Point in the title. Notes file: <code><?php echo esc_html( $this->knowledge->sources_path() ); ?></code></p>
+					<?php $rollout = PointToPointRollout::data(); ?>
+					<p>Invite count from Roamer: <?php echo empty( $rollout['invited'] ) ? 'not read yet' : esc_html( number_format( (int) $rollout['invited'] ) . ' of ' . number_format( (int) ( $rollout['eligible'] ?? 0 ) ) . ', read ' . wp_date( 'M j, Y g:i a', (int) strtotime( $rollout['fetched'] . ' UTC' ) ) ); ?>. It's read once a day.<?php echo empty( $rollout['error'] ) ? '' : ' Last try failed: ' . esc_html( $rollout['error'] ); ?></p>
 				</div>
 				<div class="riviantrackr-section-content">
 					<?php if ( ! $list ) : ?>
