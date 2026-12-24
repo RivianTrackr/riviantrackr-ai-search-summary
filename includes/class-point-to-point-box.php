@@ -347,6 +347,7 @@ class PointToPointBox {
 						array(
 							'alt'     => '',
 							'loading' => 'lazy',
+							'sizes'   => '(max-width: 600px) 112px, 240px',
 						)
 					);
 				}
