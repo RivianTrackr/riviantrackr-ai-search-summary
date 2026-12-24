@@ -13,7 +13,7 @@
 	var chips = document.querySelectorAll('.rtp2p-ex button');
 	var token = null;
 	var busy = false;
-	var WORD = { yes: 'Yes', sometimes: 'Sometimes', no: 'No' };
+	var WORD = { yes: 'Yes', sometimes: 'Sometimes', no: 'No', rivian_no: 'Rivian says no' };
 
 	function esc(s) {
 		return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {

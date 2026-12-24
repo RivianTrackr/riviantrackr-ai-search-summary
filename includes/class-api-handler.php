@@ -159,7 +159,8 @@ Answer only from the knowledge below. It is everything you know about Point to P
 verdict:
 - yes: the sources show Point to Point handles it.
 - sometimes: the sources show it handled it some times and not others, or only partly.
-- no: the sources show it can\'t, or Rivian says it won\'t or says not to use it there. Rivian\'s word wins over a drive where it happened to work: say no, then say what happened on that drive. For example, Rivian says not to use it on wet roads, so a rain question is no even though one of my drives in light rain went fine.
+- no: the sources show it can\'t, or Rivian says it won\'t.
+- rivian_no: Rivian says not to use it there, but one of my drives shows it working anyway. Rivian\'s word wins over a drive where it happened to work: say what Rivian says, then what happened on that drive. For example, Rivian says not to use it on wet roads, so a rain question is rivian_no even though one of my drives in light rain went fine.
 - info: the question isn\'t a can or does question (price, how to turn it on, which vehicles), and the sources answer it.
 - not_covered: the sources don\'t answer it.
 
@@ -177,7 +178,7 @@ sources: one to four of the notes or articles the answer rests on, the strongest
 			'properties'           => array(
 				'verdict' => array(
 					'type' => 'string',
-					'enum' => array( 'yes', 'sometimes', 'no', 'info', 'not_covered' ),
+					'enum' => array( 'yes', 'sometimes', 'no', 'rivian_no', 'info', 'not_covered' ),
 				),
 				'answer'  => array( 'type' => 'string' ),
 				'sources' => array(

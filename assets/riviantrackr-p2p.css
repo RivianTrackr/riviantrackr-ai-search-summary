@@ -59,7 +59,7 @@
 .rtp2p-v { margin-top: 4px !important; font-size: 16px; font-weight: 600; color: var(--rtp2p-heading); }
 .rtp2p-v.is-yes { color: var(--rtp2p-success); }
 .rtp2p-v.is-sometimes { color: var(--rtp2p-accent-text); }
-.rtp2p-v.is-no { color: var(--rtp2p-error); }
+.rtp2p-v.is-no, .rtp2p-v.is-rivian_no { color: var(--rtp2p-error); }
 .rtp2p-t { margin-top: 6px !important; max-width: 760px; font-size: 16px; line-height: 1.6; }
 .rtp2p .rtp2p-ans h3 { margin-top: 20px; font-size: 15px; font-weight: 600; color: var(--rtp2p-heading); }
 .rtp2p .rtp2p-ans .rtp2p-none h3 { margin-top: 0; }

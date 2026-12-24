@@ -114,6 +114,20 @@ class PointToPointTest extends TestCase {
 		$this->assertNull( PointToPoint::normalize_answer( array( 'verdict' => 'maybe' ), array(), array() ) );
 	}
 
+	public function test_rivian_no_is_a_verdict(): void {
+		$out = PointToPoint::normalize_answer(
+			array(
+				'verdict' => 'rivian_no',
+				'answer'  => 'Rivian says not to use it on wet roads.',
+				'sources' => array( array( 'type' => 'article', 'video_id' => '', 'seconds' => 0, 'post_id' => 20244, 'label' => '' ) ),
+			),
+			$this->videos(),
+			$this->articles()
+		);
+		$this->assertSame( 'rivian_no', $out['verdict'] );
+		$this->assertContains( 'rivian_no', ( new ApiHandler() )->get_p2p_response_schema()['properties']['verdict']['enum'] );
+	}
+
 	public function test_clock(): void {
 		$this->assertSame( '1:04:57', PointToPoint::clock( 3897 ) );
 		$this->assertSame( '4:57', PointToPoint::clock( 297, false ) );

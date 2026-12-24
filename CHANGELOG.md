@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.6.0] - 2026-12-23
 
 ### Added
-- **Point to Point question box.** `[riviantrackr_p2p_ask]` answers owner questions about Rivian Point to Point from timestamped notes on Jose's drive videos and the site's Point to Point articles. Each answer has a verdict (yes, sometimes, no), two or three sentences and sources that link to the exact moment in a video. Questions nothing covers say so instead of guessing.
+- **Point to Point question box.** `[riviantrackr_p2p_ask]` answers owner questions about Rivian Point to Point from timestamped notes on Jose's drive videos and the site's Point to Point articles. Each answer has a verdict (yes, sometimes, no, or "Rivian says no" where Rivian warns against it but a drive went fine), one to three sentences and sources that link to the exact moment in a video. Questions nothing covers say so instead of guessing.
 - **Point to Point news list.** `[riviantrackr_p2p_news count="6"]` lists the newest Point to Point articles and videos.
 - **AI search → Point to Point** admin screen: every question visitors ask, not covered ones first.
 - `tools/p2p/build_sources.py` turns video transcripts into `data/p2p-sources.json`. A copy at `uploads/riviantrackr-p2p/p2p-sources.json` wins over the bundled file, so new videos don't need a release.

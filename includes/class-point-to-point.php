@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class PointToPoint {
 
 	/** Verdicts the model may give. */
-	public const VERDICTS = array( 'yes', 'sometimes', 'no', 'info', 'not_covered' );
+	public const VERDICTS = array( 'yes', 'sometimes', 'no', 'rivian_no', 'info', 'not_covered' );
 
 	/** Longest article text sent to the model, in characters. */
 	private const ARTICLE_MAX_CHARS = 12000;

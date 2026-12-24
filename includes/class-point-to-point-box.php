@@ -370,6 +370,7 @@ class PointToPointBox {
 			'yes'         => 'Yes',
 			'sometimes'   => 'Sometimes',
 			'no'          => 'No',
+			'rivian_no'   => 'Rivian says no',
 			'info'        => 'Answered',
 			'not_covered' => 'Not covered',
 		);
