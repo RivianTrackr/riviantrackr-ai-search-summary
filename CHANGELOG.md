@@ -5,6 +5,11 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.5] - 2026-12-24
+
+### Changed
+- Admin: the Analytics page badges (AI success, Cache, Helpful), the "entries" count and the large dataset note are 12px, up from 11px.
+
 ## [2.9.4] - 2026-12-24
 
 ### Changed
