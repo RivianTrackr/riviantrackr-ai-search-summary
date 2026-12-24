@@ -1,0 +1,326 @@
+<?php
+declare(strict_types=1);
+
+namespace RivianTrackr\AISearchSummary;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * What the Point to Point question box answers from.
+ *
+ * Two kinds of source: timestamped notes from Jose's Point to Point videos
+ * (data/p2p-sources.json, built by tools/p2p/build_sources.py) and the site's
+ * Point to Point articles. The model only ever sees these, and every source
+ * it cites is checked against them here before it reaches the page, so a
+ * link always points at a real video moment or a real post.
+ */
+class PointToPoint {
+
+	/** Verdicts the model may give. */
+	public const VERDICTS = array( 'yes', 'sometimes', 'no', 'info', 'not_covered' );
+
+	/** Longest article text sent to the model, in characters. */
+	private const ARTICLE_MAX_CHARS = 12000;
+
+	/** Most sources shown under an answer. */
+	public const MAX_SOURCES = 4;
+
+	/** Seconds a video link starts before the cited moment. */
+	public const LEAD_IN = 5;
+
+	/** @var array|null */
+	private $videos = null;
+
+	/**
+	 * Path of the notes file: an override in uploads, else the bundled copy.
+	 */
+	public function sources_path(): string {
+		$path = '';
+		if ( function_exists( 'wp_upload_dir' ) ) {
+			$uploads = wp_upload_dir( null, false );
+			if ( ! empty( $uploads['basedir'] ) ) {
+				$path = trailingslashit( $uploads['basedir'] ) . 'riviantrackr-p2p/p2p-sources.json';
+			}
+		}
+		if ( '' === $path || ! is_readable( $path ) ) {
+			$path = dirname( __DIR__ ) . '/data/p2p-sources.json';
+		}
+		return (string) apply_filters( 'riviantrackr_p2p_sources_path', $path );
+	}
+
+	/**
+	 * Videos with their notes, oldest first.
+	 *
+	 * @return array<int, array>
+	 */
+	public function videos(): array {
+		if ( null === $this->videos ) {
+			$path         = $this->sources_path();
+			$raw          = is_readable( $path ) ? file_get_contents( $path ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$this->videos = self::parse_videos( (string) $raw );
+		}
+		return $this->videos;
+	}
+
+	/**
+	 * Parse and clean the notes file.
+	 *
+	 * @param string $json File contents.
+	 * @return array<int, array>
+	 */
+	public static function parse_videos( string $json ): array {
+		$data = json_decode( $json, true );
+		if ( ! is_array( $data ) || empty( $data['videos'] ) || ! is_array( $data['videos'] ) ) {
+			return array();
+		}
+		$out = array();
+		foreach ( $data['videos'] as $v ) {
+			if ( empty( $v['id'] ) || ! preg_match( '/^[A-Za-z0-9_-]{6,20}$/', (string) $v['id'] ) || empty( $v['notes'] ) || ! is_array( $v['notes'] ) ) {
+				continue;
+			}
+			$notes = array();
+			foreach ( $v['notes'] as $n ) {
+				if ( ! isset( $n['s'], $n['note'] ) ) {
+					continue;
+				}
+				$notes[] = array(
+					's'      => max( 0, (int) $n['s'] ),
+					'topic'  => (string) ( $n['topic'] ?? '' ),
+					'note'   => (string) $n['note'],
+					'quote'  => (string) ( $n['quote'] ?? '' ),
+					'result' => (string) ( $n['result'] ?? 'info' ),
+				);
+			}
+			$out[] = array(
+				'id'       => (string) $v['id'],
+				'title'    => (string) ( $v['title'] ?? '' ),
+				'date'     => (string) ( $v['date'] ?? '' ),
+				'kind'     => (string) ( $v['kind'] ?? 'Video' ),
+				'vehicle'  => (string) ( $v['vehicle'] ?? '' ),
+				'software' => (string) ( $v['software'] ?? '' ),
+				'length'   => (int) ( $v['length'] ?? 0 ),
+				'hash'     => (string) ( $v['transcript_hash'] ?? '' ),
+				'notes'    => $notes,
+			);
+		}
+		usort(
+			$out,
+			static function ( $a, $b ) {
+				return strcmp( $a['date'], $b['date'] );
+			}
+		);
+		return $out;
+	}
+
+	/**
+	 * Published Point to Point articles, oldest first.
+	 *
+	 * Posts with "Point to Point" in the title, plus any IDs added through the
+	 * riviantrackr_p2p_post_ids filter (articles that cover it without saying
+	 * so in the title).
+	 *
+	 * @return array<int, array>
+	 */
+	public function articles(): array {
+		global $wpdb;
+		$ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare(
+				"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ('post','news') AND post_title LIKE %s",
+				'%' . $wpdb->esc_like( 'Point to Point' ) . '%'
+			)
+		);
+		$ids = array_merge( array_map( 'intval', (array) $ids ), array_map( 'intval', (array) apply_filters( 'riviantrackr_p2p_post_ids', array() ) ) );
+		$ids = array_values( array_unique( array_filter( $ids ) ) );
+		if ( empty( $ids ) ) {
+			return array();
+		}
+
+		$posts = get_posts(
+			array(
+				'post__in'         => $ids,
+				'post_type'        => 'any',
+				'post_status'      => 'publish',
+				'posts_per_page'   => 40,
+				'orderby'          => 'date',
+				'order'            => 'ASC',
+				'suppress_filters' => true,
+			)
+		);
+
+		$out = array();
+		foreach ( $posts as $post ) {
+			$text = preg_replace( '#<style\b[^>]*>.*?</style>|<script\b[^>]*>.*?</script>#is', ' ', (string) $post->post_content );
+			$text = wp_strip_all_tags( strip_shortcodes( (string) $text ) );
+			$text = trim( (string) preg_replace( '/\s+/', ' ', html_entity_decode( $text, ENT_QUOTES, 'UTF-8' ) ) );
+			$out[] = array(
+				'id'       => (int) $post->ID,
+				'title'    => html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ),
+				'url'      => (string) get_permalink( $post ),
+				'date'     => get_the_date( 'Y-m-d', $post ),
+				'modified' => (string) $post->post_modified_gmt,
+				'content'  => mb_substr( $text, 0, self::ARTICLE_MAX_CHARS ),
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * The knowledge block sent to the model. Kept byte-stable between
+	 * requests so the prompt cache holds.
+	 *
+	 * @param array $videos   From videos().
+	 * @param array $articles From articles().
+	 */
+	public static function format_knowledge( array $videos, array $articles ): string {
+		$text = "VIDEO NOTES\nEach video lists notes as [s=SECONDS H:MM:SS] topic (result): note \"quote\".\n\n";
+		foreach ( $videos as $v ) {
+			$text .= "VIDEO id={$v['id']} | {$v['kind']} | recorded {$v['date']} | {$v['vehicle']} | software {$v['software']}\nTitle: {$v['title']}\n";
+			foreach ( $v['notes'] as $n ) {
+				$text .= '[s=' . $n['s'] . ' ' . self::clock( $n['s'] ) . '] ' . $n['topic'] . ' (' . $n['result'] . '): ' . $n['note'];
+				if ( '' !== $n['quote'] ) {
+					$text .= ' "' . $n['quote'] . '"';
+				}
+				$text .= "\n";
+			}
+			$text .= "\n";
+		}
+		$text .= "ARTICLES\n\n";
+		foreach ( $articles as $a ) {
+			$text .= "ARTICLE id={$a['id']} | published {$a['date']}\nTitle: {$a['title']}\n{$a['content']}\n\n";
+		}
+		return $text;
+	}
+
+	/**
+	 * Changes whenever a video or an article changes, for cache keys.
+	 */
+	public static function fingerprint( array $videos, array $articles ): string {
+		$parts = array();
+		foreach ( $videos as $v ) {
+			$parts[] = $v['id'] . ':' . $v['hash'] . ':' . count( $v['notes'] );
+		}
+		foreach ( $articles as $a ) {
+			$parts[] = $a['id'] . ':' . $a['modified'];
+		}
+		return substr( md5( implode( '|', $parts ) ), 0, 12 );
+	}
+
+	/**
+	 * Check the model's answer against the sources and build what the page shows.
+	 *
+	 * Video sources must name a known video and a time inside it. Article
+	 * sources must name a known article. URLs, titles and dates come from the
+	 * sources, never from the model.
+	 *
+	 * @param array $raw      Decoded model output.
+	 * @param array $videos   From videos().
+	 * @param array $articles From articles().
+	 * @return array|null Answer for the page, or null when it is unusable.
+	 */
+	public static function normalize_answer( array $raw, array $videos, array $articles ): ?array {
+		$verdict = isset( $raw['verdict'] ) ? (string) $raw['verdict'] : '';
+		$answer  = isset( $raw['answer'] ) ? trim( wp_strip_all_tags( (string) $raw['answer'] ) ) : '';
+		if ( ! in_array( $verdict, self::VERDICTS, true ) ) {
+			return null;
+		}
+		if ( '' === $answer && 'not_covered' !== $verdict ) {
+			return null;
+		}
+
+		$vid = array();
+		foreach ( $videos as $v ) {
+			$vid[ $v['id'] ] = $v;
+		}
+		$art = array();
+		foreach ( $articles as $a ) {
+			$art[ $a['id'] ] = $a;
+		}
+
+		$sources  = array();
+		$seen     = array();
+		$software = array();
+		foreach ( ( isset( $raw['sources'] ) && is_array( $raw['sources'] ) ? $raw['sources'] : array() ) as $s ) {
+			if ( count( $sources ) >= self::MAX_SOURCES ) {
+				break;
+			}
+			$label = isset( $s['label'] ) ? trim( wp_strip_all_tags( (string) $s['label'] ) ) : '';
+			$type  = isset( $s['type'] ) ? (string) $s['type'] : '';
+			if ( 'video' === $type ) {
+				$id = isset( $s['video_id'] ) ? (string) $s['video_id'] : '';
+				$at = isset( $s['seconds'] ) ? (int) $s['seconds'] : -1;
+				if ( ! isset( $vid[ $id ] ) || $at < 0 || ( $vid[ $id ]['length'] > 0 && $at > $vid[ $id ]['length'] ) ) {
+					continue;
+				}
+				$key = $id . '@' . $at;
+				if ( isset( $seen[ $key ] ) ) {
+					continue;
+				}
+				$seen[ $key ] = true;
+				$v            = $vid[ $id ];
+				if ( '' !== $v['software'] ) {
+					$software[ $v['software'] ] = true;
+				}
+				$sources[] = array(
+					'type'  => 'video',
+					'time'  => self::clock( $at, false ),
+					'url'   => 'https://youtu.be/' . rawurlencode( $id ) . '?t=' . max( 0, $at - self::LEAD_IN ),
+					'label' => '' !== $label ? $label : $v['title'],
+					'from'  => $v['title'],
+					'date'  => self::short_date( $v['date'] ),
+				);
+			} elseif ( 'article' === $type ) {
+				$id = isset( $s['post_id'] ) ? (int) $s['post_id'] : 0;
+				if ( ! isset( $art[ $id ] ) || isset( $seen[ 'a' . $id ] ) ) {
+					continue;
+				}
+				$seen[ 'a' . $id ] = true;
+				$sources[]         = array(
+					'type'  => 'article',
+					'time'  => '',
+					'url'   => $art[ $id ]['url'],
+					'label' => $art[ $id ]['title'],
+					'from'  => 'Article',
+					'date'  => self::short_date( $art[ $id ]['date'] ),
+				);
+			}
+		}
+
+		// An answer with nothing to back it is not shown.
+		if ( empty( $sources ) && 'not_covered' !== $verdict ) {
+			$verdict = 'not_covered';
+		}
+
+		$versions = array_keys( $software );
+		sort( $versions );
+
+		return array(
+			'verdict'  => $verdict,
+			'answer'   => 'not_covered' === $verdict ? '' : $answer,
+			'sources'  => 'not_covered' === $verdict ? array() : $sources,
+			'software' => 'not_covered' === $verdict ? '' : (string) end( $versions ),
+		);
+	}
+
+	/**
+	 * Seconds as H:MM:SS (or M:SS when $pad_hours is false and under an hour).
+	 */
+	public static function clock( int $s, bool $pad_hours = true ): string {
+		$h = intdiv( $s, 3600 );
+		$m = intdiv( $s % 3600, 60 );
+		$r = $s % 60;
+		if ( ! $pad_hours && 0 === $h ) {
+			return sprintf( '%d:%02d', $m, $r );
+		}
+		return sprintf( '%d:%02d:%02d', $h, $m, $r );
+	}
+
+	/**
+	 * 2026-12-19 as "Dec 19, 2026".
+	 */
+	public static function short_date( string $ymd ): string {
+		$t = strtotime( $ymd . ' 12:00:00 UTC' );
+		return $t ? gmdate( 'M j, Y', $t ) : '';
+	}
+}

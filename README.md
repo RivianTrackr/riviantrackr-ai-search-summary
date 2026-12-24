@@ -126,6 +126,8 @@ The plugin provides REST API endpoints under `/wp-json/riviantrackr/v1/`:
 | `/summary` | GET | Get AI summary for a search query (param: `q`) |
 | `/log-session-hit` | POST | Log frontend session cache hits |
 | `/feedback` | POST | Submit user feedback on summary quality |
+| `/p2p/token` | GET | Fresh bot-check token for the Point to Point box (never cached) |
+| `/p2p/ask` | GET | Point to Point answer for one question (params: `q`, `bt`, `bts`, `hp`) |
 
 ## Shortcode Reference
 
@@ -150,6 +152,20 @@ Display trending search queries anywhere on your site.
 ```
 [riviantrackr_trending limit="10" title="What People Are Searching" time_period="7" time_unit="days" color="#f5f5f5"]
 ```
+
+### `[riviantrackr_p2p_ask]`
+
+The Point to Point question box. Answers come only from `data/p2p-sources.json` (timestamped notes from the drive videos) and published `post` and `news` items with "Point to Point" in the title. Add other posts with the `riviantrackr_p2p_post_ids` filter. Each answer is a verdict, a short answer in Jose's voice and up to four sources that link to the moment in a video. Visitor questions are listed under AI search → Point to Point.
+
+```
+[riviantrackr_p2p_ask title="Ask about Point to Point" examples="Can Point to Point park?|Does it handle roundabouts?"]
+```
+
+To add a video: put it in `tools/p2p/videos.json`, run `~/Developer/youtube-autopilot/.venv/bin/python tools/p2p/build_sources.py` on the Mac (reads the transcript from youtube-autopilot's work folder, API key from the same Keychain item), check the new notes, then upload `data/p2p-sources.json` to `wp-content/uploads/riviantrackr-p2p/` or ship it in a release. The `riviantrackr_p2p_sources_path` filter points at another file.
+
+### `[riviantrackr_p2p_news]`
+
+Newest Point to Point articles and videos, newest first. `count` is 1 to 20 (default 6).
 
 ## Hooks & Filters
 

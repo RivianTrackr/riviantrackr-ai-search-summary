@@ -1,0 +1,143 @@
+<?php
+declare(strict_types=1);
+
+use PHPUnit\Framework\TestCase;
+use RivianTrackr\AISearchSummary\ApiHandler;
+use RivianTrackr\AISearchSummary\PointToPoint;
+use RivianTrackr\AISearchSummary\PointToPointBox;
+
+class PointToPointTest extends TestCase {
+
+	private function videos(): array {
+		return PointToPoint::parse_videos(
+			json_encode(
+				array(
+					'videos' => array(
+						array(
+							'id'              => 'rr9imx_EL5k',
+							'title'           => 'Rivian R1S Point to Point Beta vs I-4, Disney and Florida Traffic',
+							'date'            => '2026-12-19',
+							'kind'            => 'Livestream',
+							'vehicle'         => 'R1S Gen 2',
+							'software'        => '2026.46',
+							'length'          => 9143,
+							'transcript_hash' => 'abc',
+							'notes'           => array(
+								array( 's' => 2113, 'topic' => 'speed humps', 'note' => 'It was a 50 50 chance.', 'quote' => '50 50', 'result' => 'mixed' ),
+							),
+						),
+						array( 'id' => 'bad id!', 'notes' => array( array( 's' => 1, 'note' => 'x' ) ) ),
+						array(
+							'id'       => '0h2A6eo-Wcc',
+							'title'    => 'Dec 16 stream',
+							'date'     => '2026-12-16',
+							'software' => '2026.46',
+							'length'   => 9182,
+							'notes'    => array( array( 's' => 1728, 'note' => 'It slowed almost to a stop.' ) ),
+						),
+					),
+				)
+			)
+		);
+	}
+
+	private function articles(): array {
+		return array(
+			array(
+				'id'       => 20244,
+				'title'    => 'How to Use Rivian Point to Point',
+				'url'      => 'https://riviantrackr.com/news/rivian-point-to-point-guide/',
+				'date'     => '2026-12-10',
+				'modified' => '2026-12-10 12:00:00',
+				'content'  => 'It will not park.',
+			),
+		);
+	}
+
+	public function test_parse_drops_bad_ids_and_sorts_by_date(): void {
+		$v = $this->videos();
+		$this->assertCount( 2, $v );
+		$this->assertSame( '0h2A6eo-Wcc', $v[0]['id'] );
+		$this->assertSame( 'info', $v[0]['notes'][0]['result'] );
+		$this->assertSame( array(), PointToPoint::parse_videos( 'not json' ) );
+	}
+
+	public function test_knowledge_block_lists_seconds_and_article_ids(): void {
+		$k = PointToPoint::format_knowledge( $this->videos(), $this->articles() );
+		$this->assertStringContainsString( 'VIDEO id=rr9imx_EL5k', $k );
+		$this->assertStringContainsString( '[s=2113 0:35:13] speed humps (mixed): It was a 50 50 chance. "50 50"', $k );
+		$this->assertStringContainsString( 'ARTICLE id=20244', $k );
+		$this->assertSame( $k, PointToPoint::format_knowledge( $this->videos(), $this->articles() ) );
+	}
+
+	public function test_fingerprint_changes_with_articles(): void {
+		$a = PointToPoint::fingerprint( $this->videos(), $this->articles() );
+		$art = $this->articles();
+		$art[0]['modified'] = '2026-12-24 08:00:00';
+		$this->assertNotSame( $a, PointToPoint::fingerprint( $this->videos(), $art ) );
+	}
+
+	public function test_normalize_builds_links_from_sources(): void {
+		$out = PointToPoint::normalize_answer(
+			array(
+				'verdict' => 'sometimes',
+				'answer'  => 'It slowed for most of them.',
+				'sources' => array(
+					array( 'type' => 'video', 'video_id' => 'rr9imx_EL5k', 'seconds' => 2113, 'post_id' => 0, 'label' => '"50 50"' ),
+					array( 'type' => 'video', 'video_id' => 'rr9imx_EL5k', 'seconds' => 2113, 'post_id' => 0, 'label' => 'dup' ),
+					array( 'type' => 'video', 'video_id' => 'made_up_id', 'seconds' => 10, 'post_id' => 0, 'label' => 'x' ),
+					array( 'type' => 'video', 'video_id' => 'rr9imx_EL5k', 'seconds' => 99999, 'post_id' => 0, 'label' => 'too late' ),
+					array( 'type' => 'article', 'video_id' => '', 'seconds' => 0, 'post_id' => 20244, 'label' => 'ignored' ),
+					array( 'type' => 'article', 'video_id' => '', 'seconds' => 0, 'post_id' => 1, 'label' => 'x' ),
+				),
+			),
+			$this->videos(),
+			$this->articles()
+		);
+		$this->assertSame( 'sometimes', $out['verdict'] );
+		$this->assertCount( 2, $out['sources'] );
+		$this->assertSame( 'https://youtu.be/rr9imx_EL5k?t=2108', $out['sources'][0]['url'] );
+		$this->assertSame( '35:13', $out['sources'][0]['time'] );
+		$this->assertSame( 'Dec 19, 2026', $out['sources'][0]['date'] );
+		$this->assertSame( 'How to Use Rivian Point to Point', $out['sources'][1]['label'] );
+		$this->assertSame( '2026.46', $out['software'] );
+	}
+
+	public function test_unbacked_verdict_becomes_not_covered(): void {
+		$out = PointToPoint::normalize_answer(
+			array( 'verdict' => 'yes', 'answer' => 'Sure.', 'sources' => array() ),
+			$this->videos(),
+			$this->articles()
+		);
+		$this->assertSame( 'not_covered', $out['verdict'] );
+		$this->assertSame( '', $out['answer'] );
+		$this->assertNull( PointToPoint::normalize_answer( array( 'verdict' => 'maybe' ), array(), array() ) );
+	}
+
+	public function test_clock(): void {
+		$this->assertSame( '1:04:57', PointToPoint::clock( 3897 ) );
+		$this->assertSame( '4:57', PointToPoint::clock( 297, false ) );
+	}
+
+	public function test_question_normalize(): void {
+		$this->assertSame( 'can it park', PointToPointBox::normalize( "  Can it   PARK?? " ) );
+	}
+
+	public function test_p2p_schema_is_strict(): void {
+		$s = ( new ApiHandler() )->get_p2p_response_schema();
+		$this->assertFalse( $s['additionalProperties'] );
+		$this->assertSame( array( 'verdict', 'answer', 'sources' ), $s['required'] );
+		$this->assertFalse( $s['properties']['sources']['items']['additionalProperties'] );
+	}
+
+	public function test_bundled_notes_file_parses(): void {
+		$v = PointToPoint::parse_videos( (string) file_get_contents( dirname( __DIR__ ) . '/data/p2p-sources.json' ) );
+		$this->assertCount( 3, $v );
+		foreach ( $v as $video ) {
+			$this->assertNotEmpty( $video['notes'] );
+			foreach ( $video['notes'] as $n ) {
+				$this->assertLessThanOrEqual( $video['length'], $n['s'] );
+			}
+		}
+	}
+}
