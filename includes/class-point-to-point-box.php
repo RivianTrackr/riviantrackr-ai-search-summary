@@ -357,7 +357,7 @@ class PointToPointBox {
 						<a class="rtp2p-news-img" href="<?php echo esc_url( $it['url'] ); ?>" tabindex="-1" aria-hidden="true"><?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 					<?php endif; ?>
 					<div class="rtp2p-news-body">
-						<h3><a href="<?php echo esc_url( $it['url'] ); ?>"><?php echo esc_html( $it['title'] ); ?></a></h3>
+						<h3><a class="rtp2p-news-link" href="<?php echo esc_url( $it['url'] ); ?>"><?php echo esc_html( $it['title'] ); ?></a></h3>
 						<?php if ( $excerpt ) : ?>
 							<p class="rtp2p-news-ex"><?php echo esc_html( $excerpt ); ?></p>
 						<?php endif; ?>
