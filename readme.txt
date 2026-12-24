@@ -4,7 +4,7 @@ Tags: search, ai, anthropic, claude, summary
 Requires at least: 6.9
 Tested up to: 7.0
 Requires PHP: 8.4
-Stable tag: 2.9.4
+Stable tag: 2.9.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,6 +162,9 @@ The plugin is designed with privacy in mind:
 6. WordPress dashboard widget with quick stats
 
 == Changelog ==
+
+= 2.9.5 =
+* Admin: the Analytics badges and two small notes are 12px, the design system minimum.
 
 = 2.9.4 =
 * The Ask button in the Point to Point box inside articles is an outline button, so the newsletter button stays the one gold button in view.

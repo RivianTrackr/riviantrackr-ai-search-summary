@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Plugin Name: AI Search Summary
  * Description: Add AI-powered summaries to WordPress search results using Anthropic Claude. Non-blocking, with analytics, cache control, and collapsible sources.
- * Version: 2.9.4
+ * Version: 2.9.5
  * Author: RivianTrackr
  * Author URI: https://github.com/RivianTrackr/
  * License: GPL v2 or later
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Text Domain: riviantrackr-ai-search-summary
  */
 
-define( 'RIVIANTRACKR_VERSION', '2.9.4' );
+define( 'RIVIANTRACKR_VERSION', '2.9.5' );
 define( 'RIVIANTRACKR_ASSET_SUFFIX', defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min' );
 
 // Load the namespaced class autoloader.
@@ -2851,7 +2851,7 @@ class RivianTrackr_AI_Search_Summary {
                    style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 13px; font-weight: 500; color: #374151; background: #fff; border: 1px solid #d1d5db; border-radius: 6px; text-decoration: none; cursor: pointer;">
                     <?php echo esc_html( $filter_label ); ?>
                     <?php if ( $no_results_count > 0 ) : ?>
-                        <span style="font-size: 11px; color: #6b7280;">(<?php echo number_format( $no_results_count ); ?> entries)</span>
+                        <span style="font-size: 12px; color: #6b7280;">(<?php echo number_format( $no_results_count ); ?> entries)</span>
                     <?php endif; ?>
                 </a>
             <?php endif; ?>
@@ -2924,13 +2924,13 @@ class RivianTrackr_AI_Search_Summary {
         <!-- Badge Legend -->
         <div style="margin-bottom: 16px; padding: 12px 16px; background: #f9fafb; border: 1px solid #ece9e4; border-radius: 8px; font-size: 12px; color: #53565c; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
             <span style="font-weight: 600; color: #3a3e45;">Badge thresholds:</span>
-            <span><span class="riviantrackr-badge riviantrackr-badge-success" style="font-size: 11px; padding: 2px 6px;">AI success</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_SUCCESS_HIGH ); ?>%</span>
-            <span><span class="riviantrackr-badge riviantrackr-badge-warning" style="font-size: 11px; padding: 2px 6px;">AI success</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_SUCCESS_MED ); ?>%</span>
-            <span><span class="riviantrackr-badge riviantrackr-badge-success" style="font-size: 11px; padding: 2px 6px;">Cache</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_CACHE_HIGH ); ?>%</span>
-            <span><span class="riviantrackr-badge riviantrackr-badge-warning" style="font-size: 11px; padding: 2px 6px;">Cache</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_CACHE_MED ); ?>%</span>
-            <span><span class="riviantrackr-badge riviantrackr-badge-success" style="font-size: 11px; padding: 2px 6px;">Helpful</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_HELPFUL_HIGH ); ?>%</span>
-            <span><span class="riviantrackr-badge riviantrackr-badge-warning" style="font-size: 11px; padding: 2px 6px;">Helpful</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_HELPFUL_MED ); ?>%</span>
-            <span><span class="riviantrackr-badge riviantrackr-badge-error" style="font-size: 11px; padding: 2px 6px;">Any</span> below thresholds</span>
+            <span><span class="riviantrackr-badge riviantrackr-badge-success" style="font-size: 12px; padding: 2px 6px;">AI success</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_SUCCESS_HIGH ); ?>%</span>
+            <span><span class="riviantrackr-badge riviantrackr-badge-warning" style="font-size: 12px; padding: 2px 6px;">AI success</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_SUCCESS_MED ); ?>%</span>
+            <span><span class="riviantrackr-badge riviantrackr-badge-success" style="font-size: 12px; padding: 2px 6px;">Cache</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_CACHE_HIGH ); ?>%</span>
+            <span><span class="riviantrackr-badge riviantrackr-badge-warning" style="font-size: 12px; padding: 2px 6px;">Cache</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_CACHE_MED ); ?>%</span>
+            <span><span class="riviantrackr-badge riviantrackr-badge-success" style="font-size: 12px; padding: 2px 6px;">Helpful</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_HELPFUL_HIGH ); ?>%</span>
+            <span><span class="riviantrackr-badge riviantrackr-badge-warning" style="font-size: 12px; padding: 2px 6px;">Helpful</span> &ge;<?php echo esc_html( RIVIANTRACKR_BADGE_HELPFUL_MED ); ?>%</span>
+            <span><span class="riviantrackr-badge riviantrackr-badge-error" style="font-size: 12px; padding: 2px 6px;">Any</span> below thresholds</span>
         </div>
 
         <!-- Daily Stats Section -->
@@ -3230,7 +3230,7 @@ class RivianTrackr_AI_Search_Summary {
                     <?php if ( $total_pages > 1 ) : ?>
                         <?php $this->render_analytics_pagination( $current_page, $total_pages, 'events_page' ); ?>
                         <?php if ( $is_large_table ) : ?>
-                            <div style="margin: 0 20px 10px; font-size: 11px;">
+                            <div style="margin: 0 20px 10px; font-size: 12px;">
                                 <span style="padding: 2px 8px; background: #fef3c7; color: #92400e; border-radius: 4px;">
                                     Large dataset - showing recent <?php echo esc_html( number_format( $max_pages * $events_per_page ) ); ?> events
                                 </span>
