@@ -167,6 +167,16 @@ To add a video: put it in `tools/p2p/videos.json`, run `~/Developer/youtube-auto
 
 Newest Point to Point articles and videos, newest first. `count` is 1 to 20 (default 6).
 
+Rows look like the site's story archives: photo (YouTube thumbnail for videos), title, two-line excerpt, category and date.
+
+### `[riviantrackr_p2p_stat]`
+
+The Point to Point invite count from Roamer's public tracker (https://evroamer.com/p2p), read once a day by WP-Cron (`riviantrackr_p2p_rollout_refresh`) and stored in the `riviantrackr_p2p_rollout` option. `name` is `invited`, `eligible` or `updated` (date of the last good read). `fallback` is shown until the first read. A failed read keeps the last numbers. When the numbers change, the pages that use the shortcode are purged from Cloudflare.
+
+```
+[riviantrackr_p2p_stat name="invited" fallback="384"] invited
+```
+
 ## Hooks & Filters
 
 The plugin integrates with WordPress through standard hooks:
@@ -176,6 +186,7 @@ The plugin integrates with WordPress through standard hooks:
 - `rest_api_init` - Registers REST API endpoints
 - `widgets_init` - Registers trending widget
 - `riviantrackr_daily_log_purge` - Scheduled log cleanup
+- `riviantrackr_p2p_rollout_refresh` - Daily Point to Point invite count read
 
 ## Database Tables
 

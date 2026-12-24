@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Plugin Name: AI Search Summary
  * Description: Add AI-powered summaries to WordPress search results using Anthropic Claude. Non-blocking, with analytics, cache control, and collapsible sources.
- * Version: 2.6.1
+ * Version: 2.7.0
  * Author: RivianTrackr
  * Author URI: https://github.com/RivianTrackr/
  * License: GPL v2 or later
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Text Domain: riviantrackr-ai-search-summary
  */
 
-define( 'RIVIANTRACKR_VERSION', '2.6.1' );
+define( 'RIVIANTRACKR_VERSION', '2.7.0' );
 define( 'RIVIANTRACKR_ASSET_SUFFIX', defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min' );
 
 // Load the namespaced class autoloader.
@@ -373,6 +373,7 @@ class RivianTrackr_AI_Search_Summary {
         if ( $timestamp ) {
             wp_unschedule_event( $timestamp, 'riviantrackr_daily_log_purge' );
         }
+        wp_clear_scheduled_hook( 'riviantrackr_p2p_rollout_refresh' );
     }
 
     /**
