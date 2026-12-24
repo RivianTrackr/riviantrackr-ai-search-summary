@@ -113,6 +113,9 @@
 .rtp2p-promo .rtp2p-promo-l { margin-bottom: 8px; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--rtp2p-accent-text); }
 .rtp2p-promo .rtp2p-promo-t { margin-bottom: 14px; font-size: 16px; line-height: 1.6; color: var(--rtp2p-text); }
 .rtp2p-promo .rtp2p-form { margin: 0; }
+/* Outline, not gold: the sidebar newsletter button is the one gold button in this view. */
+.rtp2p-promo .rtp2p-btn { border: 1px solid var(--rtp2p-control-line); background: transparent; color: var(--rtp2p-heading); transition: background .15s, border-color .15s; }
+.rtp2p-promo .rtp2p-btn:hover { background: var(--rtp2p-raised); border-color: var(--rtp2p-line-strong); }
 .rtp2p-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (max-width: 600px) {
 	/* One swipeable row of example questions instead of a tall stack. */
