@@ -42,7 +42,7 @@ Keep:
 - Facts Jose states about Point to Point: settings, how to start it, requirements, rollout, what it can't do, comparisons with Universal Hands-Free or Tesla FSD, his overall verdicts.
 - Answers Jose gives to viewer questions about Point to Point.
 
-Leave out: greetings, shirts, sponsors, chat that isn't about Point to Point, and anything you'd have to guess.
+Leave out: greetings, shirts, sponsors, chat that isn't about Point to Point, names of family or friends, where Jose lives, and anything you'd have to guess. The notes file is public.
 
 Rules:
 - t is the transcript timestamp of the line where the moment starts, copied exactly as it appears in the brackets.
