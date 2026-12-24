@@ -121,4 +121,18 @@
 	});
 	// Warm the token while the visitor reads.
 	input.addEventListener('focus', getToken, { once: true });
+
+	// A question sent from the box in an article: ?ask=...
+	var pre = (new URLSearchParams(window.location.search).get('ask') || '').trim();
+	if (pre) {
+		input.value = pre;
+		if (window.history.replaceState) {
+			window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+		}
+		var h = document.getElementById('rtp2p-h');
+		if (h) {
+			h.scrollIntoView();
+		}
+		ask(pre, null);
+	}
 })();

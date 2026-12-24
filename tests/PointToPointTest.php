@@ -181,4 +181,11 @@ class PointToPointTest extends TestCase {
 		$this->assertSame( array( 'Railroad crossings?' ), PointToPointBox::not_covered( 150 ) );
 		delete_option( PointToPointBox::QUESTIONS_OPTION );
 	}
+
+	public function test_article_box_sends_the_question_to_the_hub(): void {
+		$html = PointToPointBox::article_box_html( 'https://riviantrackr.com/point-to-point/' );
+		$this->assertStringContainsString( 'action="https://riviantrackr.com/point-to-point/"', $html );
+		$this->assertStringContainsString( 'name="ask"', $html );
+		$this->assertStringContainsString( 'Ask anything about Point to Point', $html );
+	}
 }

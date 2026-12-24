@@ -4,7 +4,7 @@ Tags: search, ai, anthropic, claude, summary
 Requires at least: 6.9
 Tested up to: 7.0
 Requires PHP: 8.4
-Stable tag: 2.8.0
+Stable tag: 2.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,6 +162,9 @@ The plugin is designed with privacy in mind:
 6. WordPress dashboard widget with quick stats
 
 == Changelog ==
+
+= 2.9.0 =
+* Added: "Ask anything about Point to Point" box in Point to Point articles, sending the question to the hub page.
 
 = 2.8.0 =
 * Added: off-topic verdict for the Point to Point box and `wp riviantrackr p2p-questions`. Changed: "Answered" is now "Explained" on the questions screen.
