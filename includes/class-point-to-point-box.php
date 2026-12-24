@@ -237,10 +237,10 @@ class PointToPointBox {
 	 * --------------------------------------------------------- */
 
 	/**
-	 * Whether the current single post is a Point to Point article.
+	 * Whether the current single post (any type, news included) is a Point to Point article.
 	 */
 	private function is_p2p_article(): bool {
-		if ( ! is_singular( 'post' ) || is_feed() ) {
+		if ( ! is_singular() || is_page() || is_feed() ) {
 			return false;
 		}
 		$id = (int) get_queried_object_id();
