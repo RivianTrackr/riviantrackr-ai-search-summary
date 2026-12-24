@@ -3,8 +3,8 @@
   "private": true,
   "scripts": {
     "build": "npm run build:js && npm run build:css",
-    "build:js": "terser assets/riviantrackr.js -c -m -o assets/riviantrackr.min.js && terser assets/riviantrackr-trending.js -c -m -o assets/riviantrackr-trending.min.js && terser assets/riviantrackr-admin.js -c -m -o assets/riviantrackr-admin.min.js",
-    "build:css": "cleancss -o assets/riviantrackr.min.css assets/riviantrackr.css && cleancss -o assets/riviantrackr-admin.min.css assets/riviantrackr-admin.css"
+    "build:js": "terser assets/riviantrackr.js -c -m -o assets/riviantrackr.min.js && terser assets/riviantrackr-trending.js -c -m -o assets/riviantrackr-trending.min.js && terser assets/riviantrackr-admin.js -c -m -o assets/riviantrackr-admin.min.js && terser assets/riviantrackr-p2p.js -c -m -o assets/riviantrackr-p2p.min.js",
+    "build:css": "cleancss -o assets/riviantrackr.min.css assets/riviantrackr.css && cleancss -o assets/riviantrackr-admin.min.css assets/riviantrackr-admin.css && cleancss -o assets/riviantrackr-p2p.min.css assets/riviantrackr-p2p.css"
   },
   "devDependencies": {
     "clean-css-cli": "^5.6.3",

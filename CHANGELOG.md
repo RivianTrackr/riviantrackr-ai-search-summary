@@ -5,6 +5,18 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.0] - 2026-12-23
+
+### Added
+- **Point to Point question box.** `[riviantrackr_p2p_ask]` answers owner questions about Rivian Point to Point from timestamped notes on Jose's drive videos and the site's Point to Point articles. Each answer has a verdict (yes, sometimes, no, or "Rivian says no" where Rivian warns against it but a drive went fine), one to three sentences and sources that link to the exact moment in a video. Questions nothing covers say so instead of guessing.
+- **Point to Point news list.** `[riviantrackr_p2p_news count="6"]` lists the newest Point to Point articles and videos.
+- **AI search → Point to Point** admin screen: every question visitors ask, not covered ones first.
+- `tools/p2p/build_sources.py` turns video transcripts into `data/p2p-sources.json`. A copy at `uploads/riviantrackr-p2p/p2p-sources.json` wins over the bundled file, so new videos don't need a release.
+
+### Notes
+- The notes and articles go to Claude as one cached block (one hour), so a new question pays for a cache read of it. Answers are cached per question for the summary cache time and use the same AI calls per minute limit, bot token and honeypot as search summaries. The page itself can be cached: the box fetches a fresh token from `riviantrackr/v1/p2p/token`.
+- Sources are checked against the notes and articles before they reach the page: a video link must name a known video and a time inside it, an article link a published Point to Point post.
+
 ## [2.5.3] - 2026-12-15
 
 ### Changed

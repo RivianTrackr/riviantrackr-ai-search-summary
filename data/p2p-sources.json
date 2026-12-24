@@ -1,0 +1,2245 @@
+{
+ "videos": [
+  {
+   "id": "0h2A6eo-Wcc",
+   "title": "Rivian Point to Point LIVE: My First Drive in Florida (R1S, 2026.46)",
+   "date": "2026-12-16",
+   "kind": "Livestream",
+   "vehicle": "R1S Gen 2",
+   "software": "2026.46",
+   "length": 9182,
+   "transcript_hash": "069bd314b4eec118",
+   "notes": [
+    {
+     "s": 287,
+     "topic": "driveway",
+     "note": "I backed out of my driveway myself before starting because Point to Point won't do that part.",
+     "quote": "cause it won't do this part",
+     "result": "not_supported"
+    },
+    {
+     "s": 566,
+     "topic": "starting p2p",
+     "note": "To start, I picked a destination, hit go, put it in drive and then hit Point to Point start.",
+     "quote": "I'm going to hit point to point start",
+     "result": "info"
+    },
+    {
+     "s": 602,
+     "topic": "pulling out",
+     "note": "After I started it, it sat there deciding what to do even though no one was coming, and I had to nudge it to get going.",
+     "quote": "I had to nudge it.",
+     "result": "struggled"
+    },
+    {
+     "s": 642,
+     "topic": "u-turns",
+     "note": "It made a U-turn to fix my wrong direction, and the U-turn was smooth and easy.",
+     "quote": "that U-turn was actually very good and smooth and easy peasy",
+     "result": "handled"
+    },
+    {
+     "s": 692,
+     "topic": "speed offset",
+     "note": "In the autonomy app I can set the speed limit offset up to 15%, which is the max. At 5% it drives 5% above the speed limit.",
+     "quote": "15%, which is the most you can do",
+     "result": "info"
+    },
+    {
+     "s": 699,
+     "topic": "r2 availability",
+     "note": "Plenty of friends are getting Point to Point on R2 and it works on R2 just fine. I only got it on my R1S, and others in Florida have it on their R2.",
+     "quote": "it does work on R2 just fine",
+     "result": "info"
+    },
+    {
+     "s": 796,
+     "topic": "speed adjustment",
+     "note": "I can use the scroll wheel to manually adjust the max speed, the same as with Universal Hands-Free.",
+     "quote": "You can use the scroll wheel here to manually adjust the speed",
+     "result": "info"
+    },
+    {
+     "s": 815,
+     "topic": "drive styles",
+     "note": "Drive styles are not available on Point to Point, so there is just one style. RJ said at autonomy day he wants to bring drive styles over.",
+     "quote": "Drive style right now is not available on point to point.",
+     "result": "not_supported"
+    },
+    {
+     "s": 836,
+     "topic": "autonomy mode",
+     "note": "In the autonomy app I can switch the autonomy mode from Point to Point to adaptive mode. The left and right triggers are kind of useless with Point to Point.",
+     "quote": "change your autonomy mode from point to point. To adaptive mode",
+     "result": "info"
+    },
+    {
+     "s": 916,
+     "topic": "cut ins",
+     "note": "A car cut in and it braked a little but did a good job of maintaining speed.",
+     "quote": "it did a good job of, uh, maintaining speed",
+     "result": "handled"
+    },
+    {
+     "s": 936,
+     "topic": "lane changes",
+     "note": "With slower traffic on the right, it automatically switched over to the left lane.",
+     "quote": "It automatically switched over to the left.",
+     "result": "handled"
+    },
+    {
+     "s": 989,
+     "topic": "route selection",
+     "note": "I can pick a different route option on the map and it switches to it.",
+     "quote": "The nice thing about point to point is I can swap out.",
+     "result": "info"
+    },
+    {
+     "s": 1017,
+     "topic": "driver monitoring",
+     "note": "The driver monitoring kept warning me that I wasn't looking even though I was looking at the street.",
+     "quote": "the thing keeps yelling at me that I'm not looking at the camera",
+     "result": "info"
+    },
+    {
+     "s": 1053,
+     "topic": "lane closure",
+     "note": "The right lane was closed and it did a good job staying in the left lane.",
+     "quote": "it is doing a good job of staying on the left lane",
+     "result": "handled"
+    },
+    {
+     "s": 1066,
+     "topic": "cut ins",
+     "note": "A white car came over in front of me and it handled it way nicer than Universal Hands-Free because it knew the car was going to come over.",
+     "quote": "the Rivian knew that that car was going to come over",
+     "result": "handled"
+    },
+    {
+     "s": 1122,
+     "topic": "approaching red light",
+     "note": "Approaching a light, it held a sensible speed instead of rushing to my set speed and then stopping hard like Universal Hands-Free would.",
+     "quote": "Point to point did a really good job of maintaining a good speed.",
+     "result": "handled"
+    },
+    {
+     "s": 1171,
+     "topic": "missing lane markings",
+     "note": "Where the lane markers disappeared and cars were lining up over the yellow line, it followed them like I would have.",
+     "quote": "it did exactly what I would do",
+     "result": "handled"
+    },
+    {
+     "s": 1236,
+     "topic": "turn lanes",
+     "note": "It leaned further left than I wanted, then fixed itself and put itself in the turn lane. It did not try to skip the line.",
+     "quote": "It fixed itself.",
+     "result": "mixed"
+    },
+    {
+     "s": 1293,
+     "topic": "turn signal",
+     "note": "The turn signal went on and off as if it wasn't sure, which also happened in Palo Alto, and the autonomy team told me they'd fix it.",
+     "quote": "they told me that they were going to fix that",
+     "result": "mixed"
+    },
+    {
+     "s": 1323,
+     "topic": "yellow light",
+     "note": "The light turned yellow so it didn't make the left. When it turned green it went immediately without hesitating.",
+     "quote": "Light turned green car immediately went",
+     "result": "handled"
+    },
+    {
+     "s": 1386,
+     "topic": "highway merge",
+     "note": "It merged onto the highway a little slower than I would have, but it was acceptable, and it picked up speed when the limit went to 75.",
+     "quote": "merging onto the highway a little bit slower than I would have done",
+     "result": "mixed"
+    },
+    {
+     "s": 1485,
+     "topic": "tolls",
+     "note": "The exit had an old toll that you just drive through now, not a stop toll.",
+     "quote": "It's you just drive through it now.",
+     "result": "info"
+    },
+    {
+     "s": 1491,
+     "topic": "turn signal",
+     "note": "It puts the turn signal on for every little move, like Tesla does, which I wouldn't do.",
+     "quote": "puts the turn signal on for any, any little move",
+     "result": "mixed"
+    },
+    {
+     "s": 1499,
+     "topic": "right on red",
+     "note": "At a possible right on red it stopped at the line and wouldn't creep forward. I nudged the pedal, it crept up, saw no one and went.",
+     "quote": "I nudged at the, the pedal a little bit and it creeped forward",
+     "result": "struggled"
+    },
+    {
+     "s": 1584,
+     "topic": "lane changes",
+     "note": "I did a collaborative lane change by putting the turn signal on and it changed over to the lane.",
+     "quote": "I put the turn signal on and I did a little bit of coast here and it changed over",
+     "result": "handled"
+    },
+    {
+     "s": 1628,
+     "topic": "nudges",
+     "note": "The Rivian autonomy team said these nudges help the system learn.",
+     "quote": "these nudges and little things are going to help",
+     "result": "info"
+    },
+    {
+     "s": 1652,
+     "topic": "four way stop",
+     "note": "At a four way stop it waited for the other car and then took its turn.",
+     "quote": "it handled four way stops really nicely",
+     "result": "handled"
+    },
+    {
+     "s": 1693,
+     "topic": "stop signs",
+     "note": "It stopped at a stop sign but didn't fully stop, more of a California rolling stop. I consider rolling stops acceptable.",
+     "quote": "It kind of did a California rolling.",
+     "result": "mixed"
+    },
+    {
+     "s": 1727,
+     "topic": "speed humps",
+     "note": "It slowed almost to a stop for a newly installed speed hump and handled it fine, a bit slower than I would have.",
+     "quote": "It handled it fine.",
+     "result": "handled"
+    },
+    {
+     "s": 1973,
+     "topic": "voice destination",
+     "note": "I used Hey Rivian to search for and set a new destination while driving.",
+     "quote": "Hey Rivian. Take me to Epcot.",
+     "result": "info"
+    },
+    {
+     "s": 2010,
+     "topic": "two way stop",
+     "note": "At a two way stop it stopped, let the other car by and made its turn.",
+     "quote": "the car came to a stop or, you know, let that other car come by",
+     "result": "handled"
+    },
+    {
+     "s": 2032,
+     "topic": "parked vehicles",
+     "note": "A UPS truck was pulled off to the side of the road and it went around it.",
+     "quote": "the car kind of went around",
+     "result": "handled"
+    },
+    {
+     "s": 2063,
+     "topic": "pedestrian in road",
+     "note": "At utility work with a person standing in the road, it did not stop, so I hit the brake and took over.",
+     "quote": "it did not stop for the person in the road",
+     "result": "struggled"
+    },
+    {
+     "s": 2138,
+     "topic": "data sharing",
+     "note": "You have to share driving data with Rivian as part of early access.",
+     "quote": "you do have to share the data with Rivian",
+     "result": "info"
+    },
+    {
+     "s": 2203,
+     "topic": "following distance",
+     "note": "There is no setting for following distance with Point to Point. Only the speed limit offset is adjustable.",
+     "quote": "There is no settings regarding that right now",
+     "result": "not_supported"
+    },
+    {
+     "s": 2301,
+     "topic": "emergency vehicles",
+     "note": "I was told this first version does not react to emergency vehicles, but it is coming.",
+     "quote": "does not react to emergency vehicles",
+     "result": "not_supported"
+    },
+    {
+     "s": 2392,
+     "topic": "nudges",
+     "note": "I can nudge the accelerator to get closer and it moves up just a tad.",
+     "quote": "I can nudge and it will move just a tad bit",
+     "result": "info"
+    },
+    {
+     "s": 2441,
+     "topic": "lane ending merge",
+     "note": "When the lane ended it put the turn signal on and merged left, but it waited too long for my taste and merged slowly.",
+     "quote": "It waited a little bit too long for my, my taste to merge.",
+     "result": "mixed"
+    },
+    {
+     "s": 2515,
+     "topic": "nda",
+     "note": "Rivian scrapped the NDAs they had planned for Point to Point, so I can share everything.",
+     "quote": "Rivian scrapped the NDAs",
+     "result": "info"
+    },
+    {
+     "s": 2588,
+     "topic": "cyclists and pedestrians",
+     "note": "I hadn't met cyclists or walkers on this drive, but in Palo Alto it did well scooting over for people walking dogs on the side of the road.",
+     "quote": "it did quite well at scooting over",
+     "result": "info"
+    },
+    {
+     "s": 2610,
+     "topic": "rollout",
+     "note": "Early access starts in Florida and California. If you're approved you get an email saying your Point to Point has been activated.",
+     "quote": "You'll get an email that says",
+     "result": "info"
+    },
+    {
+     "s": 2681,
+     "topic": "software version",
+     "note": "Installing 2026.46 enables Point to Point if you got into the program.",
+     "quote": "once you installed 2026.46 that will enable point to point",
+     "result": "info"
+    },
+    {
+     "s": 2747,
+     "topic": "tesla fsd comparison",
+     "note": "When we rented a Model Y with FSD 14 in Palo Alto it felt very confident.",
+     "quote": "FSD 14 and it was just so confident",
+     "result": "info"
+    },
+    {
+     "s": 2765,
+     "topic": "turn signal",
+     "note": "Going straight and not in a turn lane, it kept flicking the turn signal on and off.",
+     "quote": "it keeps like plopping the turn signal on off",
+     "result": "mixed"
+    },
+    {
+     "s": 2868,
+     "topic": "wrong lane",
+     "note": "At a green light it tried to go into a brand new left turn lane instead of staying in the middle to go straight, so I intervened.",
+     "quote": "We're intervening because it tried to, uh, turn.",
+     "result": "struggled"
+    },
+    {
+     "s": 2925,
+     "topic": "diagnostics",
+     "note": "When I disengage it gets marked and shows in diagnostics that upload at the end of the day over Wi-Fi.",
+     "quote": "it will all be marked because I disengage",
+     "result": "info"
+    },
+    {
+     "s": 2958,
+     "topic": "overall verdict",
+     "note": "I'm still confident in it but you have to pay attention. It's like Universal Hands-Free except now I really don't have to do anything.",
+     "quote": "except now I really don't have to do anything",
+     "result": "info"
+    },
+    {
+     "s": 3063,
+     "topic": "stop signs",
+     "note": "At a turn it came to more of a stop than I would have liked.",
+     "quote": "probably more stopped than I would have happily done",
+     "result": "mixed"
+    },
+    {
+     "s": 3101,
+     "topic": "speed limits",
+     "note": "It drove past a 40 mph sign but kept showing 35, and other spots showed 25 or 20 when they weren't. It seems to use map data for speed limits instead of reading signs.",
+     "quote": "I think it's using map data for, for speed limits",
+     "result": "struggled"
+    },
+    {
+     "s": 3167,
+     "topic": "right turn only lane",
+     "note": "It wanted to stay in a right turn only lane when we were going straight, so I put the turn signal on and nudged it over. It stayed in Point to Point.",
+     "quote": "The right lane is a right turn only.",
+     "result": "struggled"
+    },
+    {
+     "s": 3210,
+     "topic": "roundabouts",
+     "note": "It handled the first roundabout perfectly, which Universal Hands-Free made me take over for.",
+     "quote": "roundabout handled perfectly. No complaints. 10 out of 10",
+     "result": "handled"
+    },
+    {
+     "s": 3352,
+     "topic": "parking booths",
+     "note": "I haven't tested how much nudge exits Point to Point, and I don't imagine it will handle parking booths, so you'd probably take over.",
+     "quote": "I don't imagine that it will handle parking booths",
+     "result": "info"
+    },
+    {
+     "s": 3396,
+     "topic": "time of day",
+     "note": "There are no time of day limitations.",
+     "quote": "There are no time of day limitations.",
+     "result": "info"
+    },
+    {
+     "s": 3428,
+     "topic": "no destination",
+     "note": "Point to Point works with no destination set. When I turned off navigation it decided on its own to make a U-turn.",
+     "quote": "Yes, it does do point to point with no destination.",
+     "result": "info"
+    },
+    {
+     "s": 3491,
+     "topic": "u-turns",
+     "note": "At a protected U-turn it stopped and didn't do anything with no one coming, so I hit the accelerator to get it going.",
+     "quote": "I nudged it there. I hit the accelerator pedal.",
+     "result": "struggled"
+    },
+    {
+     "s": 3516,
+     "topic": "speed limits",
+     "note": "With no destination it dropped the speed too much, then jumped from 50 to 75 in a zone that isn't 65. It isn't keeping up with traffic well.",
+     "quote": "You got to keep up with traffic and it's not doing a good job about that.",
+     "result": "struggled"
+    },
+    {
+     "s": 3655,
+     "topic": "sign reading",
+     "note": "I don't know if it's reading any signs besides maybe stop signs.",
+     "quote": "I don't really know if it's reading any signs",
+     "result": "info"
+    },
+    {
+     "s": 3788,
+     "topic": "interventions",
+     "note": "At this point I had one real intervention, braking for the man in the street, plus nudges at a stop sign, the U-turn and to move lanes. I agree accelerator is an intervention and braking is a disengagement.",
+     "quote": "Touching the accelerators intervention, breaking, disengagement.",
+     "result": "info"
+    },
+    {
+     "s": 3973,
+     "topic": "following distance",
+     "note": "A viewer asked about distance behind the car in front and I thought it was very acceptable.",
+     "quote": "I think it's very acceptable.",
+     "result": "handled"
+    },
+    {
+     "s": 3992,
+     "topic": "changed lanes",
+     "note": "A turn that recently went from one to two right lanes confused it, and it tried to merge into a lane that no longer exists. I braked and disengaged.",
+     "quote": "it wanted to merge into the lane that does not exist anymore",
+     "result": "struggled"
+    },
+    {
+     "s": 4044,
+     "topic": "map data",
+     "note": "It isn't reading lane markings as much as I'd like and seems to use old map data. I'd prefer it rely on camera vision.",
+     "quote": "it is definitely using old map data",
+     "result": "info"
+    },
+    {
+     "s": 4295,
+     "topic": "map data",
+     "note": "A viewer said P2P is purely end to end with no map data, but its behavior going into old shifted lanes makes me doubt that.",
+     "quote": "P2P is purely end to end no map data.",
+     "result": "info"
+    },
+    {
+     "s": 4439,
+     "topic": "highway on ramp",
+     "note": "Getting onto 429 northbound it merged into the lane correctly.",
+     "quote": "that did nicely emerged into the lane correctly",
+     "result": "handled"
+    },
+    {
+     "s": 4475,
+     "topic": "i-4",
+     "note": "I haven't used Point to Point on I-4 yet.",
+     "quote": "No, I have not used point to point or I for yet.",
+     "result": "info"
+    },
+    {
+     "s": 4624,
+     "topic": "left lane",
+     "note": "It's very aggressive at changing lanes and doesn't hang out in the left lane, which I like.",
+     "quote": "it is very aggressive at changing lanes",
+     "result": "handled"
+    },
+    {
+     "s": 4659,
+     "topic": "following distance",
+     "note": "In slowing traffic it left plenty of space, maybe more than I'd want. That should be adjustable in the future with drive styles.",
+     "quote": "Maybe a little bit more than I would want",
+     "result": "info"
+    },
+    {
+     "s": 4704,
+     "topic": "highway merge",
+     "note": "Cars merged onto the highway from a ramp next to me and it handled it fine.",
+     "quote": "It handled fine.",
+     "result": "handled"
+    },
+    {
+     "s": 4722,
+     "topic": "other turn signals",
+     "note": "A Subaru put its turn signal on and my car braked abruptly, so it didn't read that car's turn signal.",
+     "quote": "it definitely did not read the turn signal in that car",
+     "result": "mixed"
+    },
+    {
+     "s": 4811,
+     "topic": "lane changes",
+     "note": "Once the left lane cleared it merged over very smoothly, though it could have been a bit faster.",
+     "quote": "That was a very smooth merge.",
+     "result": "handled"
+    },
+    {
+     "s": 4849,
+     "topic": "stop and go traffic",
+     "note": "Approaching traffic it stopped at a good distance and I felt comfortable.",
+     "quote": "it is stopping at a good distance",
+     "result": "handled"
+    },
+    {
+     "s": 4930,
+     "topic": "lane changes",
+     "note": "It merged right and then immediately went back left. I wish it had seen the slower car on the right and stayed put.",
+     "quote": "I wish is that it would have seen that the car on the right was going",
+     "result": "mixed"
+    },
+    {
+     "s": 4992,
+     "topic": "rollout",
+     "note": "Point to Point showed up today with 2026.46, and being in Florida I'm one of the first with early access.",
+     "quote": "point to point showed up today with the new 2026.46 software update",
+     "result": "info"
+    },
+    {
+     "s": 5013,
+     "topic": "updates",
+     "note": "Rivian said they'll release updates continuously. I don't know if those will be separate from the regular OTA every four to five weeks.",
+     "quote": "Rivian said that they'll be releasing updates continuously.",
+     "result": "info"
+    },
+    {
+     "s": 5133,
+     "topic": "rollout",
+     "note": "Rivian wants to release it to everybody mid 2027, and I'm guessing May or June.",
+     "quote": "release this mid year, mid 2027 for everybody",
+     "result": "info"
+    },
+    {
+     "s": 5160,
+     "topic": "lane changes",
+     "note": "It threw itself into the next lane urgently in front of a Model Y with about a mile of room left.",
+     "quote": "it threw itself urgently",
+     "result": "mixed"
+    },
+    {
+     "s": 5209,
+     "topic": "dirt roads",
+     "note": "I haven't tested dirt roads and don't think it will do very well on them.",
+     "quote": "I don't think it's going to do very well with dirt roads.",
+     "result": "info"
+    },
+    {
+     "s": 5263,
+     "topic": "night driving",
+     "note": "I think it will handle nighttime fine, the same as day, but we still have to test it.",
+     "quote": "I think you'll handle fine at nighttime.",
+     "result": "info"
+    },
+    {
+     "s": 5273,
+     "topic": "highway interchange",
+     "note": "It took the off ramp from 429 to the turnpike smoothly, including a sharp turn where Universal Hands-Free always made me take the wheel.",
+     "quote": "no issues with P2P",
+     "result": "handled"
+    },
+    {
+     "s": 5318,
+     "topic": "lane changes",
+     "note": "It sped up to get in front of a Honda and merged into the correct lane.",
+     "quote": "got merged into the right lane, like the correct lane here",
+     "result": "handled"
+    },
+    {
+     "s": 5333,
+     "topic": "solid white lines",
+     "note": "It crosses solid white lines way more often and more comfortably than I would.",
+     "quote": "it's definitely liking to cross over white lines",
+     "result": "mixed"
+    },
+    {
+     "s": 5367,
+     "topic": "passing on right",
+     "note": "On the four lane turnpike it moved to the right lane to pass and then cut in front of a truck in a spicy way.",
+     "quote": "it passed on right and then it got in front of this truck",
+     "result": "handled"
+    },
+    {
+     "s": 5388,
+     "topic": "lane changes",
+     "note": "It sped up to get in front of a truck, realized it couldn't, and sat with the turn signal on. That merge was way too slow for me.",
+     "quote": "that merge was way too slow",
+     "result": "mixed"
+    },
+    {
+     "s": 5487,
+     "topic": "lane changes",
+     "note": "It does a lot of left and right lane changing when there's no traffic. I wish it would pick a lane and stay in it.",
+     "quote": "I wish it would just pick a lane and stay in it",
+     "result": "mixed"
+    },
+    {
+     "s": 5536,
+     "topic": "r2 hardware",
+     "note": "I think R2 will perform better with its higher definition cameras and 5G. The R1 uses 4G LTE.",
+     "quote": "I think our two will perform better",
+     "result": "info"
+    },
+    {
+     "s": 5730,
+     "topic": "regen braking",
+     "note": "I can't tell if it's using regen or the brakes because my dual motor does a lot of blended braking.",
+     "quote": "It, it does a lot of blended breaking.",
+     "result": "info"
+    },
+    {
+     "s": 5828,
+     "topic": "max speed",
+     "note": "Point to Point works up to 85 mph, so you can set the max speed to 85.",
+     "quote": "P2P point to point works up to 85 miles per hour",
+     "result": "info"
+    },
+    {
+     "s": 6001,
+     "topic": "potholes",
+     "note": "It did not try to avoid a pothole and I don't think there's any pothole avoidance.",
+     "quote": "I don't think there's any pothole avoidance.",
+     "result": "not_supported"
+    },
+    {
+     "s": 6010,
+     "topic": "pricing",
+     "note": "Autonomy+ is $2,500 one time for the life of the vehicle. I have no inside knowledge but I could see the price going up when it launches for everyone.",
+     "quote": "it's $2,500 one time",
+     "result": "info"
+    },
+    {
+     "s": 6063,
+     "topic": "turn lanes",
+     "note": "With a right turn coming it waited until the last bit to signal and then was too cautious to merge, so I nudged it.",
+     "quote": "It was, it was being too cautious.",
+     "result": "struggled"
+    },
+    {
+     "s": 6135,
+     "topic": "destination arrival",
+     "note": "Near the destination it showed a take control, arriving at destination message, and I disengaged at the Tesla lot.",
+     "quote": "take control, arriving at destination",
+     "result": "info"
+    },
+    {
+     "s": 6243,
+     "topic": "parking lot",
+     "note": "Point to Point won't engage in a parking space or lot. It let me engage once I turned onto the road.",
+     "quote": "P2P will not work or engage here because I was in a parking space",
+     "result": "not_supported"
+    },
+    {
+     "s": 6274,
+     "topic": "right turn merge",
+     "note": "Turning right onto a busy road with a merge lane, it wouldn't go, so I nudged it.",
+     "quote": "So you had to nudge it. It didn't want to go.",
+     "result": "struggled"
+    },
+    {
+     "s": 6334,
+     "topic": "drive modes",
+     "note": "Changing the drive mode kicks you out of Point to Point.",
+     "quote": "Yes, it does.",
+     "result": "info"
+    },
+    {
+     "s": 6423,
+     "topic": "activation",
+     "note": "If you got the email but don't see Point to Point, make sure you're on 2026.46. I did a hard reset and let the car sleep, and then it appeared with a hello screen.",
+     "quote": "I did a hard reset. And then I let the car sleep",
+     "result": "info"
+    },
+    {
+     "s": 6453,
+     "topic": "geofence",
+     "note": "There is no geofence. I can drive to North Carolina or Colorado and it will work, including across state lines.",
+     "quote": "There is no geo fence for point to point.",
+     "result": "info"
+    },
+    {
+     "s": 6503,
+     "topic": "weather",
+     "note": "I haven't tested it in bad weather yet and I'm looking forward to trying it in Florida rain.",
+     "quote": "I'm really looking forward to testing it in, in nasty weather",
+     "result": "info"
+    },
+    {
+     "s": 6565,
+     "topic": "overall verdict",
+     "note": "It's super smooth when it works properly and doesn't go into the wrong lane or a lane that doesn't exist.",
+     "quote": "It is super smooth when it works properly.",
+     "result": "info"
+    },
+    {
+     "s": 6631,
+     "topic": "unprotected left",
+     "note": "At an unprotected left from a stop sign with traffic, it went when clear, followed the car in front and had plenty of space.",
+     "quote": "It did a nice turn.",
+     "result": "handled"
+    },
+    {
+     "s": 6687,
+     "topic": "turn lanes",
+     "note": "It waits until about half a mile out to get into a turn lane, which can be too close. It should merge sooner when it can.",
+     "quote": "It definitely waits to about a half a mile to get into a turn lane.",
+     "result": "mixed"
+    },
+    {
+     "s": 6755,
+     "topic": "stop signs",
+     "note": "It came to a full stop at a stop sign and then went. I wish it had crept forward to see that no car was coming.",
+     "quote": "I wish it would have like just moved forward a little bit.",
+     "result": "mixed"
+    },
+    {
+     "s": 6819,
+     "topic": "defensive driving",
+     "note": "I don't know if it will defensively accelerate out of a dangerous lane. We'll have to test it.",
+     "quote": "I don't know if it will defensively accelerate",
+     "result": "info"
+    },
+    {
+     "s": 6870,
+     "topic": "visualization",
+     "note": "The visualization doesn't show yellow lights, only green and red, so more is happening than it shows. It's less jumpy now but doesn't really change the experience for me.",
+     "quote": "it doesn't really show yellow lights",
+     "result": "info"
+    },
+    {
+     "s": 6962,
+     "topic": "cut ins",
+     "note": "A car started to come over into my lane and my car stayed in its lane without braking or changing speed. The other car moved back.",
+     "quote": "It didn't really even change speeds.",
+     "result": "mixed"
+    },
+    {
+     "s": 7036,
+     "topic": "turn lanes",
+     "note": "It needed to get behind a Jeep in the turn lane but stayed in a straight lane and tried to turn from it, so I intervened. It then rerouted.",
+     "quote": "I'm intervening because they wanted to turn from that lane.",
+     "result": "struggled"
+    },
+    {
+     "s": 7298,
+     "topic": "feedback",
+     "note": "The feedback button is for mapping data and can generate a diagnostics report. It doesn't ask why you disengaged like Tesla, which I think would help.",
+     "quote": "there's the feedback button here, but that's not, that's for mapping data",
+     "result": "info"
+    },
+    {
+     "s": 7388,
+     "topic": "speed offset",
+     "note": "I run the offset at 15%, the max. It sometimes goes faster than I'd like, but people drive fast in Florida.",
+     "quote": "I have my offset set to 15%, which is the max.",
+     "result": "info"
+    },
+    {
+     "s": 7456,
+     "topic": "turn lanes",
+     "note": "This time it got over with plenty of space about 0.9 miles before the left turn, then made the left on green with no issues.",
+     "quote": "look at all that time that we had now to be here and to get over",
+     "result": "handled"
+    },
+    {
+     "s": 7628,
+     "topic": "feature requests",
+     "note": "My top requests are to follow lane lines, road arrows, merge markings and signs, not turn from the wrong lane, and fix the turn signal behavior.",
+     "quote": "follow road markings, follow the signs",
+     "result": "info"
+    },
+    {
+     "s": 7881,
+     "topic": "lidar",
+     "note": "I don't think consumer vehicles need LIDAR, though Rivian has said eyes off level four needs it.",
+     "quote": "I don't think consumer vehicles need LIDAR",
+     "result": "info"
+    },
+    {
+     "s": 8121,
+     "topic": "construction curve",
+     "note": "Through construction and a sharp curve where Universal Hands-Free usually made me take control, it took the turn very nicely.",
+     "quote": "It took that turn very nicely.",
+     "result": "handled"
+    },
+    {
+     "s": 8134,
+     "topic": "overall verdict",
+     "note": "For ordinary driving, Point to Point has been epically great with a couple of minor interjections.",
+     "quote": "point to point has been epically great",
+     "result": "info"
+    },
+    {
+     "s": 8232,
+     "topic": "tricky road",
+     "note": "A goofy section of road where I always had to disengage Universal Hands-Free multiple times was handled great.",
+     "quote": "this is handling great",
+     "result": "handled"
+    },
+    {
+     "s": 8374,
+     "topic": "right on red",
+     "note": "At a light where you can turn right on red, it made the turn all on its own without a nudge.",
+     "quote": "I didn't even have to nudge. It did it all on its own.",
+     "result": "handled"
+    },
+    {
+     "s": 8621,
+     "topic": "lane ending merge",
+     "note": "Where the right lane merges into the left, it put on the right turn signal for no reason and waited too long to get over.",
+     "quote": "I wish it would have gotten over to the left lane sooner.",
+     "result": "mixed"
+    },
+    {
+     "s": 8776,
+     "topic": "drive stats",
+     "note": "The drive lasted about two and a half hours and 72 miles because of traffic.",
+     "quote": "72 miles",
+     "result": "info"
+    }
+   ]
+  },
+  {
+   "id": "rr9imx_EL5k",
+   "title": "Rivian R1S Point to Point Beta vs I-4, Disney and Florida Traffic",
+   "date": "2026-12-19",
+   "kind": "Livestream",
+   "vehicle": "R1S Gen 2",
+   "software": "2026.46",
+   "length": 9143,
+   "transcript_hash": "157c35afb8fa956a",
+   "notes": [
+    {
+     "s": 248,
+     "topic": "overall verdict",
+     "note": "After a few days in the beta, I found Point to Point great, with some quirks here and there.",
+     "quote": "some quirks here and there",
+     "result": "info"
+    },
+    {
+     "s": 424,
+     "topic": "parking lot",
+     "note": "Point to Point was unavailable while we were in the shopping plaza parking lot. It only became available once we got on the road.",
+     "quote": "Point to point is unavailable",
+     "result": "not_supported"
+    },
+    {
+     "s": 520,
+     "topic": "starting point to point",
+     "note": "Once Point to Point showed as available, I started it by hitting start drive.",
+     "quote": "I'm going to hit start drive",
+     "result": "info"
+    },
+    {
+     "s": 545,
+     "topic": "merging",
+     "note": "In a messy merge, with cars coming off the highway heading right while I needed to go left, it asserted itself and went for the gap. It did well.",
+     "quote": "the Rivian said, Nope, I'm coming in and it went for it",
+     "result": "handled"
+    },
+    {
+     "s": 568,
+     "topic": "turn signals",
+     "note": "The turn signal still came on and off on its own, sometimes when it wasn't needed, and sometimes it missed it. That is the most annoying part of Point to Point for me.",
+     "quote": "it just comes on and off as it wants to",
+     "result": "struggled"
+    },
+    {
+     "s": 644,
+     "topic": "settings",
+     "note": "Point to Point has no drive styles. The only option in the autonomy app is the speed limit offset, which defaults to zero, and I had mine at 15%.",
+     "quote": "There is no drive styles",
+     "result": "info"
+    },
+    {
+     "s": 708,
+     "topic": "speed adjustment",
+     "note": "Besides the offset setting, I could adjust the set speed with the scroll wheel, just like with Universal Hands-Free.",
+     "quote": "on the scroll wheel",
+     "result": "info"
+    },
+    {
+     "s": 738,
+     "topic": "turn lanes",
+     "note": "It got into the pair of left turn lanes and positioned itself perfectly.",
+     "quote": "it perfectly set itself",
+     "result": "handled"
+    },
+    {
+     "s": 766,
+     "topic": "following gap",
+     "note": "At lights it sometimes left more space than I wanted. I nudged it forward with the accelerator pedal.",
+     "quote": "You can nudge forward by hitting the accelerator pedal",
+     "result": "mixed"
+    },
+    {
+     "s": 820,
+     "topic": "nudges",
+     "note": "Every input, like a nudge to change lanes or a tap of the accelerator, gets tracked by Rivian. So I nudge and correct as much as possible rather than taking over.",
+     "quote": "you want to nudge and correct as much as possible",
+     "result": "info"
+    },
+    {
+     "s": 893,
+     "topic": "driving style",
+     "note": "Instead of drive styles, my understanding is Rivian wants Point to Point to learn how you drive, for example more spicy on the highway and milder on local roads.",
+     "quote": "have it learn how you drive",
+     "result": "info"
+    },
+    {
+     "s": 926,
+     "topic": "lane changes",
+     "note": "It moved over a lane and then came back even though our exit was only 0.9 miles away. It should learn that I didn't want that.",
+     "quote": "It should learn and know that I didn't",
+     "result": "mixed"
+    },
+    {
+     "s": 990,
+     "topic": "beta status",
+     "note": "This is V1 and Rivian launched this first wave of Point to Point on a very conservative platform.",
+     "quote": "very conservative platform",
+     "result": "info"
+    },
+    {
+     "s": 1020,
+     "topic": "R2 rollout",
+     "note": "I didn't have Point to Point on my R2 yet. Rivian has done a wider R1 rollout, and a friend in the program still hadn't received it on his R2.",
+     "quote": "I have not gotten point to point in R2",
+     "result": "info"
+    },
+    {
+     "s": 1101,
+     "topic": "R2 rollout",
+     "note": "Friends at Rivian with R2s said Point to Point feels super solid but makes the same obvious mistakes I see. It seems Rivian wants to test it a bit longer before R2 early access.",
+     "quote": "the car will just make kind of the obvious mistakes",
+     "result": "info"
+    },
+    {
+     "s": 1158,
+     "topic": "updates",
+     "note": "Point to Point improvements come with the over the air updates, so I didn't expect anything before January 1, more like mid to late January.",
+     "quote": "mid to late January",
+     "result": "info"
+    },
+    {
+     "s": 1243,
+     "topic": "tesla fsd comparison",
+     "note": "I don't think it's fair yet to compare Tesla FSD 15 with Rivian's Point to Point V1.",
+     "quote": "it's not fair to compare it yet",
+     "result": "info"
+    },
+    {
+     "s": 1316,
+     "topic": "hardware retrofits",
+     "note": "Rivian has pretty much said they will not do hardware retrofits to the current fleet.",
+     "quote": "they're not going to do any retrofits",
+     "result": "info"
+    },
+    {
+     "s": 1335,
+     "topic": "speed limits",
+     "note": "With a 10% offset it was doing 72 in a 65 and stayed out of the passing lane, which is how I would drive.",
+     "quote": "I have it set to 10% offset",
+     "result": "handled"
+    },
+    {
+     "s": 1476,
+     "topic": "canada and geofencing",
+     "note": "Point to Point is not geofenced, so it works in any state. I expect it in Canada eventually but nobody has crossed the border to test it.",
+     "quote": "point to point is not geo-fenced",
+     "result": "info"
+    },
+    {
+     "s": 1544,
+     "topic": "construction zones",
+     "note": "It dropped to 55 for a construction area. Everyone else was going faster, so I bumped up the speed like I would with Universal Hands-Free.",
+     "quote": "It is a construction area",
+     "result": "handled"
+    },
+    {
+     "s": 1564,
+     "topic": "highway vs local",
+     "note": "I think it works about equally on highways and local roads, but Rivian's highway practice with Universal Hands-Free gives it an advantage there.",
+     "quote": "it works evenly equally the same",
+     "result": "info"
+    },
+    {
+     "s": 1620,
+     "topic": "highway interchange",
+     "note": "It handled the rough, slow turn off the Florida Turnpike onto I-4 really well.",
+     "quote": "did really well there and it got us on I four",
+     "result": "handled"
+    },
+    {
+     "s": 1707,
+     "topic": "emergency vehicles",
+     "note": "In its current state, Point to Point does not react to emergency vehicles, so the driver has to monitor for them.",
+     "quote": "does not react to emergency",
+     "result": "not_supported"
+    },
+    {
+     "s": 1734,
+     "topic": "emergency vehicles",
+     "note": "With an ambulance behind us, Point to Point wanted to change lanes into its path, so I took over and let it pass before resuming.",
+     "quote": "I took over there because there is an ambulance",
+     "result": "struggled"
+    },
+    {
+     "s": 1916,
+     "topic": "parking garage",
+     "note": "Point to Point does not work in parking garages, like at the Science Center.",
+     "quote": "point to point will not work in a parking garage",
+     "result": "not_supported"
+    },
+    {
+     "s": 1936,
+     "topic": "parking",
+     "note": "This version doesn't start from park. I think Rivian eventually wants true point to point from driveway to parking lot and back.",
+     "quote": "from driveway to parking lot",
+     "result": "not_supported"
+    },
+    {
+     "s": 1955,
+     "topic": "debris and potholes",
+     "note": "It would not stop for an alligator in the road. It does not recognize debris or potholes yet.",
+     "quote": "It does not know debris. It doesn't know potholes.",
+     "result": "not_supported"
+    },
+    {
+     "s": 1988,
+     "topic": "cyclists and pedestrians",
+     "note": "It reacts to cyclists and walkers on the side of the street by moving over.",
+     "quote": "the car will move over, which is really nice",
+     "result": "handled"
+    },
+    {
+     "s": 2070,
+     "topic": "turn lanes",
+     "note": "It waited too long to get into the left turn lane. If a car had been there, it would have missed the turn.",
+     "quote": "waited just a little bit too long to get into the turn lane",
+     "result": "mixed"
+    },
+    {
+     "s": 2104,
+     "topic": "traffic lights",
+     "note": "It was very responsive to green lights and green arrows.",
+     "quote": "It is very responsive to lights",
+     "result": "handled"
+    },
+    {
+     "s": 2113,
+     "topic": "speed humps",
+     "note": "With raised speed humps it was a 50 50 chance. Sometimes it slowed for them and sometimes it went over them at a decent speed, though not insanely fast.",
+     "quote": "It is a 50 50 chance when it comes to speed humps",
+     "result": "mixed"
+    },
+    {
+     "s": 2144,
+     "topic": "stop signs",
+     "note": "At a three-way stop it came to a long, full legal stop, longer than a human would. It gets more hesitant when other cars are around.",
+     "quote": "It gets more hesitant when there are other cars",
+     "result": "mixed"
+    },
+    {
+     "s": 2172,
+     "topic": "merging",
+     "note": "I agreed that merging and turning are its biggest issues. It doesn't always know what to turn into, and it merges well sometimes but not others.",
+     "quote": "Yeah, absolutely",
+     "result": "mixed"
+    },
+    {
+     "s": 2197,
+     "topic": "yellow lights",
+     "note": "The light turned yellow and it confidently went through, which is the human thing to do.",
+     "quote": "it did the human thing, which was go because it was yellow",
+     "result": "handled"
+    },
+    {
+     "s": 2228,
+     "topic": "stop signs",
+     "note": "Nudging at a stop sign shortens the stop. But after a nudge it has gone even with a car coming, and I've had to take over.",
+     "quote": "I've had to take over",
+     "result": "struggled"
+    },
+    {
+     "s": 2261,
+     "topic": "parked cars",
+     "note": "With cars parked along the right side, it nudged over and hugged the left side of the lane, which is what I'd want.",
+     "quote": "the car nudged over a little bit",
+     "result": "handled"
+    },
+    {
+     "s": 2292,
+     "topic": "map data",
+     "note": "I've been told Point to Point uses no map based data. Everything is AI and vision driven.",
+     "quote": "no map based data being used here",
+     "result": "info"
+    },
+    {
+     "s": 2313,
+     "topic": "following gap",
+     "note": "I've had to nudge it quite often, like tapping the accelerator when it left a bigger gap than I would.",
+     "quote": "I just hit the accelerator a little bit to nudge it forward",
+     "result": "mixed"
+    },
+    {
+     "s": 2350,
+     "topic": "crosswalks",
+     "note": "It slowed for a crosswalk with blinking red lights. Nobody was there, so when the lights stopped it went and did okay.",
+     "quote": "It slowed down because it was a crosswalk with blinking red lights",
+     "result": "handled"
+    },
+    {
+     "s": 2367,
+     "topic": "stopped vehicles",
+     "note": "It spotted a stopped car with a tow truck and moved over to the left side, letting a passing car go first. That was the right move.",
+     "quote": "the Rivian moved over to the left side",
+     "result": "handled"
+    },
+    {
+     "s": 2396,
+     "topic": "nudges",
+     "note": "After passing the tow truck it stayed in the left lane, so I nudged it back. It turned on the signal automatically and moved over.",
+     "quote": "it activated the turn signal automatically",
+     "result": "struggled"
+    },
+    {
+     "s": 2417,
+     "topic": "lane choice",
+     "note": "It stayed in the left lane because the right lane became a right turn I didn't want. The car was smarter than me there.",
+     "quote": "the car was smarter than the driver",
+     "result": "handled"
+    },
+    {
+     "s": 2446,
+     "topic": "stop signs",
+     "note": "At a stop sign with a bump, I nudged it to give it the go ahead.",
+     "quote": "I'm going to nudge it",
+     "result": "struggled"
+    },
+    {
+     "s": 2464,
+     "topic": "speed bumps",
+     "note": "It handled two back to back speed bumps really well.",
+     "quote": "Two back to back bumps",
+     "result": "handled"
+    },
+    {
+     "s": 2533,
+     "topic": "turn signals",
+     "note": "It put its turn signal on but then decided not to go.",
+     "quote": "it decided it did not go",
+     "result": "mixed"
+    },
+    {
+     "s": 2660,
+     "topic": "pedestrians",
+     "note": "On back roads near housing it handled well and moved over for people walking on the side of the road getting into their vehicles.",
+     "quote": "It moved over for some people that were walking",
+     "result": "handled"
+    },
+    {
+     "s": 2691,
+     "topic": "settings",
+     "note": "The autonomy app is mostly a tutorial page. The only controls are turning Point to Point on and setting the speed limit offset.",
+     "quote": "There's really nothing in this page",
+     "result": "info"
+    },
+    {
+     "s": 2726,
+     "topic": "stop signs",
+     "note": "Yesterday at a three-way stop it didn't go when there was space. I nudged it, but a car was then coming and it went anyway, so I had to take over to avoid hitting it.",
+     "quote": "I had to take over",
+     "result": "struggled"
+    },
+    {
+     "s": 2762,
+     "topic": "curbs",
+     "note": "Yesterday, on a road from my original stream, it tried to hit a curb.",
+     "quote": "it tried to hit a curb",
+     "result": "struggled"
+    },
+    {
+     "s": 2798,
+     "topic": "overall verdict",
+     "note": "It's super solid for a V1 and does most basic tasks well. It takes too long at stop signs and changes lanes too much, but it merges well and goes instantly on green.",
+     "quote": "I think that it's super solid for a V1",
+     "result": "info"
+    },
+    {
+     "s": 2911,
+     "topic": "supervision",
+     "note": "Point to Point is level two, so you still have to keep your eyes on the road and stay aware.",
+     "quote": "level two, meaning you still have to keep an eye on the road",
+     "result": "info"
+    },
+    {
+     "s": 2934,
+     "topic": "rolling stops",
+     "note": "I don't know whether rolling stops are allowed. The law likely requires a full stop, but the system should learn from how the driver drives.",
+     "quote": "I don't know the answer to that",
+     "result": "info"
+    },
+    {
+     "s": 2988,
+     "topic": "competitor comparison",
+     "note": "Rivian and Tesla are the only two real point to point options. Super Cruise and BlueCruise are highway assists, so Rivian is the second best option out there.",
+     "quote": "Rivian and Tesla are truly the only two options",
+     "result": "info"
+    },
+    {
+     "s": 3212,
+     "topic": "gen 1 vehicles",
+     "note": "Gen 1 Rivians won't get more autonomy. For Point to Point you need a Gen 2, an R2, or a future generation.",
+     "quote": "Rivian gen one is dead in the water when it comes to autonomy",
+     "result": "info"
+    },
+    {
+     "s": 3249,
+     "topic": "comma ai comparison",
+     "note": "Comma AI on Gen 1 was better than Universal Hands-Free because it could turn, but Point to Point is way more advanced.",
+     "quote": "Point to point though is way, way, way advanced",
+     "result": "info"
+    },
+    {
+     "s": 3454,
+     "topic": "airport",
+     "note": "I haven't tried it to the airport. It won't work in the parking garage, and I'm unsure how well it would work in the arrivals and departures area.",
+     "quote": "it won't work in the parking garage",
+     "result": "info"
+    },
+    {
+     "s": 3488,
+     "topic": "stop and go traffic",
+     "note": "It does really well in bumper to bumper traffic and usually stays in its lane without moving around much.",
+     "quote": "It does really well bumper to bumper traffic",
+     "result": "handled"
+    },
+    {
+     "s": 3552,
+     "topic": "rollout",
+     "note": "I got Point to Point on Wednesday with the .46 software update.",
+     "quote": "So Wednesday",
+     "result": "info"
+    },
+    {
+     "s": 3584,
+     "topic": "parking garage",
+     "note": "At Disney Springs, Point to Point did not work in the parking garage at all.",
+     "quote": "it did not work in the",
+     "result": "not_supported"
+    },
+    {
+     "s": 3594,
+     "topic": "merging",
+     "note": "It merged over correctly here.",
+     "quote": "So merged over correctly here",
+     "result": "handled"
+    },
+    {
+     "s": 3659,
+     "topic": "R2 rollout",
+     "note": "I'm guessing R2 Point to Point will drop with the next software update in January.",
+     "quote": "I think we'll see R2, um, point to point drop",
+     "result": "info"
+    },
+    {
+     "s": 3690,
+     "topic": "tesla fsd comparison",
+     "note": "As a non Tesla person it's hard to say, but most people I've heard compare it to around FSD 13.5, a bit more confident.",
+     "quote": "FSD version 13.5",
+     "result": "info"
+    },
+    {
+     "s": 3941,
+     "topic": "rollout",
+     "note": "Point to Point isn't coming to everybody until mid 2027. I threw out June as a guess, not confirmed.",
+     "quote": "Point2Point is not coming out until mid 2027 for everybody",
+     "result": "info"
+    },
+    {
+     "s": 3958,
+     "topic": "right on red",
+     "note": "At a red light where right on red is allowed, it didn't creep forward to check traffic. It waited for green until I nudged it twice and it went.",
+     "quote": "I'm going to nudge it forward. It didn't do anything.",
+     "result": "struggled"
+    },
+    {
+     "s": 4006,
+     "topic": "nudges",
+     "note": "When you nudge it forward, it treats it as the human saying go and will go no matter what. I wish it would keep checking and creep instead.",
+     "quote": "the humans said I can go. So I'm going to go no matter what happens",
+     "result": "info"
+    },
+    {
+     "s": 4057,
+     "topic": "pricing",
+     "note": "Autonomy Plus is $2,500 or $49 a month, and I expect the price to rise when Point to Point launches. Buy it if you own long term, subscribe if you lease.",
+     "quote": "$2,500 or $49 a month",
+     "result": "info"
+    },
+    {
+     "s": 4145,
+     "topic": "express lanes",
+     "note": "Heading into the I-4 express lanes, it waited for a gap since people wouldn't let us in. Then it waited too long to get over and crossed the white line.",
+     "quote": "it cross over the white line",
+     "result": "mixed"
+    },
+    {
+     "s": 4260,
+     "topic": "passing lane",
+     "note": "In the express lanes it moved out of the passing lane, exactly how I would handle it.",
+     "quote": "which is exactly how I would handle it",
+     "result": "handled"
+    },
+    {
+     "s": 4282,
+     "topic": "lidar and eyes off",
+     "note": "Rivian says LiDAR will enable eyes off driving. Non LiDAR cars like this R1 will always have Point to Point eyes on.",
+     "quote": "the LIDAR will enable eyes off driving",
+     "result": "info"
+    },
+    {
+     "s": 4358,
+     "topic": "lane changes",
+     "note": "It merged into the left lane for no clear reason with plenty of space ahead, so I merged back to the right.",
+     "quote": "the car merged to the left and I'm not really sure why",
+     "result": "struggled"
+    },
+    {
+     "s": 4392,
+     "topic": "weather",
+     "note": "I haven't done any bad weather testing because it hasn't rained since I got Point to Point.",
+     "quote": "I have not done any bad weather testing",
+     "result": "info"
+    },
+    {
+     "s": 4419,
+     "topic": "stats",
+     "note": "There's no way to see lifetime Point to Point stats, and Roamer's developer found nothing in the API for it.",
+     "quote": "Rivian doesn't have any way to see lifetime",
+     "result": "info"
+    },
+    {
+     "s": 4467,
+     "topic": "tesla fsd comparison",
+     "note": "FSD is fantastic and way more mature. Point to Point is different right now.",
+     "quote": "FSD is way more mature",
+     "result": "info"
+    },
+    {
+     "s": 4484,
+     "topic": "lane changes",
+     "note": "It kept trying to move into the left lane on the express lanes with nothing ahead. I kept telling it no, and the phantom lane changes were exhausting.",
+     "quote": "I told him, no",
+     "result": "struggled"
+    },
+    {
+     "s": 4570,
+     "topic": "beta feedback",
+     "note": "Every night my Rivian uploads data and every nudge and takeover is monitored. I wish there were a feedback button or a prompt asking why I took over.",
+     "quote": "every nudge, every interaction, every takeover",
+     "result": "info"
+    },
+    {
+     "s": 4642,
+     "topic": "test drives",
+     "note": "R2 test drive cars at service centers and spaces don't have Point to Point, only Universal Hands-Free.",
+     "quote": "they do not have point to point on",
+     "result": "info"
+    },
+    {
+     "s": 4756,
+     "topic": "school zones",
+     "note": "It doesn't handle school zones at all, so you have to take over manually.",
+     "quote": "it doesn't handle school zones at all",
+     "result": "not_supported"
+    },
+    {
+     "s": 4768,
+     "topic": "lane changes",
+     "note": "It immediately merged over two lanes even though we had two miles before our exit.",
+     "quote": "it decided that it needed to",
+     "result": "struggled"
+    },
+    {
+     "s": 4784,
+     "topic": "school buses",
+     "note": "I don't know if it handles school buses because we haven't come across one. I suspect it doesn't, though it might stop for the stop sign.",
+     "quote": "I don't know if it handles school buses",
+     "result": "info"
+    },
+    {
+     "s": 4846,
+     "topic": "construction workers",
+     "note": "It ignores hand signals from construction workers.",
+     "quote": "It does not see that",
+     "result": "not_supported"
+    },
+    {
+     "s": 4867,
+     "topic": "highway exits",
+     "note": "It correctly didn't get off at the wrong exit and exited smoothly without braking at the last second. Before, it has followed the car ahead off an earlier exit.",
+     "quote": "It did not get off there because it shouldn't",
+     "result": "handled"
+    },
+    {
+     "s": 4902,
+     "topic": "accident avoidance",
+     "note": "It hasn't yet reacted faster than me to dodge an accident, partly because I've been actively ready to take over.",
+     "quote": "there hasn't been a scenario yet",
+     "result": "info"
+    },
+    {
+     "s": 4984,
+     "topic": "universal hands-free",
+     "note": "Universal Hands-Free in spicy mode sometimes waits way too long to brake, which is scary.",
+     "quote": "waits way too long to break",
+     "result": "info"
+    },
+    {
+     "s": 5004,
+     "topic": "cut ins",
+     "note": "It has reacted well to people cutting in front of me.",
+     "quote": "It has reacted well to people kind of throwing",
+     "result": "handled"
+    },
+    {
+     "s": 5032,
+     "topic": "overall verdict",
+     "note": "I rated today's performance around seven and a half out of 10. It does well at certain things but makes weird decisions, like hanging in the left lane.",
+     "quote": "seven and a half out of 10",
+     "result": "info"
+    },
+    {
+     "s": 5117,
+     "topic": "lane changes",
+     "note": "It went right, back left, then wanted right again because it wanted to pass a semi.",
+     "quote": "That's what it wanted to do",
+     "result": "mixed"
+    },
+    {
+     "s": 5141,
+     "topic": "voice destination",
+     "note": "I set a new destination by voice, asking Rivian to take me to the Wawa.",
+     "quote": "Hey Rivian, uh, take me to the Wawa",
+     "result": "info"
+    },
+    {
+     "s": 5249,
+     "topic": "stop and go traffic",
+     "note": "In bumper to bumper traffic on I-4 it kept a good distance and kept up with no issues.",
+     "quote": "It's keeping good distance",
+     "result": "handled"
+    },
+    {
+     "s": 5315,
+     "topic": "vehicle settings",
+     "note": "Some features are limited during Point to Point. You can't turn stability off, but you can adjust regen, ride height and ride feel.",
+     "quote": "you cannot turn stability off",
+     "result": "info"
+    },
+    {
+     "s": 5431,
+     "topic": "merging",
+     "note": "It waited too long to merge, so I nudged it over while a driver was giving us space.",
+     "quote": "I, um, I helped it there a little bit",
+     "result": "struggled"
+    },
+    {
+     "s": 5456,
+     "topic": "merging",
+     "note": "On the first merge a Ram left space but it didn't go, so I nudged it. On the next merge it went for a gap that was barely there.",
+     "quote": "impressive merging when it chooses",
+     "result": "mixed"
+    },
+    {
+     "s": 5504,
+     "topic": "consistency",
+     "note": "It is very random and not consistent in how it does things.",
+     "quote": "It's not consistent",
+     "result": "info"
+    },
+    {
+     "s": 5596,
+     "topic": "highway exits",
+     "note": "Exiting across heavy traffic, it waited for the solid white line to end and merged over well. It isn't consistent though, and I've had it cross white and yellow lines before.",
+     "quote": "it definitely waited for the white line",
+     "result": "handled"
+    },
+    {
+     "s": 5746,
+     "topic": "parking",
+     "note": "When we turned into the Wawa, it was not going to park.",
+     "quote": "It's not going to park",
+     "result": "not_supported"
+    },
+    {
+     "s": 5785,
+     "topic": "arriving at destination",
+     "note": "On arrival it prompts you to take control. If you don't, the car keeps driving.",
+     "quote": "the car will continue to drive",
+     "result": "info"
+    },
+    {
+     "s": 6551,
+     "topic": "parking lot",
+     "note": "I couldn't activate Point to Point in the Wawa lot.",
+     "quote": "I cannot activate point-to-point yet here",
+     "result": "not_supported"
+    },
+    {
+     "s": 6590,
+     "topic": "u-turns",
+     "note": "It handled the U-turn super nicely.",
+     "quote": "It handles the U-turn super nicely",
+     "result": "handled"
+    },
+    {
+     "s": 6647,
+     "topic": "requirements",
+     "note": "You need the .46 update for Point to Point, and you get an email when it's enabled.",
+     "quote": "You will get an email when you get point-to-point",
+     "result": "info"
+    },
+    {
+     "s": 6702,
+     "topic": "blocking intersections",
+     "note": "With traffic backed up, it held at the light instead of stopping in the intersection. When I nudged, the light turned yellow and it stopped behind the line without blocking the crosswalk.",
+     "quote": "It did not go for it, and it did not stop to block the highway",
+     "result": "handled"
+    },
+    {
+     "s": 6854,
+     "topic": "busy intersection",
+     "note": "At a backed up intersection it didn't want to go, so I nudged it. It let a car in and waited behind the crosswalk, but moved itself forward.",
+     "quote": "I'm going to nudge it because it did not want to go",
+     "result": "mixed"
+    },
+    {
+     "s": 6908,
+     "topic": "diverging diamond",
+     "note": "It went through the new diverging diamond interchange smoothly.",
+     "quote": "so far, so good",
+     "result": "handled"
+    },
+    {
+     "s": 6999,
+     "topic": "driver display",
+     "note": "The display doesn't show lane markings or arrows. I wish it did so I'd know what the car sees.",
+     "quote": "it doesn't show me the markings on the ground",
+     "result": "info"
+    },
+    {
+     "s": 7025,
+     "topic": "tolls",
+     "note": "It handles tolls quite well. It slows down a little and goes through.",
+     "quote": "It just goes through them",
+     "result": "handled"
+    },
+    {
+     "s": 7049,
+     "topic": "right on red",
+     "note": "This time on a right on red, it stopped, crept forward and then went. That's how it should always do it, but it's inconsistent.",
+     "quote": "It stopped, moved forward, creeped, and then went",
+     "result": "handled"
+    },
+    {
+     "s": 7087,
+     "topic": "right of way",
+     "note": "At an intersection that wasn't a four-way stop, it gave the right of way to the car that went first, then went.",
+     "quote": "it did give the right-of-way to that car",
+     "result": "handled"
+    },
+    {
+     "s": 7164,
+     "topic": "trust",
+     "note": "I trust it well enough, knowing I can take over.",
+     "quote": "I can, um, take over if I need to",
+     "result": "info"
+    },
+    {
+     "s": 7204,
+     "topic": "stop signs",
+     "note": "At a stop with no one coming, I nudged it because there was traffic behind me.",
+     "quote": "I'm going to nudge it. There's no one coming",
+     "result": "struggled"
+    },
+    {
+     "s": 7209,
+     "topic": "highway vs local",
+     "note": "I feel more comfortable with it on highways. I think it has had more highway training and less can go wrong there.",
+     "quote": "I actually feel more comfortable on the highways",
+     "result": "info"
+    },
+    {
+     "s": 7263,
+     "topic": "lane ending",
+     "note": "Our lane was ending with the left lane empty, so I nudged it over since it was going to wait until the end.",
+     "quote": "it's going to wait to the end here",
+     "result": "struggled"
+    },
+    {
+     "s": 7297,
+     "topic": "data sharing",
+     "note": "By joining the early access beta you give Rivian access to all the data, including every camera, GPS location and diagnostics.",
+     "quote": "They can see all the cameras",
+     "result": "info"
+    },
+    {
+     "s": 7385,
+     "topic": "driver monitoring",
+     "note": "The interior camera behind the rearview mirror checks that I'm paying attention. If I look away too long, it tells me to keep my eyes on the road.",
+     "quote": "That's the camera used for",
+     "result": "info"
+    },
+    {
+     "s": 7449,
+     "topic": "roundabouts",
+     "note": "In my first run it handled the new roundabouts on Floridian Way fantastically, with zero issues.",
+     "quote": "it did fantastic",
+     "result": "handled"
+    },
+    {
+     "s": 7594,
+     "topic": "turn lanes",
+     "note": "It was in a turn only lane, so I nudged it over. It also wanted to turn into the wrong lane at a messy intersection.",
+     "quote": "this is a turn lane only",
+     "result": "struggled"
+    },
+    {
+     "s": 7634,
+     "topic": "highway exits",
+     "note": "Yesterday it got off one ramp too early by following another car. The route adjusted itself.",
+     "quote": "it actually got off one ramp too early and followed another car",
+     "result": "struggled"
+    },
+    {
+     "s": 7713,
+     "topic": "no destination",
+     "note": "I turned off navigation on Disney property and it kept driving on its own.",
+     "quote": "I'm going to turn off navigation",
+     "result": "info"
+    },
+    {
+     "s": 8032,
+     "topic": "cut ins",
+     "note": "A driver came over into our lane without the right of way, and the car was not going to stop, so I had to take over.",
+     "quote": "the car was not going to stop in that situation",
+     "result": "struggled"
+    },
+    {
+     "s": 8359,
+     "topic": "no destination",
+     "note": "With no destination, it stayed on Buena Vista Drive in the left lane and didn't take turns like the I-4 ramp.",
+     "quote": "There is no destination set so far",
+     "result": "info"
+    },
+    {
+     "s": 8400,
+     "topic": "no destination",
+     "note": "Without a destination it doesn't automatically take you home, at least as far as I know.",
+     "quote": "it doesn't do that",
+     "result": "info"
+    },
+    {
+     "s": 8467,
+     "topic": "no destination",
+     "note": "In my Wednesday stream with no destination, it did a U-turn on a road it could have kept following.",
+     "quote": "it did a U-turn on a",
+     "result": "info"
+    },
+    {
+     "s": 8547,
+     "topic": "parking lot",
+     "note": "In Palo Alto it followed a Model 3 into a parking lot and then gave up.",
+     "quote": "point to point said, I don't know what to do. I give up",
+     "result": "struggled"
+    },
+    {
+     "s": 8560,
+     "topic": "sun glare",
+     "note": "It has had no issues driving straight into the sun. On Wednesday I was blinded but the car handled it very well.",
+     "quote": "the car handled it very well",
+     "result": "handled"
+    },
+    {
+     "s": 8641,
+     "topic": "overall verdict",
+     "note": "My overall recap was seven and a half to eight out of 10. The usual issues are random lane changes and turn signals, and merging is inconsistent, but it handled the diverging diamond well.",
+     "quote": "random lane changes for no reason",
+     "result": "info"
+    },
+    {
+     "s": 8721,
+     "topic": "overall verdict",
+     "note": "The consensus is it's way better than anyone expected for a version one, and employees running it longer have seen improvements.",
+     "quote": "way better than anyone expected for a version one",
+     "result": "info"
+    },
+    {
+     "s": 8738,
+     "topic": "weather",
+     "note": "I'm curious how it will handle snow. I think Rivian started in California and Florida because the weather is predictable.",
+     "quote": "Rivian picked California and Florida to start with",
+     "result": "info"
+    },
+    {
+     "s": 8770,
+     "topic": "problem intersection",
+     "note": "At a recently redone intersection where it previously threw itself toward the median, it panicked again and I disengaged. That's the third time, so I reported it to the autonomy team.",
+     "quote": "It panicked there",
+     "result": "struggled"
+    },
+    {
+     "s": 8912,
+     "topic": "yield signs",
+     "note": "Yield signs show up as stop signs on the display, but it hasn't stopped for them, so I think it's just a rendering issue.",
+     "quote": "yield signs show up as stop signs in the display",
+     "result": "info"
+    }
+   ]
+  },
+  {
+   "id": "LBMJLNHfosY",
+   "title": "I Let Rivian Point to Point Drive Me Around Disney World",
+   "date": "2026-12-21",
+   "kind": "Video",
+   "vehicle": "R1S Gen 2",
+   "software": "2026.46",
+   "length": 4495,
+   "transcript_hash": "305d557d95015951",
+   "notes": [
+    {
+     "s": 68,
+     "topic": "software version",
+     "note": "This was version 1.0 of Point to Point in the early access beta. A version for everybody is expected to come out later in 2027.",
+     "quote": "version 1.0 here in the early access beta",
+     "result": "info"
+    },
+    {
+     "s": 181,
+     "topic": "parking lot",
+     "note": "I tried to activate Point to Point in the Target parking lot, and it told me it was unavailable on this road, so I drove out manually.",
+     "quote": "Point to point is unavailable on this road.",
+     "result": "not_supported"
+    },
+    {
+     "s": 237,
+     "topic": "stop signs",
+     "note": "It came to the stop sign and proceeded on its own without me doing anything. It also put itself in the proper turn lane for the upcoming left.",
+     "quote": "it put itself in the proper turn lane",
+     "result": "handled"
+    },
+    {
+     "s": 360,
+     "topic": "turn signals",
+     "note": "One of my biggest complaints is that the turn signal turns on and off randomly. Here it turned off while we were waiting in the turn lane at a light.",
+     "quote": "see the turn signal just turned off there for no reason",
+     "result": "mixed"
+    },
+    {
+     "s": 430,
+     "topic": "traffic lights",
+     "note": "When the light turned green it went immediately, which was very responsive.",
+     "quote": "Light turn green immediately went",
+     "result": "handled"
+    },
+    {
+     "s": 439,
+     "topic": "speed offset setting",
+     "note": "I have the speed limit offset set to 15% over in the autonomy app.",
+     "quote": "I have the autonomy app set up to 15% over the speed limit offset",
+     "result": "info"
+    },
+    {
+     "s": 460,
+     "topic": "unprotected left turn",
+     "note": "At a left turn through construction, it nudged forward on its own, saw it was clear and made the turn.",
+     "quote": "The car is nudging a little bit forward on its own",
+     "result": "handled"
+    },
+    {
+     "s": 496,
+     "topic": "highway merge",
+     "note": "Merging onto 429 through ramp construction, it got up to speed on the ramp, signaled, found a gap and moved over with time to spare.",
+     "quote": "it is found the clearing and moved itself over with enough time to spare",
+     "result": "handled"
+    },
+    {
+     "s": 545,
+     "topic": "highway lane changes",
+     "note": "It signaled in advance and moved into the passing lane, and stayed there only because we were going faster than the cruising lane.",
+     "quote": "It turned his turn signal on, uh, in advance",
+     "result": "handled"
+    },
+    {
+     "s": 590,
+     "topic": "following distance",
+     "note": "As soon as it detected a car ahead, it kept its distance and started braking early instead of waiting.",
+     "quote": "it does a really great job of keeping its distance and starting to brake in advance",
+     "result": "handled"
+    },
+    {
+     "s": 631,
+     "topic": "drive styles",
+     "note": "Universal Hands-Free has mild, medium and spicy drive styles, but Point to Point doesn't have that yet. Right now it is a very conservative system.",
+     "quote": "You don't have that with point to point at this time.",
+     "result": "info"
+    },
+    {
+     "s": 659,
+     "topic": "parking",
+     "note": "Point to Point doesn't have auto parking, and it doesn't work in parking garages or parking lots.",
+     "quote": "point to point also does not have auto parking",
+     "result": "not_supported"
+    },
+    {
+     "s": 673,
+     "topic": "arriving at destination",
+     "note": "It doesn't end the navigation for you when you reach your destination, so you have to disengage Point to Point yourself to park.",
+     "quote": "you will have to initiate a disengagement of point to point in order for you to park",
+     "result": "not_supported"
+    },
+    {
+     "s": 709,
+     "topic": "rain",
+     "note": "It was a light sprinkle, and Point to Point worked really well in the rain.",
+     "quote": "point to point works really well in the rain",
+     "result": "handled"
+    },
+    {
+     "s": 717,
+     "topic": "severe weather",
+     "note": "Rivian's guide says not to use Point to Point in severe weather such as snow.",
+     "quote": "you don't use point to point in severe weather",
+     "result": "info"
+    },
+    {
+     "s": 760,
+     "topic": "construction zones",
+     "note": "With active construction on the highway, it did a really good job of seeing barricades and cones and getting out of the way.",
+     "quote": "It does a really good job of seeing barricades and cones",
+     "result": "handled"
+    },
+    {
+     "s": 785,
+     "topic": "flaggers",
+     "note": "On an earlier live stream, a worker in the road stopped traffic using only his hands, and Point to Point did not want to stop, so I had to take over.",
+     "quote": "point did not want to stop. So I had to intervene and take over",
+     "result": "struggled"
+    },
+    {
+     "s": 800,
+     "topic": "emergency vehicles",
+     "note": "Point to Point doesn't react to emergency vehicles yet. It won't get out of the way or pull over for an ambulance, fire truck or police.",
+     "quote": "It won't pull over.",
+     "result": "not_supported"
+    },
+    {
+     "s": 815,
+     "topic": "school zones",
+     "note": "It doesn't react to school zones, so you have to lower your own speed.",
+     "quote": "It also does not react to school zones.",
+     "result": "not_supported"
+    },
+    {
+     "s": 825,
+     "topic": "school buses",
+     "note": "I haven't been able to test how it handles a stopped school bus yet because it is winter break.",
+     "quote": "I have not been able to test it with a bus",
+     "result": "info"
+    },
+    {
+     "s": 861,
+     "topic": "highway verdict",
+     "note": "Overall Point to Point does really well on the highway, like Universal Hands-Free did. I think it benefits from all the highway data Rivian has collected.",
+     "quote": "Overall point to point does really well on the highway",
+     "result": "info"
+    },
+    {
+     "s": 908,
+     "topic": "passing lane",
+     "note": "It moved back into the passing lane even though both lanes were moving evenly. I would have stayed put, but it wasn't holding up traffic.",
+     "quote": "Not quite sure why we could have probably remained there.",
+     "result": "mixed"
+    },
+    {
+     "s": 947,
+     "topic": "waypoints",
+     "note": "I set waypoints by picking a saved favorite under stars, then removed the previous waypoint. You can't create a specific route for it to follow.",
+     "quote": "I wish, um, Rivian let you in some form create a route",
+     "result": "info"
+    },
+    {
+     "s": 1020,
+     "topic": "exit lane changes",
+     "note": "It moved into the right lane with about 1.2 miles to go before the exit, which is when I would have done it.",
+     "quote": "It has decided to move into the right lane, which is good.",
+     "result": "handled"
+    },
+    {
+     "s": 1043,
+     "topic": "lane change timing",
+     "note": "When it moves over for an exit or turn varies a lot. Sometimes it waits until 0.2 or 0.3 miles away and does it last minute, and I worry it could miss the turn.",
+     "quote": "in some scenarios it has waited way too long",
+     "result": "mixed"
+    },
+    {
+     "s": 1096,
+     "topic": "other cars signaling",
+     "note": "A Tesla in the next lane had its turn signal on, and the Rivian wanted to speed up a little. It doesn't seem to read other cars' turn signals.",
+     "quote": "Rivian doesn't seem to read turn signals from other cars",
+     "result": "mixed"
+    },
+    {
+     "s": 1149,
+     "topic": "merging traffic",
+     "note": "Cars weren't letting us over in heavy merging traffic. It waited for a car to pass and then moved over once it was clear.",
+     "quote": "it cleared the road and perfect. Good job.",
+     "result": "handled"
+    },
+    {
+     "s": 1186,
+     "topic": "driver monitoring",
+     "note": "The alerts went off when I looked at the screen. Driver monitoring is a little sensitive and may be more sensitive than in Universal Hands-Free.",
+     "quote": "it's a little sensitive in that scenario",
+     "result": "info"
+    },
+    {
+     "s": 1206,
+     "topic": "voice navigation",
+     "note": "I asked the voice assistant to navigate to Waypoint 3 and it worked, so you can navigate to favorites by their nicknames.",
+     "quote": "Navigation has been started to P2P way point three.",
+     "result": "info"
+    },
+    {
+     "s": 1332,
+     "topic": "drive tally",
+     "note": "At about 48 minutes and 16.5 miles in, there had been zero nudges and zero interventions.",
+     "quote": "zero nudges, zero interventions",
+     "result": "info"
+    },
+    {
+     "s": 1381,
+     "topic": "speed offset",
+     "note": "In a 40 zone with a 15% offset, the max was 46, but it stayed around 42 or 43 even when the road was clear. The max speed setting doesn't mean it will actually drive that fast.",
+     "quote": "it won't actually reach 46",
+     "result": "mixed"
+    },
+    {
+     "s": 1566,
+     "topic": "lane ending",
+     "note": "The right lane was about to end, and it smartly stayed in its lane instead of moving into the ending lane.",
+     "quote": "I'm glad it's decided to stay here and not move over",
+     "result": "handled"
+    },
+    {
+     "s": 1585,
+     "topic": "speed limit reading",
+     "note": "We passed a couple of 40 mph signs, but the car kept reading 35 before it eventually bumped up. I was told it reads speed limits with cameras, not map data.",
+     "quote": "I was told that it is not using map data.",
+     "result": "mixed"
+    },
+    {
+     "s": 1632,
+     "topic": "construction flagger",
+     "note": "It came to a somewhat abrupt stop when a construction worker with a stop sign let a semi onto the road.",
+     "quote": "It came to kind of an abrupt stop",
+     "result": "handled"
+    },
+    {
+     "s": 1655,
+     "topic": "speed limit errors",
+     "note": "In earlier testing it showed 65 on a 45 road, and with the offset it wanted 75, so I had to lower the speed myself. On World Drive it has dropped to 25 on a 45 road with no construction.",
+     "quote": "So I'll have to knock the speed down myself.",
+     "result": "struggled"
+    },
+    {
+     "s": 1723,
+     "topic": "software bug",
+     "note": "Other owners on 2026.46 without Point to Point have reported weird speed limit behavior too, so it may be a software bug.",
+     "quote": "maybe it's just a bug with the software",
+     "result": "info"
+    },
+    {
+     "s": 1781,
+     "topic": "wrong turn lane",
+     "note": "At a tricky intersection it signaled and tried to get into the left turn lane into a neighborhood, so I nudged it back into the middle lane. It took the nudge and stayed active, and it did the same thing last time.",
+     "quote": "I'm going to nudge it back into the middle lane.",
+     "result": "struggled"
+    },
+    {
+     "s": 1894,
+     "topic": "nudges vs interventions",
+     "note": "I count an intervention as me taking over and the system shutting off. A nudge is a steering correction with co-steer while Point to Point stays active.",
+     "quote": "Nudges are, I nudged it with co-steer",
+     "result": "info"
+    },
+    {
+     "s": 1920,
+     "topic": "pedals",
+     "note": "By this point I hadn't touched the brake or accelerator at all.",
+     "quote": "at no point have I hit the brake or the accelerator pedal",
+     "result": "info"
+    },
+    {
+     "s": 1989,
+     "topic": "right on red",
+     "note": "At a right turn on red onto Floridian Way, it came to a stop, saw nothing coming and went on its own.",
+     "quote": "It did it all on its own, which is fantastic.",
+     "result": "handled"
+    },
+    {
+     "s": 2002,
+     "topic": "speed limit reading",
+     "note": "When the limit changed from 25 to 40, it only bumped up to a 35 limit, so we did 40 with the offset.",
+     "quote": "It bumped up to 35 unsure where it determined 35",
+     "result": "mixed"
+    },
+    {
+     "s": 2063,
+     "topic": "lane ending",
+     "note": "Our lane became right turn only with cones ahead, and it wouldn't move left, so I nudged it over. Last time it kept going straight until the cones blocked it and it panicked.",
+     "quote": "So I'm going to nudge it over myself.",
+     "result": "struggled"
+    },
+    {
+     "s": 2155,
+     "topic": "lane markings",
+     "note": "I don't think it reads road markings like turn only or merge. If it does, it isn't doing a very good job.",
+     "quote": "I don't think Rivian is really reading those markers.",
+     "result": "info"
+    },
+    {
+     "s": 2198,
+     "topic": "roundabouts",
+     "note": "At the first roundabout it saw it was clear, yielded without a full stop and went through very nicely. Double lane roundabouts are still untested.",
+     "quote": "It yielded nicely.",
+     "result": "handled"
+    },
+    {
+     "s": 2227,
+     "topic": "speed adjustment",
+     "note": "The car showed a 20 limit where it was actually 25, so I bumped the speed up with the scroll wheel.",
+     "quote": "adjust the speed limit with the scroll wheel",
+     "result": "mixed"
+    },
+    {
+     "s": 2252,
+     "topic": "yield signs",
+     "note": "At the yield it slowed a bit more, saw it was clear and went.",
+     "quote": "It saw that it was clear and went for it.",
+     "result": "handled"
+    },
+    {
+     "s": 2290,
+     "topic": "lane markings",
+     "note": "It followed the lane markers nicely through the construction.",
+     "quote": "It followed the lane markers nicely.",
+     "result": "handled"
+    },
+    {
+     "s": 2421,
+     "topic": "speed limit errors",
+     "note": "On World Drive it suddenly raised the set speed to 75 when the sign said 50, so I brought it down to 60. It still wanted 75 on the exit ramp.",
+     "quote": "it said my offset to 75",
+     "result": "struggled"
+    },
+    {
+     "s": 2433,
+     "topic": "early lane change",
+     "note": "It moved right into a lane that was about to end well before our exit. It didn't need to get over that fast.",
+     "quote": "It had time, but it really, really, really wanted to be in the right lane",
+     "result": "mixed"
+    },
+    {
+     "s": 2571,
+     "topic": "right on red",
+     "note": "At a right on red with a bus around, it stopped, hesitated for a second and then went with a bit of a jolt.",
+     "quote": "It did hesitate a little bit.",
+     "result": "mixed"
+    },
+    {
+     "s": 2592,
+     "topic": "passing",
+     "note": "It moved left to pass a slow bus even though we had to merge right in 0.4 miles.",
+     "quote": "So did it do that just to pass the bus? Yes, it did.",
+     "result": "mixed"
+    },
+    {
+     "s": 2615,
+     "topic": "wrong turn lane",
+     "note": "At a known problem spot it tried to go into the margin instead of the right turn lane. With no cars there, I didn't need to step in, but I have had to nudge or intervene there before.",
+     "quote": "it wants to go into this turn into the margin",
+     "result": "mixed"
+    },
+    {
+     "s": 2769,
+     "topic": "lane changes",
+     "note": "It merged into the left lane to get out from behind a truck, which I would have done too, though the turn signal acted weird.",
+     "quote": "that was a very much Jose reaction",
+     "result": "handled"
+    },
+    {
+     "s": 2789,
+     "topic": "drive tally",
+     "note": "By 30 miles and 1 hour 12 minutes, there were zero interventions and two nudges.",
+     "quote": "zero interventions, two nudges in our 30 miles",
+     "result": "info"
+    },
+    {
+     "s": 2960,
+     "topic": "speed limit reading",
+     "note": "The car read 25 where the limit was 30 and was going too slow with cars behind us, so I bumped the speed up.",
+     "quote": "It's just a little too slow.",
+     "result": "mixed"
+    },
+    {
+     "s": 3023,
+     "topic": "rerouting",
+     "note": "When I changed the waypoint, the reroute moved it into the wrong lane, so I nudged it back. I didn't count that because it was my fault.",
+     "quote": "That's on me. It's not on Rivian.",
+     "result": "info"
+    },
+    {
+     "s": 3066,
+     "topic": "zipper merge",
+     "note": "In a lane marked to merge, it stayed in the ending lane all the way to the end instead of merging early like I would.",
+     "quote": "point to point is going to hang out here until the lane completely merges",
+     "result": "mixed"
+    },
+    {
+     "s": 3133,
+     "topic": "four way stop",
+     "note": "At a four way stop it waited for the van to go first but didn't fully stop. It slowed to about 3 mph and rolled through.",
+     "quote": "It did not come to a full and complete stop.",
+     "result": "mixed"
+    },
+    {
+     "s": 3192,
+     "topic": "construction barricades",
+     "note": "It rode closer to the barricades than I was comfortable with, but it didn't hit them.",
+     "quote": "It's riding these, these barricades a little bit close to comfort",
+     "result": "mixed"
+    },
+    {
+     "s": 3207,
+     "topic": "right on red",
+     "note": "A van blocked the view to the left, and it stopped back with no visibility instead of creeping forward. I had to nudge it forward and then nudge again to make it go even though it was clear.",
+     "quote": "I had to nudge it there.",
+     "result": "struggled"
+    },
+    {
+     "s": 3453,
+     "topic": "phantom braking",
+     "note": "It braked abruptly for no clear reason, maybe because of cones. It was very slight but a phantom brake.",
+     "quote": "it was kind of a phantom break",
+     "result": "mixed"
+    },
+    {
+     "s": 3572,
+     "topic": "flashing yellow left",
+     "note": "At a flashing yellow left arrow, it left too much space behind the car ahead and didn't go when it was safe, so I nudged it.",
+     "quote": "I'm going to nudge it because it had, it did not, it opted not to go",
+     "result": "struggled"
+    },
+    {
+     "s": 3612,
+     "topic": "roundabouts",
+     "note": "At a roundabout where it picked the wrong lane the day before, it was in the correct lane this time. Then it signaled and drifted into the yellow margin for no reason.",
+     "quote": "it decided that it was going to get into the yellow margin",
+     "result": "mixed"
+    },
+    {
+     "s": 3683,
+     "topic": "speed humps",
+     "note": "It slowed down for the new speed humps, maybe a little slower than you would.",
+     "quote": "the Rivian slows down to go over the speed hump",
+     "result": "handled"
+    },
+    {
+     "s": 3755,
+     "topic": "rerouting",
+     "note": "I set a waypoint and it took a different turn because the car reacts to navigation changes faster than I can. That was my mistake.",
+     "quote": "the car reacts faster than I can",
+     "result": "info"
+    },
+    {
+     "s": 3777,
+     "topic": "residential streets",
+     "note": "In the neighborhood it held the 20 mph limit and moved over for parked cars, oncoming cars and trash cans on tight streets.",
+     "quote": "it is doing a very good job of navigating, uh, these tight streets",
+     "result": "handled"
+    },
+    {
+     "s": 3853,
+     "topic": "stop signs",
+     "note": "It came to a slower but correct stop at the stop sign before turning left.",
+     "quote": "It is the correct way to stop.",
+     "result": "handled"
+    },
+    {
+     "s": 3897,
+     "topic": "speed humps",
+     "note": "It kind of ignored one speed hump. Later it detected another speed hump and slowed down.",
+     "quote": "here's a speed hump that it kind of ignored",
+     "result": "mixed"
+    },
+    {
+     "s": 4035,
+     "topic": "turn signals",
+     "note": "It turns the signal on for the smallest lane changes and little merges, which feels very unhumanlike.",
+     "quote": "it's very unhuman like",
+     "result": "mixed"
+    },
+    {
+     "s": 4251,
+     "topic": "windshield wipers",
+     "note": "You can run Point to Point with the wipers off. Unlike Tesla, it doesn't turn them on automatically, and Universal Hands-Free doesn't require them either.",
+     "quote": "you can run point to point without the windshield",
+     "result": "info"
+    },
+    {
+     "s": 4306,
+     "topic": "arriving at destination",
+     "note": "Near the destination I got an alert saying take control, arriving at destination.",
+     "quote": "take control arriving at destination",
+     "result": "info"
+    },
+    {
+     "s": 4395,
+     "topic": "parking",
+     "note": "Point to Point can't park, so I turned it off in the plaza and drove to the parking spot myself.",
+     "quote": "Obviously point to point cannot park us.",
+     "result": "not_supported"
+    },
+    {
+     "s": 4430,
+     "topic": "overall verdict",
+     "note": "Overall there were no interventions and only a few real nudges over 1 hour 39 minutes and 43.1 miles, which I thought was pretty epic for version one.",
+     "quote": "We had no interventions, no takeovers",
+     "result": "info"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "videos": [
+  {
+   "id": "0h2A6eo-Wcc",
+   "title": "Rivian Point to Point LIVE: My First Drive in Florida (R1S, 2026.46)",
+   "date": "2026-12-16",
+   "kind": "Livestream",
+   "vehicle": "R1S Gen 2",
+   "software": "2026.46",
+   "transcript": "Rivian Point to Point LIVE_ My First Drive in Florida (R1S, 2026.46)"
+  },
+  {
+   "id": "rr9imx_EL5k",
+   "title": "Rivian R1S Point to Point Beta vs I-4, Disney and Florida Traffic",
+   "date": "2026-12-19",
+   "kind": "Livestream",
+   "vehicle": "R1S Gen 2",
+   "software": "2026.46",
+   "transcript": "Testing Rivian Point to Point Around Central Florida LIVE"
+  },
+  {
+   "id": "LBMJLNHfosY",
+   "title": "I Let Rivian Point to Point Drive Me Around Disney World",
+   "date": "2026-12-21",
+   "kind": "Video",
+   "vehicle": "R1S Gen 2",
+   "software": "2026.46",
+   "transcript": "The Disney Loop P2P Test - Initial Run"
+  }
+ ]
+}
