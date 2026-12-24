@@ -5,6 +5,11 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.4] - 2026-12-24
+
+### Changed
+- The Ask button in the short Point to Point box inside articles is now an outline button. The sidebar newsletter button sat in the same view, and the design system allows one gold button per view.
+
 ## [2.9.3] - 2026-12-24
 
 ### Changed
