@@ -5,6 +5,11 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.2] - 2026-12-24
+
+### Changed
+- The Point to Point box's help line and its "haven't covered that yet" message no longer name Rivian's guide as a source. The box answers from the video notes and the Point to Point articles only.
+
 ## [2.9.1] - 2026-12-24
 
 ### Fixed

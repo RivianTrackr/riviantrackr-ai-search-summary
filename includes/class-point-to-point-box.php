@@ -332,7 +332,7 @@ class PointToPointBox {
 						<div class="rtp2p-hp" aria-hidden="true"><label for="rtp2p-hp">Leave this empty</label><input id="rtp2p-hp" name="hp" type="text" tabindex="-1" autocomplete="off"></div>
 						<button class="rtp2p-btn" type="submit">Ask</button>
 					</form>
-					<p class="rtp2p-help" id="rtp2p-help">Answers come only from my videos, my articles and Rivian's Point to Point guide, with a link to the exact moment.</p>
+					<p class="rtp2p-help" id="rtp2p-help">Answers come only from my videos and articles, with a link to the exact moment.</p>
 					<?php if ( $examples ) : ?>
 						<div class="rtp2p-ex" role="group" aria-label="Example questions">
 							<?php foreach ( $examples as $ex ) : ?>
