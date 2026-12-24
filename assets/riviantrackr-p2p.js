@@ -50,7 +50,7 @@
 		}
 		if (!d || d.verdict === 'not_covered') {
 			out.innerHTML = '<div class="rtp2p-none">' + head.replace('class="rtp2p-q"', 'class="rtp2p-q" style="margin-bottom:6px"') +
-				'<h3>I haven\'t covered that yet</h3><p>Nothing in my videos, articles or Rivian\'s guide answers it, so it\'s on my list for a future drive.</p></div>';
+				'<h3>I haven\'t covered that yet</h3><p>Nothing in my videos or articles answers it yet, so it\'s on my list for a future drive.</p></div>';
 			return;
 		}
 		var foot = [];
