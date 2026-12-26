@@ -54,6 +54,12 @@
      "note": "When I signaled in double turn lanes, the blind spot alert still went off as if a car was there. The extra awareness in this version didn't fix that.",
      "quote": "the car still sounds the alert as if to warn there's a car there",
      "result": "struggled"
+    },
+    {
+     "topic": "stopped cars with hazards",
+     "note": "It didn't go around stopped cars with their hazard lights on.",
+     "quote": "No it does not today",
+     "result": "not_supported"
     }
    ]
   }
