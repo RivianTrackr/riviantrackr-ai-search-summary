@@ -11,6 +11,9 @@ reads the API key from the same Keychain item):
 
     ~/Developer/youtube-autopilot/.venv/bin/python tools/p2p/build_sources.py
 
+Drive notes Jose writes down after a drive (no video) go in tools/p2p/drives.json
+by hand and are copied into the output as they are.
+
 Only videos missing from the output, or whose transcript changed, are sent.
 Pass --force to redo them all. Check the notes before shipping: transcripts are
 automatic and words can be misheard.
@@ -28,6 +31,7 @@ import anthropic
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 MANIFEST = HERE / "videos.json"
+DRIVES = HERE / "drives.json"
 OUT = ROOT / "data" / "p2p-sources.json"
 WORK = pathlib.Path.home() / "Library/Application Support/youtube-autopilot/work"
 MODEL = "claude-opus-5-5"
@@ -153,8 +157,10 @@ def main():
         })
 
     videos.sort(key=lambda v: v["date"])
+    drives = json.loads(DRIVES.read_text())["drives"] if DRIVES.exists() else []
+    drives.sort(key=lambda d: d["date"])
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(json.dumps({"videos": videos}, indent=1, ensure_ascii=False) + "\n")
+    OUT.write_text(json.dumps({"videos": videos, "drives": drives}, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {OUT.relative_to(ROOT)}")
 
 

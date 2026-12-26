@@ -5,6 +5,13 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.0] - 2026-12-26
+
+### Added
+- Drive notes: things Jose writes down after a drive, with no video, live in tools/p2p/drives.json and are copied into data/p2p-sources.json by build_sources.py. The Point to Point question box answers from them and cites them as "Drive" sources with the drive date and no link.
+- The question box footer shows "Last updated" with the newest date across videos, drive notes and articles.
+- First drive notes, from Dec 26: crossing solid lines, too many lane changes, not moving over for cars stopped in the emergency lane, changing lanes after the blinker is canceled, and sitting in the left lane for no reason.
+
 ## [2.9.5] - 2026-12-24
 
 ### Changed
