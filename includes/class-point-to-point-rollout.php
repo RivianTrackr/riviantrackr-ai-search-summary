@@ -68,10 +68,30 @@ class PointToPointRollout {
 		if ( $invited < 1 || $eligible < $invited ) {
 			return null;
 		}
-		return array(
+		$out = array(
 			'invited'  => $invited,
 			'eligible' => $eligible,
 		);
+		if ( preg_match( '/(\d[\d,]*) have accepted and are enrolled/', $text, $e ) ) {
+			$enrolled = (int) str_replace( ',', '', $e[1] );
+			if ( $enrolled <= $invited ) {
+				$out['enrolled'] = $enrolled;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Add today's counts to the daily history, newest last, at most 180 days.
+	 *
+	 * @param array  $history Date (Y-m-d) => [invited, enrolled].
+	 * @param string $day     Y-m-d.
+	 * @param array  $parsed  From parse().
+	 */
+	public static function add_history( array $history, string $day, array $parsed ): array {
+		$history[ $day ] = array( (int) $parsed['invited'], (int) ( $parsed['enrolled'] ?? 0 ) );
+		ksort( $history );
+		return array_slice( $history, -180, null, true );
 	}
 
 	public function refresh(): void {
@@ -96,6 +116,7 @@ class PointToPointRollout {
 
 		$changed          = ( $data['invited'] ?? 0 ) !== $parsed['invited'] || ( $data['eligible'] ?? 0 ) !== $parsed['eligible'];
 		$data             = array_merge( $data, $parsed );
+		$data['history']  = self::add_history( isset( $data['history'] ) && is_array( $data['history'] ) ? $data['history'] : array(), wp_date( 'Y-m-d' ), $parsed );
 		$data['fetched']  = $data['checked'];
 		$data['error']    = '';
 		update_option( self::OPTION, $data, false );

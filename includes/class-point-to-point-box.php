@@ -149,12 +149,13 @@ class PointToPointBox {
 		$videos   = $this->knowledge->videos();
 		$articles = $this->knowledge->articles();
 		$drives   = $this->knowledge->drives();
+		$rollout  = PointToPointRollout::data();
 		if ( empty( $videos ) && empty( $articles ) && empty( $drives ) ) {
 			return $this->error( 'not_configured', 'The question box has nothing to answer from yet.', 503 );
 		}
 
 		$model     = (string) $options['model'];
-		$cache_key = $this->cache->build_key( 'p2p', $model, 0, 0, PointToPoint::fingerprint( $videos, $articles, $drives ) . '|' . self::normalize( $question ) );
+		$cache_key = $this->cache->build_key( 'p2p', $model, 0, 0, PointToPoint::fingerprint( $videos, $articles, $drives, $rollout ) . '|' . self::normalize( $question ) );
 		$data      = $this->cache->get( $cache_key );
 
 		if ( null === $data ) {
@@ -167,13 +168,13 @@ class PointToPointBox {
 				return $this->error( 'rate_limited', 'Lots of people are asking right now. Try again in a minute.', 429 );
 			}
 
-			$response = $this->api->call_anthropic_p2p( $key, $model, $question, PointToPoint::format_knowledge( $videos, $articles, $drives ), $options );
+			$response = $this->api->call_anthropic_p2p( $key, $model, $question, PointToPoint::format_knowledge( $videos, $articles, $drives, $rollout ), $options );
 			if ( isset( $response['error'] ) ) {
 				return $this->error( 'api_error', 'I couldn\'t get an answer right now. Try again in a minute.', 502 );
 			}
 			$ai_error = '';
 			$decoded  = $this->api->parse_ai_content( $response, $ai_error );
-			$data     = is_array( $decoded ) ? PointToPoint::normalize_answer( $decoded, $videos, $articles, $drives ) : null;
+			$data     = is_array( $decoded ) ? PointToPoint::normalize_answer( $decoded, $videos, $articles, $drives, $rollout ) : null;
 			if ( null === $data ) {
 				return $this->error( 'api_error', 'I couldn\'t get an answer right now. Try again in a minute.', 502 );
 			}

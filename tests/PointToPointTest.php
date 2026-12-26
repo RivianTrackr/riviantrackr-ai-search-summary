@@ -257,4 +257,37 @@ class PointToPointTest extends TestCase {
 	public function test_bundled_sources_have_drive_notes(): void {
 		$this->assertNotEmpty( PointToPoint::parse_drives( (string) file_get_contents( dirname( __DIR__ ) . '/data/p2p-sources.json' ) ) );
 	}
+	public function test_rollout_counts_are_knowledge_and_a_linked_source(): void {
+		$r = array(
+			'invited'  => 389,
+			'eligible' => 8902,
+			'enrolled' => 374,
+			'fetched'  => '2026-12-26 15:40:02',
+			'history'  => array( '2026-12-20' => array( 350, 0 ), '2026-12-21' => array( 350, 0 ), '2026-12-26' => array( 389, 374 ) ),
+		);
+		$k = PointToPoint::format_knowledge( $this->videos(), $this->articles(), array(), $r );
+		$this->assertStringContainsString( 'On 2026-12-26: 389 of the 8902 R2s and Gen 2 R1s on Roamer were selected for early access, and 374 of them had accepted and enrolled', $k );
+		$this->assertStringContainsString( 'How it grew: 2026-12-20 350 selected; 2026-12-26 389 selected, 374 enrolled.', $k );
+		$this->assertSame( '', PointToPoint::format_rollout( array() ) );
+		$this->assertNotSame( PointToPoint::fingerprint( $this->videos(), $this->articles() ), PointToPoint::fingerprint( $this->videos(), $this->articles(), array(), $r ) );
+
+		$out = PointToPoint::normalize_answer(
+			array(
+				'verdict' => 'info',
+				'answer'  => '389 owners on Roamer were selected as of Dec 26.',
+				'sources' => array(
+					array( 'type' => 'rollout', 'video_id' => '', 'seconds' => 0, 'post_id' => 0, 'label' => 'x' ),
+					array( 'type' => 'rollout', 'video_id' => '', 'seconds' => 0, 'post_id' => 0, 'label' => 'dup' ),
+				),
+			),
+			$this->videos(),
+			$this->articles(),
+			array(),
+			$r
+		);
+		$this->assertCount( 1, $out['sources'] );
+		$this->assertSame( 'https://evroamer.com/p2p', $out['sources'][0]['url'] );
+		$this->assertSame( 'Dec 26, 2026', $out['sources'][0]['date'] );
+		$this->assertSame( 'not_covered', PointToPoint::normalize_answer( array( 'verdict' => 'info', 'answer' => 'x', 'sources' => array( array( 'type' => 'rollout' ) ) ), array(), array() )['verdict'] );
+	}
 }
