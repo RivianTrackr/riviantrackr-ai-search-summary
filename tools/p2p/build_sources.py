@@ -144,7 +144,7 @@ def main():
         digest = hashlib.sha256(transcript.encode()).hexdigest()[:16]
         prev = old.get(video["id"])
         if prev and prev.get("transcript_hash") == digest and not args.force:
-            videos.append({**prev, **{k: video[k] for k in ("title", "date", "kind", "vehicle", "software")}})
+            videos.append({**prev, **{k: video[k] for k in ("title", "date", "kind", "vehicle", "software")}, "beta": video.get("beta", "")})
             print(f"{video['id']}: unchanged")
             continue
         print(f"{video['id']}: reading transcript")
@@ -152,7 +152,7 @@ def main():
         print(f"  {len(notes)} notes")
         videos.append({
             "id": video["id"], "title": video["title"], "date": video["date"], "kind": video["kind"],
-            "vehicle": video["vehicle"], "software": video["software"], "length": length,
+            "vehicle": video["vehicle"], "software": video["software"], "beta": video.get("beta", ""), "length": length,
             "transcript_hash": digest, "notes": notes,
         })
 

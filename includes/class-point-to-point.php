@@ -124,6 +124,7 @@ class PointToPoint {
 				'date'     => (string) $d['date'],
 				'vehicle'  => (string) ( $d['vehicle'] ?? '' ),
 				'software' => (string) ( $d['software'] ?? '' ),
+				'beta'     => (string) ( $d['beta'] ?? '' ),
 				'notes'    => $notes,
 			);
 		}
@@ -191,6 +192,7 @@ class PointToPoint {
 				'kind'     => (string) ( $v['kind'] ?? 'Video' ),
 				'vehicle'  => (string) ( $v['vehicle'] ?? '' ),
 				'software' => (string) ( $v['software'] ?? '' ),
+				'beta'     => (string) ( $v['beta'] ?? '' ),
 				'length'   => (int) ( $v['length'] ?? 0 ),
 				'hash'     => (string) ( $v['transcript_hash'] ?? '' ),
 				'notes'    => $notes,
@@ -269,7 +271,7 @@ class PointToPoint {
 	public static function format_knowledge( array $videos, array $articles, array $drives = array() ): string {
 		$text = "VIDEO NOTES\nEach video lists notes as [s=SECONDS H:MM:SS] topic (result): note \"quote\".\n\n";
 		foreach ( $videos as $v ) {
-			$text .= "VIDEO id={$v['id']} | {$v['kind']} | recorded {$v['date']} | {$v['vehicle']} | software {$v['software']}\nTitle: {$v['title']}\n";
+			$text .= "VIDEO id={$v['id']} | {$v['kind']} | recorded {$v['date']} | {$v['vehicle']} | software {$v['software']}" . self::beta_note( $v ) . "\nTitle: {$v['title']}\n";
 			foreach ( $v['notes'] as $n ) {
 				$text .= '[s=' . $n['s'] . ' ' . self::clock( $n['s'] ) . '] ' . $n['topic'] . ' (' . $n['result'] . '): ' . $n['note'];
 				if ( '' !== $n['quote'] ) {
@@ -282,7 +284,7 @@ class PointToPoint {
 		if ( $drives ) {
 			$text .= "DRIVE NOTES\nThings I wrote down after a drive, with no video. Each drive lists notes as [n=NUMBER] topic (result): note \"my words\".\n\n";
 			foreach ( $drives as $d ) {
-				$text .= "DRIVE id={$d['id']} | driven {$d['date']} | {$d['vehicle']} | software {$d['software']}\n";
+				$text .= "DRIVE id={$d['id']} | driven {$d['date']} | {$d['vehicle']} | software {$d['software']}" . self::beta_note( $d ) . "\n";
 				foreach ( $d['notes'] as $n ) {
 					$text .= '[n=' . $n['n'] . '] ' . $n['topic'] . ' (' . $n['result'] . '): ' . $n['note'];
 					if ( '' !== $n['quote'] ) {
@@ -306,10 +308,10 @@ class PointToPoint {
 	public static function fingerprint( array $videos, array $articles, array $drives = array() ): string {
 		$parts = array();
 		foreach ( $videos as $v ) {
-			$parts[] = $v['id'] . ':' . $v['hash'] . ':' . count( $v['notes'] );
+			$parts[] = $v['id'] . ':' . $v['hash'] . ':' . count( $v['notes'] ) . ':' . $v['beta'];
 		}
 		foreach ( $drives as $d ) {
-			$parts[] = $d['id'] . ':' . md5( (string) wp_json_encode( $d['notes'] ) );
+			$parts[] = $d['id'] . ':' . md5( (string) wp_json_encode( $d['notes'] ) ) . ':' . $d['beta'];
 		}
 		foreach ( $articles as $a ) {
 			$parts[] = $a['id'] . ':' . $a['modified'];
@@ -377,7 +379,7 @@ class PointToPoint {
 				$seen[ $key ] = true;
 				$v            = $vid[ $id ];
 				if ( '' !== $v['software'] ) {
-					$software[ $v['software'] ] = true;
+					$software[ $v['software'] ] = $v['beta'];
 				}
 				$sources[] = array(
 					'type'  => 'video',
@@ -396,7 +398,7 @@ class PointToPoint {
 				$seen[ $id . '#' . $n ] = true;
 				$d                      = $drv[ $id ];
 				if ( '' !== $d['software'] ) {
-					$software[ $d['software'] ] = true;
+					$software[ $d['software'] ] = $d['beta'];
 				}
 				$sources[] = array(
 					'type'  => 'drive',
@@ -437,7 +439,17 @@ class PointToPoint {
 			'answer'   => $empty ? '' : $answer,
 			'sources'  => $empty ? array() : $sources,
 			'software' => $empty ? '' : (string) end( $versions ),
+			'beta'     => $empty || ! $versions ? '' : (string) $software[ end( $versions ) ],
 		);
+	}
+
+	/**
+	 * " (first external beta)" for a video or drive that names its beta, else "".
+	 *
+	 * @param array $source A video or drive.
+	 */
+	private static function beta_note( array $source ): string {
+		return '' !== ( $source['beta'] ?? '' ) ? ' (' . strtolower( $source['beta'] ) . ')' : '';
 	}
 
 	/**

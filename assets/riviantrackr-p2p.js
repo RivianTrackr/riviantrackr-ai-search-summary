@@ -59,7 +59,7 @@
 		}
 		var foot = [];
 		if (d.software) {
-			foot.push('Based on <span class="rtp2p-mono">' + esc(d.software) + '</span>');
+			foot.push('Based on <span class="rtp2p-mono">' + esc(d.software) + '</span>' + (d.beta ? ', ' + esc(d.beta.toLowerCase()) : ''));
 		}
 		if (d.answered) {
 			foot.push('Answered <span class="rtp2p-date">' + esc(d.answered) + '</span>');

@@ -7,6 +7,7 @@
    "kind": "Livestream",
    "vehicle": "R1S Gen 2",
    "software": "2026.46",
+   "beta": "First external beta",
    "transcript": "Rivian Point to Point LIVE_ My First Drive in Florida (R1S, 2026.46)"
   },
   {
@@ -16,6 +17,7 @@
    "kind": "Livestream",
    "vehicle": "R1S Gen 2",
    "software": "2026.46",
+   "beta": "First external beta",
    "transcript": "Testing Rivian Point to Point Around Central Florida LIVE"
   },
   {
@@ -25,6 +27,7 @@
    "kind": "Video",
    "vehicle": "R1S Gen 2",
    "software": "2026.46",
+   "beta": "First external beta",
    "transcript": "The Disney Loop P2P Test - Initial Run"
   }
  ]

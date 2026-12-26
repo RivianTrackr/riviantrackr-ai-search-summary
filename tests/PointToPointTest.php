@@ -198,6 +198,7 @@ class PointToPointTest extends TestCase {
 							'date'     => '2026-12-26',
 							'vehicle'  => 'R1S Gen 2',
 							'software' => '2026.46',
+							'beta'     => 'First external beta',
 							'notes'    => array(
 								array( 'topic' => 'solid lines', 'note' => 'It crossed solid lane lines.', 'quote' => 'Crossing solid lines', 'result' => 'struggled' ),
 								array( 'topic' => 'left lane', 'note' => 'It kept wanting the left lane.', 'result' => 'struggled' ),
@@ -215,7 +216,7 @@ class PointToPointTest extends TestCase {
 		$this->assertCount( 1, $d );
 		$this->assertSame( array( 1, 2 ), array_column( $d[0]['notes'], 'n' ) );
 		$k = PointToPoint::format_knowledge( $this->videos(), $this->articles(), $d );
-		$this->assertStringContainsString( 'DRIVE id=drive-2026-12-26 | driven 2026-12-26', $k );
+		$this->assertStringContainsString( 'DRIVE id=drive-2026-12-26 | driven 2026-12-26 | R1S Gen 2 | software 2026.46 (first external beta)', $k );
 		$this->assertStringContainsString( '[n=1] solid lines (struggled): It crossed solid lane lines. "Crossing solid lines"', $k );
 		$this->assertNotSame( PointToPoint::fingerprint( $this->videos(), $this->articles() ), PointToPoint::fingerprint( $this->videos(), $this->articles(), $d ) );
 	}
@@ -240,6 +241,7 @@ class PointToPointTest extends TestCase {
 		$this->assertSame( '', $out['sources'][0]['url'] );
 		$this->assertSame( 'It kept wanting the left lane.', $out['sources'][0]['label'] );
 		$this->assertSame( 'Dec 26, 2026', $out['sources'][0]['date'] );
+		$this->assertSame( 'First external beta', $out['beta'] );
 		$this->assertContains( 'drive', ( new ApiHandler() )->get_p2p_response_schema()['properties']['sources']['items']['properties']['type']['enum'] );
 	}
 

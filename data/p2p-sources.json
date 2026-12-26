@@ -815,7 +815,8 @@
      "quote": "72 miles",
      "result": "info"
     }
-   ]
+   ],
+   "beta": "First external beta"
   },
   {
    "id": "rr9imx_EL5k",
@@ -1716,7 +1717,8 @@
      "quote": "yield signs show up as stop signs in the display",
      "result": "info"
     }
-   ]
+   ],
+   "beta": "First external beta"
   },
   {
    "id": "LBMJLNHfosY",
@@ -2239,7 +2241,8 @@
      "quote": "We had no interventions, no takeovers",
      "result": "info"
     }
-   ]
+   ],
+   "beta": "First external beta"
   }
  ],
  "drives": [
@@ -2248,6 +2251,7 @@
    "date": "2026-12-26",
    "vehicle": "R1S Gen 2",
    "software": "2026.46",
+   "beta": "First external beta",
    "notes": [
     {
      "topic": "solid lines",
