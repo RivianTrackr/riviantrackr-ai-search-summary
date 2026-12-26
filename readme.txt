@@ -4,7 +4,7 @@ Tags: search, ai, anthropic, claude, summary
 Requires at least: 6.9
 Tested up to: 7.0
 Requires PHP: 8.4
-Stable tag: 2.11.0
+Stable tag: 2.11.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,6 +162,9 @@ The plugin is designed with privacy in mind:
 6. WordPress dashboard widget with quick stats
 
 == Changelog ==
+
+= 2.11.1 =
+* Point to Point drive notes: added that it wasn't relaxing to use on the first external beta.
 
 = 2.11.0 =
 * Point to Point videos and drive notes name the early access beta they ran on, starting with the first external beta. Answers say when a newer beta behaved differently, and the answer footer names the beta.
