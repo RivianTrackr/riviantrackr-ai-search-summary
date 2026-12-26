@@ -5,6 +5,11 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.0] - 2026-12-26
+
+### Added
+- Videos and drive notes carry a `beta` label (the early access build, such as "First external beta") in tools/p2p/videos.json and drives.json. The question box sees it next to the software version, answers say when a newer beta behaved differently, and the answer footer reads "Based on 2026.46, first external beta". Everything so far is the first external beta.
+
 ## [2.10.0] - 2026-12-26
 
 ### Added
