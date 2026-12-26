@@ -4,7 +4,7 @@ Tags: search, ai, anthropic, claude, summary
 Requires at least: 6.9
 Tested up to: 7.0
 Requires PHP: 8.4
-Stable tag: 2.11.3
+Stable tag: 2.11.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,6 +162,9 @@ The plugin is designed with privacy in mind:
 6. WordPress dashboard widget with quick stats
 
 == Changelog ==
+
+= 2.11.4 =
+* Point to Point drive notes: added that it doesn't go around stopped cars with hazard lights on.
 
 = 2.11.3 =
 * Point to Point drive notes: added that the blind spot alert still goes off when signaling in double turn lanes.
