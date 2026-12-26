@@ -10,9 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * What the Point to Point question box answers from.
  *
- * Three kinds of source: timestamped notes from Jose's Point to Point videos
+ * Four kinds of source: timestamped notes from Jose's Point to Point videos
  * and the notes he writes down after a drive (both in data/p2p-sources.json,
- * built by tools/p2p/build_sources.py), and the site's Point to Point articles. The model only ever sees these, and every source
+ * built by tools/p2p/build_sources.py), the site's Point to Point articles,
+ * and the invite counts read daily from Roamer's tracker (PointToPointRollout).
+ * The model only ever sees these, and every source
  * it cites is checked against them here before it reaches the page, so a
  * link always points at a real video moment or a real post.
  */
@@ -268,7 +270,7 @@ class PointToPoint {
 	 * @param array $articles From articles().
 	 * @param array $drives   From drives().
 	 */
-	public static function format_knowledge( array $videos, array $articles, array $drives = array() ): string {
+	public static function format_knowledge( array $videos, array $articles, array $drives = array(), array $rollout = array() ): string {
 		$text = "VIDEO NOTES\nEach video lists notes as [s=SECONDS H:MM:SS] topic (result): note \"quote\".\n\n";
 		foreach ( $videos as $v ) {
 			$text .= "VIDEO id={$v['id']} | {$v['kind']} | recorded {$v['date']} | {$v['vehicle']} | software {$v['software']}" . self::beta_note( $v ) . "\nTitle: {$v['title']}\n";
@@ -295,6 +297,7 @@ class PointToPoint {
 				$text .= "\n";
 			}
 		}
+		$text .= self::format_rollout( $rollout );
 		$text .= "ARTICLES\n\n";
 		foreach ( $articles as $a ) {
 			$text .= "ARTICLE id={$a['id']} | published {$a['date']}\nTitle: {$a['title']}\n{$a['content']}\n\n";
@@ -305,8 +308,8 @@ class PointToPoint {
 	/**
 	 * Changes whenever a video or an article changes, for cache keys.
 	 */
-	public static function fingerprint( array $videos, array $articles, array $drives = array() ): string {
-		$parts = array();
+	public static function fingerprint( array $videos, array $articles, array $drives = array(), array $rollout = array() ): string {
+		$parts = array( self::format_rollout( $rollout ) );
 		foreach ( $videos as $v ) {
 			$parts[] = $v['id'] . ':' . $v['hash'] . ':' . count( $v['notes'] ) . ':' . $v['beta'];
 		}
@@ -333,7 +336,7 @@ class PointToPoint {
 	 * @param array $drives   From drives().
 	 * @return array|null Answer for the page, or null when it is unusable.
 	 */
-	public static function normalize_answer( array $raw, array $videos, array $articles, array $drives = array() ): ?array {
+	public static function normalize_answer( array $raw, array $videos, array $articles, array $drives = array(), array $rollout = array() ): ?array {
 		$verdict = isset( $raw['verdict'] ) ? (string) $raw['verdict'] : '';
 		$answer  = isset( $raw['answer'] ) ? trim( wp_strip_all_tags( (string) $raw['answer'] ) ) : '';
 		if ( ! in_array( $verdict, self::VERDICTS, true ) ) {
@@ -389,6 +392,19 @@ class PointToPoint {
 					'from'  => $v['title'],
 					'date'  => self::short_date( $v['date'] ),
 				);
+			} elseif ( 'rollout' === $type ) {
+				if ( empty( $rollout['invited'] ) || empty( $rollout['fetched'] ) || isset( $seen['rollout'] ) ) {
+					continue;
+				}
+				$seen['rollout'] = true;
+				$sources[]       = array(
+					'type'  => 'rollout',
+					'time'  => '',
+					'url'   => PointToPointRollout::URL,
+					'label' => "Roamer's invite tracker",
+					'from'  => 'Read daily',
+					'date'  => self::short_date( substr( (string) $rollout['fetched'], 0, 10 ) ),
+				);
 			} elseif ( 'drive' === $type ) {
 				$id = isset( $s['video_id'] ) ? (string) $s['video_id'] : '';
 				$n  = isset( $s['seconds'] ) ? (int) $s['seconds'] : 0;
@@ -441,6 +457,41 @@ class PointToPoint {
 			'software' => $empty ? '' : (string) end( $versions ),
 			'beta'     => $empty || ! $versions ? '' : (string) $software[ end( $versions ) ],
 		);
+	}
+
+	/**
+	 * The invite counts for the knowledge block, or "" when none were read.
+	 * The history lists the days the count changed, at most the last 12.
+	 *
+	 * @param array $rollout From PointToPointRollout::data().
+	 */
+	public static function format_rollout( array $rollout ): string {
+		if ( empty( $rollout['invited'] ) || empty( $rollout['fetched'] ) ) {
+			return '';
+		}
+		$day  = substr( (string) $rollout['fetched'], 0, 10 );
+		$text = "INVITES\nRoamer's invite tracker, read daily. Cite it as type rollout. On {$day}: " . (int) $rollout['invited'] . ' of the ' . (int) ( $rollout['eligible'] ?? 0 ) . ' R2s and Gen 2 R1s on Roamer were selected for early access';
+		if ( ! empty( $rollout['enrolled'] ) ) {
+			$text .= ', and ' . (int) $rollout['enrolled'] . ' of them had accepted and enrolled';
+		}
+		$text .= ". Roamer only counts owners who share publicly, so Rivian's own total is likely higher.\n";
+		$history = isset( $rollout['history'] ) && is_array( $rollout['history'] ) ? $rollout['history'] : array();
+		$changes = array();
+		$last    = null;
+		foreach ( $history as $d => $counts ) {
+			if ( $counts[0] !== $last ) {
+				$changes[ $d ] = $counts;
+				$last          = $counts[0];
+			}
+		}
+		if ( count( $changes ) > 1 ) {
+			$rows = array();
+			foreach ( array_slice( $changes, -12, null, true ) as $d => $counts ) {
+				$rows[] = $d . ' ' . (int) $counts[0] . ' selected' . ( $counts[1] ? ', ' . (int) $counts[1] . ' enrolled' : '' );
+			}
+			$text .= 'How it grew: ' . implode( '; ', $rows ) . ".\n";
+		}
+		return $text . "\n";
 	}
 
 	/**

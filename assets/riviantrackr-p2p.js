@@ -36,6 +36,10 @@
 			return '<li><span class="rtp2p-when is-doc">Article</span><a class="rtp2p-tt" href="' + esc(s.url) + '">' + esc(s.label) + '</a>' +
 				'<span class="rtp2p-mt"><span class="rtp2p-date">' + esc(s.date) + '</span></span></li>';
 		}
+		if (s.type === 'rollout') {
+			return '<li><span class="rtp2p-when is-doc">Count</span><a class="rtp2p-tt" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>' +
+				'<span class="rtp2p-mt">' + esc(s.from) + ' · <span class="rtp2p-date">' + esc(s.date) + '</span></span></li>';
+		}
 		if (s.type === 'drive') {
 			return '<li><span class="rtp2p-when is-doc">Drive</span><span class="rtp2p-tt">' + esc(s.label) + '</span>' +
 				'<span class="rtp2p-mt">' + esc(s.from) + ' · <span class="rtp2p-date">' + esc(s.date) + '</span></span></li>';

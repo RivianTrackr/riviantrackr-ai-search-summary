@@ -5,6 +5,12 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.0] - 2026-12-26
+
+### Added
+- The daily Roamer read also picks up the enrolled count and keeps one row a day (selected, enrolled) for the last 180 days.
+- The Point to Point question box gets those counts as an INVITES block and cites Roamer's invite tracker as a "Count" source with a link and the date it was read. Questions like "How many people have been invited, and how has that grown?" now get the current numbers instead of going stale.
+
 ## [2.11.5] - 2026-12-26
 
 ### Changed
