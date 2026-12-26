@@ -41,7 +41,7 @@
 				'<span class="rtp2p-mt">' + esc(s.from) + ' · <span class="rtp2p-date">' + esc(s.date) + '</span></span></li>';
 		}
 		if (s.type === 'drive') {
-			return '<li><span class="rtp2p-when is-doc">Drive</span><span class="rtp2p-tt">' + esc(s.label) + '</span>' +
+			return '<li><span class="rtp2p-when is-doc">Drive</span>' + (s.url ? '<a class="rtp2p-tt" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>' : '<span class="rtp2p-tt">' + esc(s.label) + '</span>') +
 				'<span class="rtp2p-mt">' + esc(s.from) + ' · <span class="rtp2p-date">' + esc(s.date) + '</span></span></li>';
 		}
 		return '<li><a class="rtp2p-when" href="' + esc(s.url) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(s.from) + ' at ' + esc(s.time) + '">' + esc(s.time) + '</a>' +

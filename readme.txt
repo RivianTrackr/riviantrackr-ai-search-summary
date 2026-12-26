@@ -4,7 +4,7 @@ Tags: search, ai, anthropic, claude, summary
 Requires at least: 6.9
 Tested up to: 7.0
 Requires PHP: 8.4
-Stable tag: 2.12.0
+Stable tag: 2.12.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,6 +162,9 @@ The plugin is designed with privacy in mind:
 6. WordPress dashboard widget with quick stats
 
 == Changelog ==
+
+= 2.12.1 =
+* Point to Point drive notes can link a post or clip that shows the moment. Added that it worked on dirt roads in limited testing, linked to the post.
 
 = 2.12.0 =
 * The Point to Point question box answers invite questions from Roamer's tracker, read daily: how many are selected and enrolled, and how that grew. It cites the tracker with a link.

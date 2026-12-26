@@ -116,6 +116,7 @@ class PointToPoint {
 					'note'   => (string) $n['note'],
 					'quote'  => (string) ( $n['quote'] ?? '' ),
 					'result' => (string) ( $n['result'] ?? 'info' ),
+					'url'    => self::note_url( (string) ( $n['url'] ?? '' ) ),
 				);
 			}
 			if ( ! $notes ) {
@@ -137,6 +138,19 @@ class PointToPoint {
 			}
 		);
 		return $out;
+	}
+
+	/**
+	 * A drive note's link (a post or clip that shows it), or "" unless it is
+	 * https on X, YouTube or this site.
+	 *
+	 * @param string $url From drives.json.
+	 */
+	public static function note_url( string $url ): string {
+		$parts = wp_parse_url( $url );
+		$host  = strtolower( (string) ( $parts['host'] ?? '' ) );
+		$ok    = array( 'x.com', 'twitter.com', 'youtube.com', 'www.youtube.com', 'youtu.be', 'riviantrackr.com' );
+		return ( 'https' === ( $parts['scheme'] ?? '' ) && in_array( $host, $ok, true ) ) ? $url : '';
 	}
 
 	/**
@@ -419,7 +433,7 @@ class PointToPoint {
 				$sources[] = array(
 					'type'  => 'drive',
 					'time'  => '',
-					'url'   => '',
+					'url'   => $d['notes'][ $n - 1 ]['url'],
 					'label' => '' !== $label ? $label : $d['notes'][ $n - 1 ]['note'],
 					'from'  => 'My drive notes',
 					'date'  => self::short_date( $d['date'] ),

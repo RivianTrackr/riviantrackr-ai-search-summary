@@ -72,6 +72,13 @@
      "note": "There's no minimum speed for it.",
      "quote": "",
      "result": "info"
+    },
+    {
+     "topic": "dirt roads",
+     "note": "In limited testing it worked on dirt roads.",
+     "quote": "Limited testing says yes",
+     "result": "handled",
+     "url": "https://x.com/riviantrackr/status/2136947274512994514"
     }
    ]
   }
