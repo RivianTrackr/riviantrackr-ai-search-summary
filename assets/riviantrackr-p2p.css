@@ -38,6 +38,8 @@
 .rtp2p-card { background: var(--rtp2p-card); border: 1px solid var(--rtp2p-line); border-radius: 12px; overflow: hidden; }
 .rtp2p-b { padding: 24px; }
 .rtp2p-f { padding: 12px 24px; background: var(--rtp2p-deep); border-top: 1px solid var(--rtp2p-line); font-size: 13px; color: var(--rtp2p-muted); }
+.rtp2p-f p { margin: 0 !important; }
+.rtp2p-f .rtp2p-upd { margin-bottom: 4px !important; }
 
 .rtp2p-form { display: flex; gap: 10px; align-items: flex-end; }
 .rtp2p-field { flex: 1; min-width: 0; }

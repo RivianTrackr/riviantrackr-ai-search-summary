@@ -36,6 +36,10 @@
 			return '<li><span class="rtp2p-when is-doc">Article</span><a class="rtp2p-tt" href="' + esc(s.url) + '">' + esc(s.label) + '</a>' +
 				'<span class="rtp2p-mt"><span class="rtp2p-date">' + esc(s.date) + '</span></span></li>';
 		}
+		if (s.type === 'drive') {
+			return '<li><span class="rtp2p-when is-doc">Drive</span><span class="rtp2p-tt">' + esc(s.label) + '</span>' +
+				'<span class="rtp2p-mt">' + esc(s.from) + ' · <span class="rtp2p-date">' + esc(s.date) + '</span></span></li>';
+		}
 		return '<li><a class="rtp2p-when" href="' + esc(s.url) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(s.from) + ' at ' + esc(s.time) + '">' + esc(s.time) + '</a>' +
 			'<span class="rtp2p-tt">' + esc(s.label) + '</span>' +
 			'<span class="rtp2p-mt">' + esc(s.from) + ' · <span class="rtp2p-date">' + esc(s.date) + '</span></span></li>';
@@ -50,7 +54,7 @@
 		}
 		if (!d || d.verdict === 'not_covered') {
 			out.innerHTML = '<div class="rtp2p-none">' + head.replace('class="rtp2p-q"', 'class="rtp2p-q" style="margin-bottom:6px"') +
-				'<h3>I haven\'t covered that yet</h3><p>Nothing in my videos or articles answers it yet, so it\'s on my list for a future drive.</p></div>';
+				'<h3>I haven\'t covered that yet</h3><p>Nothing in my videos, drive notes or articles answers it yet, so it\'s on my list for a future drive.</p></div>';
 			return;
 		}
 		var foot = [];

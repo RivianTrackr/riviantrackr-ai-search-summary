@@ -148,12 +148,13 @@ class PointToPointBox {
 
 		$videos   = $this->knowledge->videos();
 		$articles = $this->knowledge->articles();
-		if ( empty( $videos ) && empty( $articles ) ) {
+		$drives   = $this->knowledge->drives();
+		if ( empty( $videos ) && empty( $articles ) && empty( $drives ) ) {
 			return $this->error( 'not_configured', 'The question box has nothing to answer from yet.', 503 );
 		}
 
 		$model     = (string) $options['model'];
-		$cache_key = $this->cache->build_key( 'p2p', $model, 0, 0, PointToPoint::fingerprint( $videos, $articles ) . '|' . self::normalize( $question ) );
+		$cache_key = $this->cache->build_key( 'p2p', $model, 0, 0, PointToPoint::fingerprint( $videos, $articles, $drives ) . '|' . self::normalize( $question ) );
 		$data      = $this->cache->get( $cache_key );
 
 		if ( null === $data ) {
@@ -166,13 +167,13 @@ class PointToPointBox {
 				return $this->error( 'rate_limited', 'Lots of people are asking right now. Try again in a minute.', 429 );
 			}
 
-			$response = $this->api->call_anthropic_p2p( $key, $model, $question, PointToPoint::format_knowledge( $videos, $articles ), $options );
+			$response = $this->api->call_anthropic_p2p( $key, $model, $question, PointToPoint::format_knowledge( $videos, $articles, $drives ), $options );
 			if ( isset( $response['error'] ) ) {
 				return $this->error( 'api_error', 'I couldn\'t get an answer right now. Try again in a minute.', 502 );
 			}
 			$ai_error = '';
 			$decoded  = $this->api->parse_ai_content( $response, $ai_error );
-			$data     = is_array( $decoded ) ? PointToPoint::normalize_answer( $decoded, $videos, $articles ) : null;
+			$data     = is_array( $decoded ) ? PointToPoint::normalize_answer( $decoded, $videos, $articles, $drives ) : null;
 			if ( null === $data ) {
 				return $this->error( 'api_error', 'I couldn\'t get an answer right now. Try again in a minute.', 502 );
 			}
@@ -316,6 +317,7 @@ class PointToPointBox {
 			'riviantrackr_p2p_ask'
 		);
 		$examples = array_filter( array_map( 'trim', explode( '|', (string) $atts['examples'] ) ) );
+		$updated  = PointToPoint::last_updated( $this->knowledge->videos(), $this->knowledge->articles(), $this->knowledge->drives() );
 		$this->enqueue();
 
 		ob_start();
@@ -332,7 +334,7 @@ class PointToPointBox {
 						<div class="rtp2p-hp" aria-hidden="true"><label for="rtp2p-hp">Leave this empty</label><input id="rtp2p-hp" name="hp" type="text" tabindex="-1" autocomplete="off"></div>
 						<button class="rtp2p-btn" type="submit">Ask</button>
 					</form>
-					<p class="rtp2p-help" id="rtp2p-help">Answers come only from my videos and articles, with a link to the exact moment.</p>
+					<p class="rtp2p-help" id="rtp2p-help">Answers come only from my videos, drive notes and articles, with a link to the exact moment.</p>
 					<?php if ( $examples ) : ?>
 						<div class="rtp2p-ex" role="group" aria-label="Example questions">
 							<?php foreach ( $examples as $ex ) : ?>
@@ -342,7 +344,12 @@ class PointToPointBox {
 					<?php endif; ?>
 				</div>
 				<div class="rtp2p-b rtp2p-ans" id="rtp2p-ans" aria-live="polite" hidden></div>
-				<div class="rtp2p-f">Claude writes each answer from my notes and articles. Check the linked moment before you rely on it.</div>
+				<div class="rtp2p-f">
+					<?php if ( '' !== $updated ) : ?>
+						<p class="rtp2p-upd">Last updated <time class="rtp2p-date" datetime="<?php echo esc_attr( $updated ); ?>"><?php echo esc_html( PointToPoint::short_date( $updated ) ); ?></time></p>
+					<?php endif; ?>
+					<p>Claude writes each answer from my notes and articles. Check the linked moment before you rely on it.</p>
+				</div>
 			</div>
 		</section>
 		<?php
@@ -511,6 +518,7 @@ class PointToPointBox {
 		);
 		$videos  = $this->knowledge->videos();
 		$notes   = array_sum( array_map( static fn( $v ) => count( $v['notes'] ), $videos ) );
+		$drives  = $this->knowledge->drives();
 		$missing = count( array_filter( $list, static fn( $r ) => 'not_covered' === ( $r['verdict'] ?? '' ) ) );
 		?>
 		<div class="riviantrackr-settings-wrap">
@@ -521,7 +529,7 @@ class PointToPointBox {
 			<div class="riviantrackr-section">
 				<div class="riviantrackr-section-header">
 					<h2><?php echo esc_html( number_format( count( $list ) ) ); ?> questions, <?php echo esc_html( number_format( $missing ) ); ?> not covered</h2>
-					<p>Answering from <?php echo esc_html( number_format( count( $videos ) ) ); ?> videos (<?php echo esc_html( number_format( $notes ) ); ?> notes) and <?php echo esc_html( number_format( count( $this->knowledge->articles() ) ) ); ?> articles with Point to Point in the title. Notes file: <code><?php echo esc_html( $this->knowledge->sources_path() ); ?></code></p>
+					<p>Answering from <?php echo esc_html( number_format( count( $videos ) ) ); ?> videos (<?php echo esc_html( number_format( $notes ) ); ?> notes), <?php echo esc_html( number_format( array_sum( array_map( static fn( $d ) => count( $d['notes'] ), $drives ) ) ) ); ?> drive notes and <?php echo esc_html( number_format( count( $this->knowledge->articles() ) ) ); ?> articles with Point to Point in the title. Notes file: <code><?php echo esc_html( $this->knowledge->sources_path() ); ?></code></p>
 					<?php $rollout = PointToPointRollout::data(); ?>
 					<p>Invite count from Roamer: <?php echo empty( $rollout['invited'] ) ? 'not read yet' : esc_html( number_format( (int) $rollout['invited'] ) . ' of ' . number_format( (int) ( $rollout['eligible'] ?? 0 ) ) . ', read ' . wp_date( 'M j, Y g:i a', (int) strtotime( $rollout['fetched'] . ' UTC' ) ) ); ?>. It's read once a day.<?php echo empty( $rollout['error'] ) ? '' : ' Last try failed: ' . esc_html( $rollout['error'] ); ?></p>
 				</div>

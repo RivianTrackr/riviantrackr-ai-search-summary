@@ -2241,5 +2241,45 @@
     }
    ]
   }
+ ],
+ "drives": [
+  {
+   "id": "drive-2026-12-26",
+   "date": "2026-12-26",
+   "vehicle": "R1S Gen 2",
+   "software": "2026.46",
+   "notes": [
+    {
+     "topic": "solid lines",
+     "note": "It crossed solid lane lines.",
+     "quote": "Crossing solid lines",
+     "result": "struggled"
+    },
+    {
+     "topic": "lane changes",
+     "note": "It changed lanes way more than it needed to.",
+     "quote": "Changing lanes way too much",
+     "result": "struggled"
+    },
+    {
+     "topic": "move over",
+     "note": "It didn't move over for cars stopped in the emergency lane.",
+     "quote": "Does not move over for cars stopped in emergency lane",
+     "result": "struggled"
+    },
+    {
+     "topic": "canceling a lane change",
+     "note": "When I canceled the blinker, it still changed lanes.",
+     "quote": "If driver cancels the blinker, car will still change lanes",
+     "result": "struggled"
+    },
+    {
+     "topic": "left lane",
+     "note": "It kept wanting to drive in the left lane when there was no reason to be there.",
+     "quote": "Wanting to drive in the left lane when there is no reason to be",
+     "result": "struggled"
+    }
+   ]
+  }
  ]
 }

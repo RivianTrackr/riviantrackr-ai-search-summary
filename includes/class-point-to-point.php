@@ -10,9 +10,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * What the Point to Point question box answers from.
  *
- * Two kinds of source: timestamped notes from Jose's Point to Point videos
- * (data/p2p-sources.json, built by tools/p2p/build_sources.py) and the site's
- * Point to Point articles. The model only ever sees these, and every source
+ * Three kinds of source: timestamped notes from Jose's Point to Point videos
+ * and the notes he writes down after a drive (both in data/p2p-sources.json,
+ * built by tools/p2p/build_sources.py), and the site's Point to Point articles. The model only ever sees these, and every source
  * it cites is checked against them here before it reaches the page, so a
  * link always points at a real video moment or a real post.
  */
@@ -35,6 +35,9 @@ class PointToPoint {
 
 	/** @var array|null */
 	private $videos = null;
+
+	/** @var array|null */
+	private $drives = null;
 
 	/**
 	 * Path of the notes file: an override in uploads, else the bundled copy.
@@ -60,11 +63,96 @@ class PointToPoint {
 	 */
 	public function videos(): array {
 		if ( null === $this->videos ) {
-			$path         = $this->sources_path();
-			$raw          = is_readable( $path ) ? file_get_contents( $path ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-			$this->videos = self::parse_videos( (string) $raw );
+			$this->load();
 		}
 		return $this->videos;
+	}
+
+	/**
+	 * Drive notes, oldest first.
+	 *
+	 * @return array<int, array>
+	 */
+	public function drives(): array {
+		if ( null === $this->drives ) {
+			$this->load();
+		}
+		return $this->drives;
+	}
+
+	private function load(): void {
+		$path         = $this->sources_path();
+		$raw          = (string) ( is_readable( $path ) ? file_get_contents( $path ) : '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$this->videos = self::parse_videos( $raw );
+		$this->drives = self::parse_drives( $raw );
+	}
+
+	/**
+	 * Parse the drive notes from the notes file. Notes are numbered from 1.
+	 *
+	 * @param string $json File contents.
+	 * @return array<int, array>
+	 */
+	public static function parse_drives( string $json ): array {
+		$data = json_decode( $json, true );
+		if ( ! is_array( $data ) || empty( $data['drives'] ) || ! is_array( $data['drives'] ) ) {
+			return array();
+		}
+		$out = array();
+		foreach ( $data['drives'] as $d ) {
+			if ( empty( $d['id'] ) || ! preg_match( '/^[a-z0-9-]{4,40}$/', (string) $d['id'] ) || empty( $d['date'] ) || empty( $d['notes'] ) || ! is_array( $d['notes'] ) ) {
+				continue;
+			}
+			$notes = array();
+			foreach ( $d['notes'] as $n ) {
+				if ( empty( $n['note'] ) ) {
+					continue;
+				}
+				$notes[] = array(
+					'n'      => count( $notes ) + 1,
+					'topic'  => (string) ( $n['topic'] ?? '' ),
+					'note'   => (string) $n['note'],
+					'quote'  => (string) ( $n['quote'] ?? '' ),
+					'result' => (string) ( $n['result'] ?? 'info' ),
+				);
+			}
+			if ( ! $notes ) {
+				continue;
+			}
+			$out[] = array(
+				'id'       => (string) $d['id'],
+				'date'     => (string) $d['date'],
+				'vehicle'  => (string) ( $d['vehicle'] ?? '' ),
+				'software' => (string) ( $d['software'] ?? '' ),
+				'notes'    => $notes,
+			);
+		}
+		usort(
+			$out,
+			static function ( $a, $b ) {
+				return strcmp( $a['date'], $b['date'] );
+			}
+		);
+		return $out;
+	}
+
+	/**
+	 * The newest date across the sources, as Y-m-d: when the box last learned something.
+	 *
+	 * @param array $videos   From videos().
+	 * @param array $articles From articles().
+	 * @param array $drives   From drives().
+	 */
+	public static function last_updated( array $videos, array $articles, array $drives = array() ): string {
+		$dates = array();
+		foreach ( array_merge( $videos, $drives ) as $v ) {
+			$dates[] = (string) $v['date'];
+		}
+		foreach ( $articles as $a ) {
+			$dates[] = substr( (string) ( $a['modified_local'] ?? $a['date'] ), 0, 10 );
+		}
+		$dates = array_filter( $dates );
+		return $dates ? (string) max( $dates ) : '';
 	}
 
 	/**
@@ -158,12 +246,13 @@ class PointToPoint {
 			$text = wp_strip_all_tags( strip_shortcodes( (string) $text ) );
 			$text = trim( (string) preg_replace( '/\s+/', ' ', html_entity_decode( $text, ENT_QUOTES, 'UTF-8' ) ) );
 			$out[] = array(
-				'id'       => (int) $post->ID,
-				'title'    => html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ),
-				'url'      => (string) get_permalink( $post ),
-				'date'     => get_the_date( 'Y-m-d', $post ),
-				'modified' => (string) $post->post_modified_gmt,
-				'content'  => mb_substr( $text, 0, self::ARTICLE_MAX_CHARS ),
+				'id'             => (int) $post->ID,
+				'title'          => html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ),
+				'url'            => (string) get_permalink( $post ),
+				'date'           => get_the_date( 'Y-m-d', $post ),
+				'modified'       => (string) $post->post_modified_gmt,
+				'modified_local' => (string) $post->post_modified,
+				'content'        => mb_substr( $text, 0, self::ARTICLE_MAX_CHARS ),
 			);
 		}
 		return $out;
@@ -175,8 +264,9 @@ class PointToPoint {
 	 *
 	 * @param array $videos   From videos().
 	 * @param array $articles From articles().
+	 * @param array $drives   From drives().
 	 */
-	public static function format_knowledge( array $videos, array $articles ): string {
+	public static function format_knowledge( array $videos, array $articles, array $drives = array() ): string {
 		$text = "VIDEO NOTES\nEach video lists notes as [s=SECONDS H:MM:SS] topic (result): note \"quote\".\n\n";
 		foreach ( $videos as $v ) {
 			$text .= "VIDEO id={$v['id']} | {$v['kind']} | recorded {$v['date']} | {$v['vehicle']} | software {$v['software']}\nTitle: {$v['title']}\n";
@@ -189,6 +279,20 @@ class PointToPoint {
 			}
 			$text .= "\n";
 		}
+		if ( $drives ) {
+			$text .= "DRIVE NOTES\nThings I wrote down after a drive, with no video. Each drive lists notes as [n=NUMBER] topic (result): note \"my words\".\n\n";
+			foreach ( $drives as $d ) {
+				$text .= "DRIVE id={$d['id']} | driven {$d['date']} | {$d['vehicle']} | software {$d['software']}\n";
+				foreach ( $d['notes'] as $n ) {
+					$text .= '[n=' . $n['n'] . '] ' . $n['topic'] . ' (' . $n['result'] . '): ' . $n['note'];
+					if ( '' !== $n['quote'] ) {
+						$text .= ' "' . $n['quote'] . '"';
+					}
+					$text .= "\n";
+				}
+				$text .= "\n";
+			}
+		}
 		$text .= "ARTICLES\n\n";
 		foreach ( $articles as $a ) {
 			$text .= "ARTICLE id={$a['id']} | published {$a['date']}\nTitle: {$a['title']}\n{$a['content']}\n\n";
@@ -199,10 +303,13 @@ class PointToPoint {
 	/**
 	 * Changes whenever a video or an article changes, for cache keys.
 	 */
-	public static function fingerprint( array $videos, array $articles ): string {
+	public static function fingerprint( array $videos, array $articles, array $drives = array() ): string {
 		$parts = array();
 		foreach ( $videos as $v ) {
 			$parts[] = $v['id'] . ':' . $v['hash'] . ':' . count( $v['notes'] );
+		}
+		foreach ( $drives as $d ) {
+			$parts[] = $d['id'] . ':' . md5( (string) wp_json_encode( $d['notes'] ) );
 		}
 		foreach ( $articles as $a ) {
 			$parts[] = $a['id'] . ':' . $a['modified'];
@@ -213,16 +320,18 @@ class PointToPoint {
 	/**
 	 * Check the model's answer against the sources and build what the page shows.
 	 *
-	 * Video sources must name a known video and a time inside it. Article
-	 * sources must name a known article. URLs, titles and dates come from the
+	 * Video sources must name a known video and a time inside it. Drive
+	 * sources must name a known drive and one of its notes. Article sources
+	 * must name a known article. URLs, titles and dates come from the
 	 * sources, never from the model.
 	 *
 	 * @param array $raw      Decoded model output.
 	 * @param array $videos   From videos().
 	 * @param array $articles From articles().
+	 * @param array $drives   From drives().
 	 * @return array|null Answer for the page, or null when it is unusable.
 	 */
-	public static function normalize_answer( array $raw, array $videos, array $articles ): ?array {
+	public static function normalize_answer( array $raw, array $videos, array $articles, array $drives = array() ): ?array {
 		$verdict = isset( $raw['verdict'] ) ? (string) $raw['verdict'] : '';
 		$answer  = isset( $raw['answer'] ) ? trim( wp_strip_all_tags( (string) $raw['answer'] ) ) : '';
 		if ( ! in_array( $verdict, self::VERDICTS, true ) ) {
@@ -240,6 +349,10 @@ class PointToPoint {
 		$art = array();
 		foreach ( $articles as $a ) {
 			$art[ $a['id'] ] = $a;
+		}
+		$drv = array();
+		foreach ( $drives as $d ) {
+			$drv[ $d['id'] ] = $d;
 		}
 
 		$sources  = array();
@@ -273,6 +386,25 @@ class PointToPoint {
 					'label' => '' !== $label ? $label : $v['title'],
 					'from'  => $v['title'],
 					'date'  => self::short_date( $v['date'] ),
+				);
+			} elseif ( 'drive' === $type ) {
+				$id = isset( $s['video_id'] ) ? (string) $s['video_id'] : '';
+				$n  = isset( $s['seconds'] ) ? (int) $s['seconds'] : 0;
+				if ( ! isset( $drv[ $id ] ) || $n < 1 || $n > count( $drv[ $id ]['notes'] ) || isset( $seen[ $id . '#' . $n ] ) ) {
+					continue;
+				}
+				$seen[ $id . '#' . $n ] = true;
+				$d                      = $drv[ $id ];
+				if ( '' !== $d['software'] ) {
+					$software[ $d['software'] ] = true;
+				}
+				$sources[] = array(
+					'type'  => 'drive',
+					'time'  => '',
+					'url'   => '',
+					'label' => '' !== $label ? $label : $d['notes'][ $n - 1 ]['note'],
+					'from'  => 'My drive notes',
+					'date'  => self::short_date( $d['date'] ),
 				);
 			} elseif ( 'article' === $type ) {
 				$id = isset( $s['post_id'] ) ? (int) $s['post_id'] : 0;

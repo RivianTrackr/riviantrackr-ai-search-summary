@@ -188,4 +188,71 @@ class PointToPointTest extends TestCase {
 		$this->assertStringContainsString( 'name="ask"', $html );
 		$this->assertStringContainsString( 'Ask anything about Point to Point', $html );
 	}
+	private function drives(): array {
+		return PointToPoint::parse_drives(
+			(string) json_encode(
+				array(
+					'drives' => array(
+						array(
+							'id'       => 'drive-2026-12-26',
+							'date'     => '2026-12-26',
+							'vehicle'  => 'R1S Gen 2',
+							'software' => '2026.46',
+							'notes'    => array(
+								array( 'topic' => 'solid lines', 'note' => 'It crossed solid lane lines.', 'quote' => 'Crossing solid lines', 'result' => 'struggled' ),
+								array( 'topic' => 'left lane', 'note' => 'It kept wanting the left lane.', 'result' => 'struggled' ),
+							),
+						),
+						array( 'id' => 'Bad ID', 'date' => '2026-12-27', 'notes' => array( array( 'note' => 'x' ) ) ),
+					),
+				)
+			)
+		);
+	}
+
+	public function test_drive_notes_are_numbered_and_bad_ids_dropped(): void {
+		$d = $this->drives();
+		$this->assertCount( 1, $d );
+		$this->assertSame( array( 1, 2 ), array_column( $d[0]['notes'], 'n' ) );
+		$k = PointToPoint::format_knowledge( $this->videos(), $this->articles(), $d );
+		$this->assertStringContainsString( 'DRIVE id=drive-2026-12-26 | driven 2026-12-26', $k );
+		$this->assertStringContainsString( '[n=1] solid lines (struggled): It crossed solid lane lines. "Crossing solid lines"', $k );
+		$this->assertNotSame( PointToPoint::fingerprint( $this->videos(), $this->articles() ), PointToPoint::fingerprint( $this->videos(), $this->articles(), $d ) );
+	}
+
+	public function test_drive_sources_need_a_real_note_and_have_no_link(): void {
+		$out = PointToPoint::normalize_answer(
+			array(
+				'verdict' => 'no',
+				'answer'  => 'It changed lanes even after I canceled the blinker.',
+				'sources' => array(
+					array( 'type' => 'drive', 'video_id' => 'drive-2026-12-26', 'seconds' => 2, 'post_id' => 0, 'label' => '' ),
+					array( 'type' => 'drive', 'video_id' => 'drive-2026-12-26', 'seconds' => 9, 'post_id' => 0, 'label' => 'x' ),
+					array( 'type' => 'drive', 'video_id' => 'made-up', 'seconds' => 1, 'post_id' => 0, 'label' => 'x' ),
+				),
+			),
+			$this->videos(),
+			$this->articles(),
+			$this->drives()
+		);
+		$this->assertCount( 1, $out['sources'] );
+		$this->assertSame( 'drive', $out['sources'][0]['type'] );
+		$this->assertSame( '', $out['sources'][0]['url'] );
+		$this->assertSame( 'It kept wanting the left lane.', $out['sources'][0]['label'] );
+		$this->assertSame( 'Dec 26, 2026', $out['sources'][0]['date'] );
+		$this->assertContains( 'drive', ( new ApiHandler() )->get_p2p_response_schema()['properties']['sources']['items']['properties']['type']['enum'] );
+	}
+
+	public function test_last_updated_is_the_newest_source(): void {
+		$this->assertSame( '2026-12-19', PointToPoint::last_updated( $this->videos(), $this->articles() ) );
+		$this->assertSame( '2026-12-26', PointToPoint::last_updated( $this->videos(), $this->articles(), $this->drives() ) );
+		$art                      = $this->articles();
+		$art[0]['modified_local'] = '2026-12-28 09:00:00';
+		$this->assertSame( '2026-12-28', PointToPoint::last_updated( $this->videos(), $art, $this->drives() ) );
+		$this->assertSame( '', PointToPoint::last_updated( array(), array() ) );
+	}
+
+	public function test_bundled_sources_have_drive_notes(): void {
+		$this->assertNotEmpty( PointToPoint::parse_drives( (string) file_get_contents( dirname( __DIR__ ) . '/data/p2p-sources.json' ) ) );
+	}
 }
