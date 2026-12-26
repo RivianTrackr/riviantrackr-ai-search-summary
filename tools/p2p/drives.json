@@ -42,6 +42,12 @@
      "note": "On this version it wasn't relaxing to use.",
      "quote": "In this current version it's not relaxing to use",
      "result": "info"
+    },
+    {
+     "topic": "lane nudge",
+     "note": "It didn't nudge over within its lane when a vehicle was in the lane next to me.",
+     "quote": "It also does not automatically nudge over if there's a vehicle in the lane",
+     "result": "not_supported"
     }
    ]
   }
