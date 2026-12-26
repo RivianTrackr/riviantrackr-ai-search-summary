@@ -60,6 +60,18 @@
      "note": "It didn't go around stopped cars with their hazard lights on.",
      "quote": "No it does not today",
      "result": "not_supported"
+    },
+    {
+     "topic": "speed offset",
+     "note": "The speed offset can't go below the speed limit. It goes from 0%, which is the speed limit, up to 15% over it.",
+     "quote": "either 0% which is the speed limit up to 15% which is 15% faster than the speed limit",
+     "result": "info"
+    },
+    {
+     "topic": "minimum speed",
+     "note": "There's no minimum speed for it.",
+     "quote": "",
+     "result": "info"
     }
    ]
   }
