@@ -5,6 +5,11 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.5] - 2026-12-26
+
+### Changed
+- Dec 26 drive notes: the speed offset runs from 0% (the speed limit) to 15% over and can't go below, and there is no minimum speed.
+
 ## [2.11.4] - 2026-12-26
 
 ### Changed
