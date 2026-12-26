@@ -5,6 +5,12 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.1] - 2026-12-26
+
+### Added
+- A drive note can carry a `url` (https on X, YouTube or riviantrackr.com only). The source then links it.
+- Dec 26 drive notes: it worked on dirt roads in limited testing, linked to the X post.
+
 ## [2.12.0] - 2026-12-26
 
 ### Added

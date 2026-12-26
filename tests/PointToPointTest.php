@@ -202,6 +202,8 @@ class PointToPointTest extends TestCase {
 							'notes'    => array(
 								array( 'topic' => 'solid lines', 'note' => 'It crossed solid lane lines.', 'quote' => 'Crossing solid lines', 'result' => 'struggled' ),
 								array( 'topic' => 'left lane', 'note' => 'It kept wanting the left lane.', 'result' => 'struggled' ),
+								array( 'topic' => 'dirt roads', 'note' => 'It worked on dirt roads.', 'result' => 'handled', 'url' => 'https://x.com/riviantrackr/status/1' ),
+								array( 'topic' => 'bad link', 'note' => 'x', 'url' => 'javascript:alert(1)' ),
 							),
 						),
 						array( 'id' => 'Bad ID', 'date' => '2026-12-27', 'notes' => array( array( 'note' => 'x' ) ) ),
@@ -214,7 +216,9 @@ class PointToPointTest extends TestCase {
 	public function test_drive_notes_are_numbered_and_bad_ids_dropped(): void {
 		$d = $this->drives();
 		$this->assertCount( 1, $d );
-		$this->assertSame( array( 1, 2 ), array_column( $d[0]['notes'], 'n' ) );
+		$this->assertSame( array( 1, 2, 3, 4 ), array_column( $d[0]['notes'], 'n' ) );
+		$this->assertSame( 'https://x.com/riviantrackr/status/1', $d[0]['notes'][2]['url'] );
+		$this->assertSame( '', $d[0]['notes'][3]['url'] );
 		$k = PointToPoint::format_knowledge( $this->videos(), $this->articles(), $d );
 		$this->assertStringContainsString( 'DRIVE id=drive-2026-12-26 | driven 2026-12-26 | R1S Gen 2 | software 2026.46 (first external beta)', $k );
 		$this->assertStringContainsString( '[n=1] solid lines (struggled): It crossed solid lane lines. "Crossing solid lines"', $k );
@@ -229,6 +233,7 @@ class PointToPointTest extends TestCase {
 				'sources' => array(
 					array( 'type' => 'drive', 'video_id' => 'drive-2026-12-26', 'seconds' => 2, 'post_id' => 0, 'label' => '' ),
 					array( 'type' => 'drive', 'video_id' => 'drive-2026-12-26', 'seconds' => 9, 'post_id' => 0, 'label' => 'x' ),
+					array( 'type' => 'drive', 'video_id' => 'drive-2026-12-26', 'seconds' => 3, 'post_id' => 0, 'label' => 'Dirt road' ),
 					array( 'type' => 'drive', 'video_id' => 'made-up', 'seconds' => 1, 'post_id' => 0, 'label' => 'x' ),
 				),
 			),
@@ -236,7 +241,8 @@ class PointToPointTest extends TestCase {
 			$this->articles(),
 			$this->drives()
 		);
-		$this->assertCount( 1, $out['sources'] );
+		$this->assertCount( 2, $out['sources'] );
+		$this->assertSame( 'https://x.com/riviantrackr/status/1', $out['sources'][1]['url'] );
 		$this->assertSame( 'drive', $out['sources'][0]['type'] );
 		$this->assertSame( '', $out['sources'][0]['url'] );
 		$this->assertSame( 'It kept wanting the left lane.', $out['sources'][0]['label'] );
