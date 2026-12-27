@@ -2332,6 +2332,12 @@
      "quote": "Super solid at night time even on pitch black",
      "result": "handled",
      "url": "https://x.com/riviantrackr/status/2136971776831721617"
+    },
+    {
+     "topic": "charging stops",
+     "note": "If a charger is on the route from Rivian's route planner, it drives you there. It won't pull into the charger and park for you like Tesla can at a Supercharger.",
+     "quote": "it won't pull in and charge for you like tesla can with supercharger",
+     "result": "mixed"
     }
    ]
   }
