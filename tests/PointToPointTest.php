@@ -274,6 +274,7 @@ class PointToPointTest extends TestCase {
 		$k = PointToPoint::format_knowledge( $this->videos(), $this->articles(), array(), $r );
 		$this->assertStringContainsString( 'On 2026-12-26: 389 of the 8902 R2s and Gen 2 R1s on Roamer were selected for early access, and 374 of them had accepted and enrolled', $k );
 		$this->assertStringContainsString( 'How it grew: 2026-12-20 350 selected; 2026-12-26 389 selected, 374 enrolled.', $k );
+		$this->assertStringContainsString( "we don't know yet how Rivian plans to roll out invites", $k );
 		$this->assertSame( '', PointToPoint::format_rollout( array() ) );
 		$this->assertNotSame( PointToPoint::fingerprint( $this->videos(), $this->articles() ), PointToPoint::fingerprint( $this->videos(), $this->articles(), array(), $r ) );
 

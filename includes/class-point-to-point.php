@@ -489,6 +489,7 @@ class PointToPoint {
 			$text .= ', and ' . (int) $rollout['enrolled'] . ' of them had accepted and enrolled';
 		}
 		$text .= ". Roamer only counts owners who share publicly, so Rivian's own total is likely higher.\n";
+		$text .= "When will a state, area or owner get an invite: my answer is that we don't know yet how Rivian plans to roll out invites for Point to Point, so keep an eye on Roamer's invite tracker. Give that answer as info and cite the tracker.\n";
 		$history = isset( $rollout['history'] ) && is_array( $rollout['history'] ) ? $rollout['history'] : array();
 		$changes = array();
 		$last    = null;
