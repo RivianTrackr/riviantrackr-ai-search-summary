@@ -5,6 +5,11 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.4] - 2026-12-27
+
+### Changed
+- The INVITES block tells the question box how to answer "when will my state or I get it": we don't know yet how Rivian plans to roll out invites, keep an eye on Roamer's tracker (cited with a link).
+
 ## [2.12.3] - 2026-12-26
 
 ### Changed
