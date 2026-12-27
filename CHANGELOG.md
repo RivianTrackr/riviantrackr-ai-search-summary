@@ -5,6 +5,11 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.5] - 2026-12-27
+
+### Changed
+- Dec 27 notes (16): R2 Launch Edition signup, Gen 1 Universal Hands-Free, how good it will get, how much I use it, disengagements, safety over 600 miles, rerouting, charging stops, gates and garage doors, motorcyclists, security checkpoints, unmarked two-way roads, highway splits, confusing signs, no turn on red.
+
 ## [2.12.4] - 2026-12-27
 
 ### Changed

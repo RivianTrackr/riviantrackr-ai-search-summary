@@ -2340,6 +2340,111 @@
      "result": "mixed"
     }
    ]
+  },
+  {
+   "id": "notes-2026-12-27",
+   "date": "2026-12-27",
+   "vehicle": "R1S Gen 2",
+   "software": "2026.46",
+   "beta": "First external beta",
+   "notes": [
+    {
+     "topic": "R2 Launch Edition signup",
+     "note": "R2 Performance Launch Edition owners have to apply too. Log in at Rivian.com, open My Account and click the blue Point to Point tile to sign up and show interest during the beta.",
+     "quote": "you have to visit Rivian.com, log in and under My Account you'll find a blue tile that says point to point",
+     "result": "info"
+    },
+    {
+     "topic": "Gen 1 R1 and Universal Hands-Free",
+     "note": "Gen 1 R1 vehicles don't get Universal Hands-Free.",
+     "quote": "No",
+     "result": "not_supported"
+    },
+    {
+     "topic": "how good it will get",
+     "note": "There's no way to really know how good it will be when it leaves early access. It should keep improving over the beta, and I'll keep covering each update.",
+     "quote": "No way to really know but over the beta period we'll continue to see improvements",
+     "result": "info"
+    },
+    {
+     "topic": "how much I use it",
+     "note": "On my R1S I try to drive with Point to Point as close to 100% of the time as I can.",
+     "quote": "I've been trying to be as close to 100% of Point to Point driving as possible",
+     "result": "info"
+    },
+    {
+     "topic": "disengagements",
+     "note": "Takeovers haven't been a big issue. I take over when I think it might handle something unsafely, and I average maybe one on longer drives.",
+     "quote": "I've maybe averaged 1 disengagement on longer drives",
+     "result": "info"
+    },
+    {
+     "topic": "safety over 600 miles",
+     "note": "I've used it for over 600 miles and most of it has been very safe. Lane changes and turn signals can be a bit erratic, but I've never truly felt unsafe. Merging is still an issue, so I watch it closely.",
+     "quote": "I've never truly felt unsafe. Merging is still an issue",
+     "result": "mixed"
+    },
+    {
+     "topic": "rerouting",
+     "note": "It switches to a faster route if one comes up. That's a new feature of Rivian's navigation.",
+     "quote": "Yes, this is a new feature of the Rivian navigation",
+     "result": "handled"
+    },
+    {
+     "topic": "charging stops on road trips",
+     "note": "Rivian's navigation adds charging stops on long road trips, and it follows that route.",
+     "quote": "Yes, this is a feature of the Rivian nav",
+     "result": "handled"
+    },
+    {
+     "topic": "opening gates and garage doors",
+     "note": "It doesn't open gates or garage doors.",
+     "quote": "No",
+     "result": "not_supported"
+    },
+    {
+     "topic": "neighborhood and business gates",
+     "note": "It comes to a stop at stop signs, gates and garages.",
+     "quote": "It'll come to a stop at any stop signs, gates, or garages",
+     "result": "info"
+    },
+    {
+     "topic": "motorcyclists",
+     "note": "It doesn't move over for motorcyclists yet.",
+     "quote": "Not currently",
+     "result": "not_supported"
+    },
+    {
+     "topic": "security checkpoints",
+     "note": "It can't drive up to a security checkpoint and stop yet.",
+     "quote": "Not currently",
+     "result": "not_supported"
+    },
+    {
+     "topic": "two-way roads with no lane lines",
+     "note": "It handles the two-way country roads with no lane lines around Central Florida quite well. It stays on the right side and watches oncoming cars.",
+     "quote": "it has handled them quite well. It'll remain on the right side and monitor oncoming cars",
+     "result": "handled"
+    },
+    {
+     "topic": "highway splits with no lane lines",
+     "note": "Much better than Universal Hands-Free ever was. It stays on the side it needs, so if it has to go right it stays right.",
+     "quote": "Much better than UHF ever did, it'll stay to the side it needs to",
+     "result": "handled"
+    },
+    {
+     "topic": "confusing signs and flashing arrows",
+     "note": "So far it treats most of these like stop signs. At a flashing yellow left arrow it stops, checks oncoming traffic, then goes.",
+     "quote": "a flashing left yellow arrow will be treated as a stop sign",
+     "result": "mixed"
+    },
+    {
+     "topic": "no turn on red signs",
+     "note": "In my testing it can't read no turn on red signs, but it always comes to a full stop before turning right on red.",
+     "quote": "it has not been able to determine this but it'll always come to a stop on right turn on red",
+     "result": "struggled"
+    }
+   ]
   }
  ]
 }

@@ -4,7 +4,7 @@ Tags: search, ai, anthropic, claude, summary
 Requires at least: 6.9
 Tested up to: 7.0
 Requires PHP: 8.4
-Stable tag: 2.12.4
+Stable tag: 2.12.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,6 +162,9 @@ The plugin is designed with privacy in mind:
 6. WordPress dashboard widget with quick stats
 
 == Changelog ==
+
+= 2.12.5 =
+* Point to Point drive notes: 16 answers from Dec 27, from R2 Launch Edition signup and Gen 1 Universal Hands-Free to gates, motorcyclists, unmarked roads and no turn on red.
 
 = 2.12.4 =
 * Point to Point question box: "When will my state get it?" questions get a standard answer. Nobody knows yet how Rivian will roll out invites, so watch Roamer's tracker, which it links.
