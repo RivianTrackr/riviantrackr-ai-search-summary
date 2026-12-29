@@ -254,6 +254,12 @@
      "note": "You have to disengage Point to Point to switch to Universal Hands-Free, and the same going back.",
      "quote": "Right now you have to disengage P2P to switch to UHF and vice versa",
      "result": "not_supported"
+    },
+    {
+     "topic": "stopping for deer and other animals",
+     "note": "It can stop for a deer if it detects it, but don't count on it. It missed a person in the road on one of my drives, so be ready to brake. I haven't had a deer in front of it yet.",
+     "quote": "I haven't had a deer in front of it yet",
+     "result": "mixed"
     }
    ]
   }

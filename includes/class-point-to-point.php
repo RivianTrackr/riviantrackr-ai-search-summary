@@ -325,7 +325,7 @@ class PointToPoint {
 	public static function fingerprint( array $videos, array $articles, array $drives = array(), array $rollout = array() ): string {
 		$parts = array( self::format_rollout( $rollout ) );
 		foreach ( $videos as $v ) {
-			$parts[] = $v['id'] . ':' . $v['hash'] . ':' . count( $v['notes'] ) . ':' . $v['beta'];
+			$parts[] = $v['id'] . ':' . $v['hash'] . ':' . md5( (string) wp_json_encode( $v['notes'] ) ) . ':' . $v['beta'];
 		}
 		foreach ( $drives as $d ) {
 			$parts[] = $d['id'] . ':' . md5( (string) wp_json_encode( $d['notes'] ) ) . ':' . $d['beta'];

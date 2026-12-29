@@ -70,6 +70,14 @@ class PointToPointTest extends TestCase {
 		$this->assertSame( $k, PointToPoint::format_knowledge( $this->videos(), $this->articles() ) );
 	}
 
+	public function test_fingerprint_changes_when_a_video_note_is_reworded(): void {
+		$v = $this->videos();
+		$a = PointToPoint::fingerprint( $v, $this->articles() );
+
+		$v[0]['notes'][0]['note'] .= ' Reworded.';
+		$this->assertNotSame( $a, PointToPoint::fingerprint( $v, $this->articles() ) );
+	}
+
 	public function test_fingerprint_changes_with_articles(): void {
 		$a = PointToPoint::fingerprint( $this->videos(), $this->articles() );
 		$art = $this->articles();
