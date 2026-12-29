@@ -5,6 +5,11 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.6] - 2026-12-28
+
+### Changed
+- Dec 28 notes (8): lane choice before back to back turns, right on a red arrow, overhead lane control signals, one-lane roads, closed roads, rain and wind compared with Universal Hands-Free, speed cameras, switching to Universal Hands-Free mid-drive.
+
 ## [2.12.5] - 2026-12-27
 
 ### Changed

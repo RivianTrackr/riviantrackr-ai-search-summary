@@ -2445,6 +2445,63 @@
      "result": "struggled"
     }
    ]
+  },
+  {
+   "id": "notes-2026-12-28",
+   "date": "2026-12-28",
+   "vehicle": "R1S Gen 2",
+   "software": "2026.46",
+   "beta": "First external beta",
+   "notes": [
+    {
+     "topic": "lane choice before back to back turns",
+     "note": "When another turn comes right after, it goes for the lane the navigation highlights. With two turn lanes it tends to pick the proper one.",
+     "quote": "it tends to pick the proper lane",
+     "result": "handled"
+    },
+    {
+     "topic": "right on a red arrow",
+     "note": "I haven't had it turn right on a red arrow so far.",
+     "quote": "So far I have not had it actively turn right on red arrow",
+     "result": "info"
+    },
+    {
+     "topic": "overhead lane control signals",
+     "note": "It doesn't read overhead lane control signals on highways yet.",
+     "quote": "it does not read those signs at this time",
+     "result": "not_supported"
+    },
+    {
+     "topic": "one-lane roads",
+     "note": "It can drive a one-lane road.",
+     "quote": "Yes!",
+     "result": "handled"
+    },
+    {
+     "topic": "closed roads",
+     "note": "If Google Maps has the road marked closed, it reroutes and takes you the right way. It did that with roads closed for construction near me. If the closure isn't marked, it could route you onto the closed road, so be careful.",
+     "quote": "If a road is closed but not marked as closed in Google Maps, the vehicle could route you through a closed road",
+     "result": "mixed"
+    },
+    {
+     "topic": "rain and wind compared with Universal Hands-Free",
+     "note": "It handles rain better than Universal Hands-Free for me, and Universal Hands-Free already did nicely in Florida downpours. I haven't tested it in heavy wind.",
+     "quote": "I haven't tested in heavy wind but rain seems to handle just fine",
+     "result": "handled"
+    },
+    {
+     "topic": "speed cameras",
+     "note": "It doesn't slow down for speed cameras.",
+     "quote": "No",
+     "result": "not_supported"
+    },
+    {
+     "topic": "switching to Universal Hands-Free mid-drive",
+     "note": "You have to disengage Point to Point to switch to Universal Hands-Free, and the same going back.",
+     "quote": "Right now you have to disengage P2P to switch to UHF and vice versa",
+     "result": "not_supported"
+    }
+   ]
   }
  ]
 }
