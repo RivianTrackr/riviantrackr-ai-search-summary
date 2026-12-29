@@ -2461,9 +2461,9 @@
     },
     {
      "topic": "right on a red arrow",
-     "note": "I haven't had it turn right on a red arrow so far.",
+     "note": "No, it hasn't turned right on a red arrow on any of my drives so far.",
      "quote": "So far I have not had it actively turn right on red arrow",
-     "result": "info"
+     "result": "not_supported"
     },
     {
      "topic": "overhead lane control signals",

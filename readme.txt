@@ -4,7 +4,7 @@ Tags: search, ai, anthropic, claude, summary
 Requires at least: 6.9
 Tested up to: 7.0
 Requires PHP: 8.4
-Stable tag: 2.12.6
+Stable tag: 2.12.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,6 +162,9 @@ The plugin is designed with privacy in mind:
 6. WordPress dashboard widget with quick stats
 
 == Changelog ==
+
+= 2.12.7 =
+* Point to Point question box: the red arrow note is worded so the box answers with it.
 
 = 2.12.6 =
 * Point to Point drive notes: 8 answers from Dec 28 on lane choice, red arrows, overhead lane signals, one-lane roads, closed roads, rain, speed cameras and switching to Universal Hands-Free.
