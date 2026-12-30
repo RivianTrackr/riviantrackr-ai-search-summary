@@ -282,6 +282,7 @@ class PointToPointBox {
 			. '<p class="rtp2p-promo-t">Get an answer from my drives and articles, with a link to the exact moment in the video.</p>'
 			. '<form class="rtp2p-form" action="' . esc_url( $hub ) . '" method="get">'
 			. '<div class="rtp2p-field"><label class="rtp2p-sr" for="rtp2p-promo-q">Your question</label>'
+			. '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>'
 			. '<input id="rtp2p-promo-q" name="ask" type="text" required minlength="3" maxlength="' . (int) self::MAX_LENGTH . '" autocomplete="off" enterkeyhint="search" placeholder="Does it stop for school buses?"></div>'
 			. '<button class="rtp2p-btn" type="submit">Ask</button>'
 			. '</form></aside>';
@@ -329,6 +330,7 @@ class PointToPointBox {
 				<div class="rtp2p-b">
 					<form class="rtp2p-form" id="rtp2p-form" novalidate>
 						<div class="rtp2p-field">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
 							<input id="rtp2p-q" name="q" type="text" maxlength="<?php echo (int) self::MAX_LENGTH; ?>" autocomplete="off" enterkeyhint="search" placeholder="Type your question" aria-describedby="rtp2p-note">
 						</div>
 						<div class="rtp2p-hp" aria-hidden="true"><label for="rtp2p-hp">Leave this empty</label><input id="rtp2p-hp" name="hp" type="text" tabindex="-1" autocomplete="off"></div>
