@@ -178,7 +178,7 @@ class PointToPointBox {
 			if ( null === $data ) {
 				return $this->error( 'api_error', 'I couldn\'t get an answer right now. Try again in a minute.', 502 );
 			}
-			$data['answered'] = wp_date( 'M j, Y' );
+			$data['answered'] = wp_date( 'F j, Y' );
 			$ttl              = isset( $options['cache_ttl'] ) ? (int) $options['cache_ttl'] : RIVIANTRACKR_DEFAULT_CACHE_TTL;
 			$this->cache->set( $cache_key, $data, $ttl );
 		}
@@ -324,18 +324,16 @@ class PointToPointBox {
 		ob_start();
 		?>
 		<section class="rtp2p" aria-labelledby="rtp2p-h">
-			<h2 id="rtp2p-h" class="rtp2p-h"><?php echo esc_html( $atts['title'] ); ?></h2>
+			<h2 id="rtp2p-h" class="rtp2p-h"><label for="rtp2p-q"><?php echo esc_html( $atts['title'] ); ?></label></h2>
 			<div class="rtp2p-card">
 				<div class="rtp2p-b">
 					<form class="rtp2p-form" id="rtp2p-form" novalidate>
 						<div class="rtp2p-field">
-							<label for="rtp2p-q">Your question</label>
-							<input id="rtp2p-q" name="q" type="text" maxlength="<?php echo (int) self::MAX_LENGTH; ?>" autocomplete="off" enterkeyhint="search" placeholder="<?php echo esc_attr( $examples ? reset( $examples ) : '' ); ?>" aria-describedby="rtp2p-help">
+							<input id="rtp2p-q" name="q" type="text" maxlength="<?php echo (int) self::MAX_LENGTH; ?>" autocomplete="off" enterkeyhint="search" placeholder="Type your question" aria-describedby="rtp2p-note">
 						</div>
 						<div class="rtp2p-hp" aria-hidden="true"><label for="rtp2p-hp">Leave this empty</label><input id="rtp2p-hp" name="hp" type="text" tabindex="-1" autocomplete="off"></div>
 						<button class="rtp2p-btn" type="submit">Ask</button>
 					</form>
-					<p class="rtp2p-help" id="rtp2p-help">Answers come only from my videos, drive notes and articles, with a link to the exact moment.</p>
 					<?php if ( $examples ) : ?>
 						<div class="rtp2p-ex" role="group" aria-label="Example questions">
 							<?php foreach ( $examples as $ex ) : ?>
@@ -346,10 +344,7 @@ class PointToPointBox {
 				</div>
 				<div class="rtp2p-b rtp2p-ans" id="rtp2p-ans" aria-live="polite" hidden></div>
 				<div class="rtp2p-f">
-					<?php if ( '' !== $updated ) : ?>
-						<p class="rtp2p-upd">Last updated <time class="rtp2p-date" datetime="<?php echo esc_attr( $updated ); ?>"><?php echo esc_html( PointToPoint::short_date( $updated ) ); ?></time></p>
-					<?php endif; ?>
-					<p>Claude writes each answer from my notes and articles. Check the linked moment before you rely on it.</p>
+					<p id="rtp2p-note">Claude writes each answer from my videos, drive notes and articles. Check the linked moment before you rely on it.<?php if ( '' !== $updated ) : ?> Last updated <time class="rtp2p-date" datetime="<?php echo esc_attr( $updated ); ?>"><?php echo esc_html( PointToPoint::full_date( $updated ) ); ?></time>.<?php endif; ?></p>
 				</div>
 			</div>
 		</section>

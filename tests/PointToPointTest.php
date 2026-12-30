@@ -106,7 +106,7 @@ class PointToPointTest extends TestCase {
 		$this->assertCount( 2, $out['sources'] );
 		$this->assertSame( 'https://youtu.be/rr9imx_EL5k?t=2108', $out['sources'][0]['url'] );
 		$this->assertSame( '35:13', $out['sources'][0]['time'] );
-		$this->assertSame( 'Dec 19, 2026', $out['sources'][0]['date'] );
+		$this->assertSame( 'December 19, 2026', $out['sources'][0]['date'] );
 		$this->assertSame( 'How to Use Rivian Point to Point', $out['sources'][1]['label'] );
 		$this->assertSame( '2026.46', $out['software'] );
 	}
@@ -254,7 +254,7 @@ class PointToPointTest extends TestCase {
 		$this->assertSame( 'drive', $out['sources'][0]['type'] );
 		$this->assertSame( '', $out['sources'][0]['url'] );
 		$this->assertSame( 'It kept wanting the left lane.', $out['sources'][0]['label'] );
-		$this->assertSame( 'Dec 26, 2026', $out['sources'][0]['date'] );
+		$this->assertSame( 'December 26, 2026', $out['sources'][0]['date'] );
 		$this->assertSame( 'First external beta', $out['beta'] );
 		$this->assertContains( 'drive', ( new ApiHandler() )->get_p2p_response_schema()['properties']['sources']['items']['properties']['type']['enum'] );
 	}
@@ -302,7 +302,7 @@ class PointToPointTest extends TestCase {
 		);
 		$this->assertCount( 1, $out['sources'] );
 		$this->assertSame( 'https://evroamer.com/p2p', $out['sources'][0]['url'] );
-		$this->assertSame( 'Dec 26, 2026', $out['sources'][0]['date'] );
+		$this->assertSame( 'December 26, 2026', $out['sources'][0]['date'] );
 		$this->assertSame( 'not_covered', PointToPoint::normalize_answer( array( 'verdict' => 'info', 'answer' => 'x', 'sources' => array( array( 'type' => 'rollout' ) ) ), array(), array() )['verdict'] );
 	}
 }

@@ -404,7 +404,7 @@ class PointToPoint {
 					'url'   => 'https://youtu.be/' . rawurlencode( $id ) . '?t=' . max( 0, $at - self::LEAD_IN ),
 					'label' => '' !== $label ? $label : $v['title'],
 					'from'  => $v['title'],
-					'date'  => self::short_date( $v['date'] ),
+					'date'  => self::full_date( $v['date'] ),
 				);
 			} elseif ( 'rollout' === $type ) {
 				if ( empty( $rollout['invited'] ) || empty( $rollout['fetched'] ) || isset( $seen['rollout'] ) ) {
@@ -417,7 +417,7 @@ class PointToPoint {
 					'url'   => PointToPointRollout::URL,
 					'label' => "Roamer's invite tracker",
 					'from'  => 'Read daily',
-					'date'  => self::short_date( substr( (string) $rollout['fetched'], 0, 10 ) ),
+					'date'  => self::full_date( substr( (string) $rollout['fetched'], 0, 10 ) ),
 				);
 			} elseif ( 'drive' === $type ) {
 				$id = isset( $s['video_id'] ) ? (string) $s['video_id'] : '';
@@ -436,7 +436,7 @@ class PointToPoint {
 					'url'   => $d['notes'][ $n - 1 ]['url'],
 					'label' => '' !== $label ? $label : $d['notes'][ $n - 1 ]['note'],
 					'from'  => 'My drive notes',
-					'date'  => self::short_date( $d['date'] ),
+					'date'  => self::full_date( $d['date'] ),
 				);
 			} elseif ( 'article' === $type ) {
 				$id = isset( $s['post_id'] ) ? (int) $s['post_id'] : 0;
@@ -450,7 +450,7 @@ class PointToPoint {
 					'url'   => $art[ $id ]['url'],
 					'label' => $art[ $id ]['title'],
 					'from'  => 'Article',
-					'date'  => self::short_date( $art[ $id ]['date'] ),
+					'date'  => self::full_date( $art[ $id ]['date'] ),
 				);
 			}
 		}
@@ -532,10 +532,10 @@ class PointToPoint {
 	}
 
 	/**
-	 * 2026-12-19 as "Dec 19, 2026".
+	 * 2026-12-19 as "December 19, 2026".
 	 */
-	public static function short_date( string $ymd ): string {
+	public static function full_date( string $ymd ): string {
 		$t = strtotime( $ymd . ' 12:00:00 UTC' );
-		return $t ? gmdate( 'M j, Y', $t ) : '';
+		return $t ? gmdate( 'F j, Y', $t ) : '';
 	}
 }
