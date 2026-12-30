@@ -34,19 +34,19 @@
 	function row(s) {
 		if (s.type === 'article') {
 			return '<li><span class="rtp2p-when is-doc">Article</span><a class="rtp2p-tt" href="' + esc(s.url) + '">' + esc(s.label) + '</a>' +
-				'<span class="rtp2p-mt"><span class="rtp2p-date">' + esc(s.date) + '</span></span></li>';
+				'<span class="rtp2p-mt">' + esc(s.date) + '</span></li>';
 		}
 		if (s.type === 'rollout') {
 			return '<li><span class="rtp2p-when is-doc">Count</span><a class="rtp2p-tt" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>' +
-				'<span class="rtp2p-mt">' + esc(s.from) + ' · <span class="rtp2p-date">' + esc(s.date) + '</span></span></li>';
+				'<span class="rtp2p-mt">' + esc(s.from) + ' · ' + esc(s.date) + '</span></li>';
 		}
 		if (s.type === 'drive') {
 			return '<li><span class="rtp2p-when is-doc">Drive</span>' + (s.url ? '<a class="rtp2p-tt" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>' : '<span class="rtp2p-tt">' + esc(s.label) + '</span>') +
-				'<span class="rtp2p-mt">' + esc(s.from) + ' · <span class="rtp2p-date">' + esc(s.date) + '</span></span></li>';
+				'<span class="rtp2p-mt">' + esc(s.from) + ' · ' + esc(s.date) + '</span></li>';
 		}
 		return '<li><a class="rtp2p-when" href="' + esc(s.url) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(s.from) + ' at ' + esc(s.time) + '">' + esc(s.time) + '</a>' +
 			'<span class="rtp2p-tt">' + esc(s.label) + '</span>' +
-			'<span class="rtp2p-mt">' + esc(s.from) + ' · <span class="rtp2p-date">' + esc(s.date) + '</span></span></li>';
+			'<span class="rtp2p-mt">' + esc(s.from) + ' · ' + esc(s.date) + '</span></li>';
 	}
 
 	function render(q, d) {
@@ -63,10 +63,10 @@
 		}
 		var foot = [];
 		if (d.software) {
-			foot.push('Based on <span class="rtp2p-mono">' + esc(d.software) + '</span>' + (d.beta ? ', ' + esc(d.beta.toLowerCase()) : ''));
+			foot.push('Based on ' + esc(d.software) + (d.beta ? ', ' + esc(d.beta.toLowerCase()) : ''));
 		}
 		if (d.answered) {
-			foot.push('Answered <span class="rtp2p-date">' + esc(d.answered) + '</span>');
+			foot.push('Answered ' + esc(d.answered));
 		}
 		out.innerHTML = head +
 			(WORD[d.verdict] ? '<p class="rtp2p-v is-' + esc(d.verdict) + '">' + WORD[d.verdict] + '</p>' : '') +

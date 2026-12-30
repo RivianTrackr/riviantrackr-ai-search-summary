@@ -346,7 +346,7 @@ class PointToPointBox {
 				</div>
 				<div class="rtp2p-b rtp2p-ans" id="rtp2p-ans" aria-live="polite" hidden></div>
 				<div class="rtp2p-f">
-					<p id="rtp2p-note">Claude writes each answer from my videos, drive notes and articles. Check the linked moment before you rely on it.<?php if ( '' !== $updated ) : ?> Last updated <time class="rtp2p-date" datetime="<?php echo esc_attr( $updated ); ?>"><?php echo esc_html( PointToPoint::full_date( $updated ) ); ?></time>.<?php endif; ?></p>
+					<p id="rtp2p-note">Claude writes each answer from my videos, drive notes and articles. Check the linked moment before you rely on it.<?php if ( '' !== $updated ) : ?> Last updated <time datetime="<?php echo esc_attr( $updated ); ?>"><?php echo esc_html( PointToPoint::full_date( $updated ) ); ?></time>.<?php endif; ?></p>
 				</div>
 			</div>
 		</section>
