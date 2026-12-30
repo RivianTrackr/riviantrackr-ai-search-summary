@@ -5,6 +5,11 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.11] - 2026-12-29
+
+### Fixed
+- The magnifier in the Point to Point question field was drawn about 12px wide. It is now 15px with the same line weight and position as the tire guide's.
+
 ## [2.12.10] - 2026-12-29
 
 ### Changed
