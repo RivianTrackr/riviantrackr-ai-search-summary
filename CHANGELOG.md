@@ -5,6 +5,11 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.12] - 2026-12-29
+
+### Fixed
+- Dates and versions in the question box note, the sources and the line under an answer were smaller and in the mono font. They now read in the font and size of the line they sit in.
+
 ## [2.12.11] - 2026-12-29
 
 ### Fixed

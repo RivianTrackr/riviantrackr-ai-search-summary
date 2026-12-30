@@ -82,8 +82,6 @@ html[data-rt-theme="light"] .rtp2p-promo { --rtp2p-field: var(--rtp2p-raised); -
 .rtp2p-src .rtp2p-when.is-doc { font: 500 13px/1.5 inherit; font-family: inherit; color: var(--rtp2p-muted); }
 .rtp2p-src .rtp2p-tt { font-size: 14px; line-height: 1.45; color: var(--rtp2p-text); }
 .rtp2p-src .rtp2p-mt { grid-column: 2; font-size: 13px; color: var(--rtp2p-muted); }
-.rtp2p-date { font: 400 12px/1.4 var(--rtp2p-mono); color: var(--rtp2p-muted); }
-.rtp2p-mono { font-family: var(--rtp2p-mono); }
 .rtp2p-foot { margin-top: 16px !important; font-size: 13px; color: var(--rtp2p-muted); }
 .rtp2p-none p { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--rtp2p-text-2); }
 .rtp2p-wait { font-size: 14px; color: var(--rtp2p-muted); }
