@@ -5,6 +5,11 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.10] - 2026-12-29
+
+### Changed
+- The Point to Point question field, on the page and in articles, is the same search field as the tire guide and accessory guide: 48px, 10px corners, filled, magnifier on the left.
+
 ## [2.12.9] - 2026-12-29
 
 ### Changed
