@@ -165,7 +165,7 @@ class PointToPointRollout {
 			if ( empty( $data['fetched'] ) ) {
 				return esc_html( $atts['fallback'] );
 			}
-			return esc_html( wp_date( 'M j, Y', (int) strtotime( $data['fetched'] . ' UTC' ) ) );
+			return esc_html( wp_date( 'F j, Y', (int) strtotime( $data['fetched'] . ' UTC' ) ) );
 		}
 
 		$key = 'eligible' === $atts['name'] ? 'eligible' : 'invited';

@@ -5,6 +5,15 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.9] - 2026-12-29
+
+### Changed
+- Question box follows the design system: the heading is the field's label, one note under the box instead of three lines, 12px from the heading to the card and 24px below it.
+- Dates are written out in full ("December 28, 2026") in the box, its sources and `[riviantrackr_p2p_stat name="updated"]`.
+
+### Fixed
+- Video times in an answer have a 40px tap area.
+
 ## [2.12.8] - 2026-12-28
 
 ### Changed
