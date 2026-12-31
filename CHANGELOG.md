@@ -5,6 +5,15 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.13] - 2026-12-31
+
+### Added
+- Dec 31 livestream (18 notes): takeovers, lanes that end, a closed gate, stop signs, flashing yellow fire station signals, no cell connection, driving with no destination, leaving the route, stopping for no reason, a bike lane and setup after the invite.
+
+### Changed
+- The Dec 27 note on takeovers now says it was the average through Dec 27 and that it depends on the drive.
+- The Yes or No above an answer now fits the question as asked. "Does it need cell service?" could show Yes over an answer that said it doesn't.
+
 ## [2.12.12] - 2026-12-29
 
 ### Fixed

@@ -2243,6 +2243,145 @@
     }
    ],
    "beta": "First external beta"
+  },
+  {
+   "id": "Paz_KNWW63g",
+   "title": "Rivian Point to Point Live in My R1S Around Orlando",
+   "date": "2026-12-31",
+   "kind": "Livestream",
+   "vehicle": "R1S Gen 2",
+   "software": "2026.46",
+   "beta": "First external beta",
+   "length": 8005,
+   "transcript_hash": "f192616027b9f071",
+   "notes": [
+    {
+     "s": 1280,
+     "topic": "construction exit",
+     "note": "It didn't take the temporary construction exit from I-4 to 417, so I took over. It did the same thing the last time I drove it.",
+     "quote": "I had to intervene, take over",
+     "result": "struggled"
+    },
+    {
+     "s": 1560,
+     "topic": "lanes that end",
+     "note": "It moved into a lane that was ending and then had to get back over. It has done that a few times where a lane merges or ends.",
+     "quote": "But, it really wanted to go there",
+     "result": "struggled"
+    },
+    {
+     "s": 2135,
+     "topic": "leaving the route",
+     "note": "The route called for a U-turn, but it turned right down a dirt road instead and then found its way back.",
+     "quote": "It has decided to do something",
+     "result": "struggled"
+    },
+    {
+     "s": 2352,
+     "topic": "flashing yellow fire station signal",
+     "note": "At a blinking yellow emergency signal, like the ones at a fire station, it hesitates for a second and then goes.",
+     "quote": "The car went, but it hesitated for just a second",
+     "result": "mixed"
+    },
+    {
+     "s": 2725,
+     "topic": "yellow left arrow",
+     "note": "The green left arrow turned yellow as we were about to pass it, and it stopped too far past the line instead of going. I took over.",
+     "quote": "it stopped way too past the line",
+     "result": "struggled"
+    },
+    {
+     "s": 3321,
+     "topic": "wrong lane at the last moment",
+     "note": "In Celebration it was in the lane it needed, then at the last moment moved toward a lane that didn't go where we were going. I took over.",
+     "quote": "it decided last moment that it wanted to get over",
+     "result": "struggled"
+    },
+    {
+     "s": 3778,
+     "topic": "bike lane",
+     "note": "It crossed into the bike lane before a right turn. Nobody was in it.",
+     "quote": "it did in fact cross over into the bicycle lane",
+     "result": "struggled"
+    },
+    {
+     "s": 3925,
+     "topic": "setup after the invite",
+     "note": "After the email that says Point to Point is enabled on your vehicle, do a hard reset. Mine took about an hour after the email and the reset to show up.",
+     "quote": "It took about an hour after I got my email and a hard reset for it to show up",
+     "result": "info"
+    },
+    {
+     "s": 4998,
+     "topic": "turning from the wrong lane",
+     "note": "It tried to turn left from a right turn only lane, so I took over.",
+     "quote": "it was gonna turn left when that's a right turn only",
+     "result": "struggled"
+    },
+    {
+     "s": 5115,
+     "topic": "driving with no destination",
+     "note": "With no destination set it mostly keeps going straight until it can't, and then it makes a turn. At stop signs it often waits for a nudge.",
+     "quote": "it seems to just pretty much go in a straight line",
+     "result": "info"
+    },
+    {
+     "s": 5740,
+     "topic": "stopping for no reason",
+     "note": "It came to a stop on an open, freshly paved road for no clear reason, with cars behind me. Then it turned into a neighborhood that wasn't on the route.",
+     "quote": "The car has stopped",
+     "result": "struggled"
+    },
+    {
+     "s": 5836,
+     "topic": "closed gate",
+     "note": "It saw a closed gate across the road and came to a stop. After I turned Point to Point back on, it found its way around.",
+     "quote": "it did see the gate and it did come to a stop",
+     "result": "handled"
+    },
+    {
+     "s": 6320,
+     "topic": "stop signs",
+     "note": "It stopped at a clear stop sign and wouldn't go, so I nudged it. I nudged it at six or more stop signs on this drive.",
+     "quote": "Like, why can't it go?",
+     "result": "struggled"
+    },
+    {
+     "s": 6485,
+     "topic": "works without a cell connection",
+     "note": "It doesn't need a cell connection. The map works offline, and it has kept working for me where AT&T is weak.",
+     "quote": "it should work with no connectivity",
+     "result": "info"
+    },
+    {
+     "s": 7155,
+     "topic": "turn signal with no destination",
+     "note": "With no destination, a turn signal alone won't make it turn. Nudging the steering wheel gets it to change lanes, but the signal by itself doesn't always work.",
+     "quote": "it may not always react to that",
+     "result": "not_supported"
+    },
+    {
+     "s": 7380,
+     "topic": "lanes that end",
+     "note": "My right lane was ending and it stayed in it instead of moving over. It should read the merge markings on the road.",
+     "quote": "it, like, loves to hug the merge lane",
+     "result": "struggled"
+    },
+    {
+     "s": 7775,
+     "topic": "wrong turn near the destination",
+     "note": "Close to a Starbucks I set as the destination, it turned into the 7-Eleven next door, so I took over.",
+     "quote": "I guess we're turning into 7-Eleven",
+     "result": "struggled"
+    },
+    {
+     "s": 7785,
+     "topic": "takeovers on this drive",
+     "note": "How often I take over depends on the drive. On this one I took over five times in about two hours because it got something wrong. On the Disney Loop I had none in 43 miles.",
+     "quote": "Take over.",
+     "result": "info"
+    }
+   ]
   }
  ],
  "drives": [
@@ -2374,7 +2513,7 @@
     },
     {
      "topic": "disengagements",
-     "note": "Takeovers haven't been a big issue. I take over when I think it might handle something unsafely, and I average maybe one on longer drives.",
+     "note": "Takeovers haven't been a big issue. I take over when I think it might handle something unsafely. Through Dec 27 I averaged maybe one on longer drives. It depends on the drive.",
      "quote": "I've maybe averaged 1 disengagement on longer drives",
      "result": "info"
     },

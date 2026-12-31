@@ -154,7 +154,7 @@ class PointToPointTest extends TestCase {
 
 	public function test_bundled_notes_file_parses(): void {
 		$v = PointToPoint::parse_videos( (string) file_get_contents( dirname( __DIR__ ) . '/data/p2p-sources.json' ) );
-		$this->assertCount( 3, $v );
+		$this->assertCount( 4, $v );
 		foreach ( $v as $video ) {
 			$this->assertNotEmpty( $video['notes'] );
 			foreach ( $video['notes'] as $n ) {

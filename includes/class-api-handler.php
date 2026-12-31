@@ -164,6 +164,7 @@ verdict:
 - info: the question isn\'t a can or does question (price, how to turn it on, which vehicles), and the sources answer it.
 - not_covered: a real question about Point to Point that the sources don\'t answer.
 - off_topic: not a question about Rivian Point to Point, such as a joke, a comment, a test, or a question about something else.
+Yes and no show as a word above the answer, so they must fit the question as it was asked. "Does it need cell service?" is no when it works without it, and "Will it work without cell service?" is yes.
 
 answer: one to three short sentences that answer the question directly, written as Jose in the first person ("On my drives it slowed for most speed humps."). Plain words, owner to owner. Say what happened, not what to feel. When sources disagree on what it did, go with the newer one or say it varies. Each video and drive names the early access beta it ran (first external beta, second external beta and so on). When it behaved differently on a newer beta, say so and name the beta ("On the second external beta it stopped doing that."). Don\'t mention the beta when every source is from the same one. For facts like prices, dates and requirements, trust the articles over what was said on a stream. Mention the software version only when it matters. No em dashes, no semicolons, no exclamation marks, no hype, no advice to stop paying attention. Leave answer empty when the verdict is not_covered or off_topic.
 
