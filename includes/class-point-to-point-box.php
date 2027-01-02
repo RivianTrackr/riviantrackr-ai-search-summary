@@ -155,7 +155,7 @@ class PointToPointBox {
 		}
 
 		$model     = (string) $options['model'];
-		$cache_key = $this->cache->build_key( 'p2p', $model, 0, 0, PointToPoint::fingerprint( $videos, $articles, $drives, $rollout ) . '|' . self::normalize( $question ) );
+		$cache_key = $this->cache->build_key( 'p2p', $model, 0, 0, PointToPoint::fingerprint( $videos, $articles, $drives, $rollout ) . '|' . md5( $this->api->build_p2p_system_prompt() ) . '|' . self::normalize( $question ) );
 		$data      = $this->cache->get( $cache_key );
 
 		if ( null === $data ) {
