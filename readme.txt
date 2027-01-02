@@ -4,7 +4,7 @@ Tags: search, ai, anthropic, claude, summary
 Requires at least: 6.9
 Tested up to: 7.0
 Requires PHP: 8.4
-Stable tag: 2.12.14
+Stable tag: 2.12.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,6 +162,9 @@ The plugin is designed with privacy in mind:
 6. WordPress dashboard widget with quick stats
 
 == Changelog ==
+
+= 2.12.15 =
+* Point to Point question box: answers no longer mention notes or where they come from, and saved answers refresh when the instructions change.
 
 = 2.12.14 =
 * Point to Point question box: 5 answers from Jan 1 on double-lane roundabouts, free right turns, roundabout turn signals, leaving room for right on red and mountain roads.
