@@ -298,9 +298,10 @@ class PointToPoint {
 			$text .= "\n";
 		}
 		if ( $drives ) {
-			$text .= "DRIVE NOTES\nThings I wrote down after a drive, with no video. Each drive lists notes as [n=NUMBER] topic (result): note \"my words\".\n\n";
+			$text .= "DRIVE NOTES\nThings I wrote down after a drive, with no video. Entries marked \"answers written down\" cover all my drives up to that date, so never say they happened on a drive that day. Each drive lists notes as [n=NUMBER] topic (result): note \"my words\".\n\n";
 			foreach ( $drives as $d ) {
-				$text .= "DRIVE id={$d['id']} | driven {$d['date']} | {$d['vehicle']} | software {$d['software']}" . self::beta_note( $d ) . "\n";
+				$when  = 0 === strpos( $d['id'], 'notes-' ) ? 'answers written down' : 'driven';
+				$text .= "DRIVE id={$d['id']} | {$when} {$d['date']} | {$d['vehicle']} | software {$d['software']}" . self::beta_note( $d ) . "\n";
 				foreach ( $d['notes'] as $n ) {
 					$text .= '[n=' . $n['n'] . '] ' . $n['topic'] . ' (' . $n['result'] . '): ' . $n['note'];
 					if ( '' !== $n['quote'] ) {
