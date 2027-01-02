@@ -5,6 +5,15 @@ All notable changes to RivianTrackr AI Search Summary will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.14] - 2027-01-01
+
+### Changed
+- Jan 1 notes (5): double-lane roundabouts, free right turns without stopping, the turn signal when exiting a roundabout, leaving room for cars turning right on red, and trust on fast mountain roads.
+- The Dec 21 roundabout note no longer says double-lane roundabouts are still untested.
+
+### Fixed
+- Answers I write down for the question box were labeled as a drive on that date, so an answer could mention a drive that never happened.
+
 ## [2.12.13] - 2026-12-31
 
 ### Added

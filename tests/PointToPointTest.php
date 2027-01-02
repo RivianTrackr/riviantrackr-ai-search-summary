@@ -70,6 +70,13 @@ class PointToPointTest extends TestCase {
 		$this->assertSame( $k, PointToPoint::format_knowledge( $this->videos(), $this->articles() ) );
 	}
 
+	public function test_written_answers_are_not_labeled_as_a_drive(): void {
+		$d = PointToPoint::parse_drives( (string) file_get_contents( dirname( __DIR__ ) . '/data/p2p-sources.json' ) );
+		$k = PointToPoint::format_knowledge( $this->videos(), $this->articles(), $d );
+		$this->assertStringContainsString( 'DRIVE id=notes-2027-01-01 | answers written down 2027-01-01', $k );
+		$this->assertStringContainsString( 'DRIVE id=drive-2026-12-26 | driven 2026-12-26', $k );
+	}
+
 	public function test_fingerprint_changes_when_a_video_note_is_reworded(): void {
 		$v = $this->videos();
 		$a = PointToPoint::fingerprint( $v, $this->articles() );

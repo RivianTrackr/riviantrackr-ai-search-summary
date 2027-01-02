@@ -262,6 +262,45 @@
      "result": "mixed"
     }
    ]
+  },
+  {
+   "id": "notes-2027-01-01",
+   "date": "2027-01-01",
+   "vehicle": "R1S Gen 2",
+   "software": "2026.46",
+   "beta": "First external beta",
+   "notes": [
+    {
+     "topic": "double-lane roundabouts",
+     "note": "Yes, it can handle double-lane roundabouts.",
+     "quote": "Yes!",
+     "result": "handled"
+    },
+    {
+     "topic": "free right turns without stopping",
+     "note": "It takes a right turn without stopping only if there's a green light or a green arrow. On red it stops first.",
+     "quote": "Only if there's a green light or arrow, otherwise it'll stop on red",
+     "result": "mixed"
+    },
+    {
+     "topic": "turn signal when exiting a roundabout",
+     "note": "Yes, it uses the turn signal when exiting a roundabout.",
+     "quote": "Yes!",
+     "result": "handled"
+    },
+    {
+     "topic": "leaving room for cars turning right on red",
+     "note": "No, it doesn't leave room on the right side of the lane so other drivers can turn right on red.",
+     "quote": "It does not",
+     "result": "not_supported"
+    },
+    {
+     "topic": "trust on fast mountain roads with no guardrails",
+     "note": "I'd trust it on fast mountain roads with no guardrails. Just remember to always pay attention and be ready to take control if it does something weird.",
+     "quote": "be ready to take control if it does something weird",
+     "result": "info"
+    }
+   ]
   }
  ]
 }
